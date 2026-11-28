@@ -16,4 +16,4 @@ Text evidence larger than 32 KiB is losslessly gzip encoded (`.json.gz`, `.jsonl
 
 The established archive policy is retained: source/docs and text <=2 MiB, with complete result JSON additionally included up to64 MiB. Large USD assets, recordings, arrays, huge traces and unselected media stay on the laptop and are indexed, not silently discarded. Dependencies/caches are excluded. No source workspace, baseline, physics setting, safety threshold or original recording was changed by publication. Historical artifacts and unvalidated prepared launchers are included for provenance, not as recommendations.
 
-Read `SNAPSHOT_STATUS.md` before using historical status files. The subsequent Sol handoff will be published separately after this progress archive is pushed.
+Read `SNAPSHOT_STATUS.md` before using historical status files. The progress archive was pushed first. The subsequent Sol handoff is in `../../docs/handoffs/SOL_START_HERE_20261128.md`, with a detailed evidence map and a zero-simulation current budget.
