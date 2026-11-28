@@ -1,0 +1,134 @@
+Warning: in _ReportErrors at line 3309 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- Could not load sublayer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/SubUSDs/textures/UnitsAdjust-238947e75d6c04db8e8a7b24e401cb90.metricsAssembler@ of layer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/Indoor.usd@; skipping. (instantiating stage on stage @/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/medium_original_handle_v01.usda@ <0x5d3bd3c944d0>)
+{
+  "preservation_manifest_entries": 1090,
+  "preservation_mismatches": [],
+  "original_actor_functions_unchanged": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "pre_lift_probe_result.json": {
+    "passed": true,
+    "reason": null,
+    "samples": 225,
+    "minimum_board_support_N": 0.3124868677308162,
+    "minimum_load_N": {
+      "thumb": 0.7829974256455898,
+      "index": 0.37599287554621696,
+      "middle": 0.6022511372963587,
+      "ring": 0.0
+    }
+  },
+  "orientation_result.json": {
+    "passed": true,
+    "reason": null,
+    "samples": 206,
+    "minimum_board_support_N": 1.5454667819043,
+    "minimum_load_N": {
+      "thumb": 2.3213058561086655,
+      "index": 1.193275259186824,
+      "middle": 1.1437220281610887,
+      "ring": 0.291430877133583
+    }
+  },
+  "palm_result.json": {
+    "passed": false,
+    "reason": "AssertionError('Four-finger support lost for >0.2 s')",
+    "samples": 113,
+    "minimum_board_support_N": 1.7827498006323974,
+    "minimum_load_N": {
+      "thumb": 2.3970517391959825,
+      "index": 1.303957140694062,
+      "middle": 1.3027931054433186,
+      "ring": 0.0
+    },
+    "last_sample": {
+      "sim_s": 43.85,
+      "elapsed_s": 5.649999999999999,
+      "path_s": 0.474022798023655,
+      "path_fraction": 0.005448537908317874,
+      "checkpoint": 16,
+      "checkpoint_hold_s": 0.0,
+      "loads_N": {
+        "palm": 0.0,
+        "thumb": 2.585183635354042,
+        "index": 1.4215386795500915,
+        "middle": 1.375254102051258,
+        "ring": 0.0,
+        "pinky": 0.0
+      },
+      "board_support_N": 2.3637958193818727,
+      "four_contact_support": false,
+      "knife_position_error_m": 5.4028395307797284e-05,
+      "knife_rotation_error_rad": 0.004534091366382299,
+      "ring_bias": -0.004724227705139318,
+      "knife_pose": [
+        -0.1039496660232544,
+        -0.5700912475585938,
+        0.012113566510379314,
+        0.0736478716135025,
+        0.06381967663764954,
+        0.7530390620231628,
+        0.6507190465927124
+      ],
+      "hand_pose": [
+        -0.05715577304363251,
+        -0.6795120239257812,
+        0.12432572990655899,
+        0.8902031779289246,
+        0.09389442205429077,
+        -0.4309563934803009,
+        0.11401253193616867
+      ],
+      "q": [
+        0.3737477660179138,
+        1.3130309581756592,
+        0.7217984795570374,
+        1.3314381837844849,
+        -0.04787430167198181,
+        0.29881301522254944,
+        1.5563260316848755,
+        1.0067404508590698,
+        -0.1413259655237198,
+        2.911616325378418,
+        -0.6499966382980347,
+        0.5924481153488159,
+        0.42828673124313354,
+        -0.6417089104652405,
+        0.8600005507469177,
+        0.38344213366508484,
+        0.38344132900238037,
+        0.38344207406044006,
+        0.3834434151649475,
+        0.9417579174041748,
+        0.7283454537391663,
+        0.8104591965675354,
+        1.2252246141433716,
+        1.5685641765594482,
+        0.140941321849823,
+        0.3412635028362274,
+        0.3412627875804901,
+        0.34126344323158264,
+        0.34126463532447815,
+        0.2771551311016083,
+        0.6482275724411011,
+        0.721308708190918,
+        1.0904498100280762,
+        1.396022081375122,
+        0.3227556347846985,
+        0.5155091285705566
+      ],
+      "entry_ready": true,
+      "entry_hold_s": 0.0,
+      "advance_rate": 0.12986925973253113
+    }
+  },
+  "final_palm_gap_m": 0.03619580166481097,
+  "palm_contact_load_N": 0
+}

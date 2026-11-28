@@ -1,0 +1,32 @@
+Warning: in _ReportErrors at line 3309 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- Could not load sublayer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/SubUSDs/textures/UnitsAdjust-238947e75d6c04db8e8a7b24e401cb90.metricsAssembler@ of layer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/Indoor.usd@; skipping. (instantiating stage on stage @/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/medium_original_handle_v01.usda@ <0x60cd06ce16e0>)
+7 0.25 True 0.02628200389961941
+7 0.5 True 0.025494064947247295
+7 0.75 True 0.024729650946913526
+7 1.0 True 0.02398991760260008
+8 0.25 True 0.023627428102396954
+8 0.5 True 0.023272873628290374
+8 0.75 True 0.022926181274803642
+8 1.0 True 0.022587280293620587
+9 0.25 True 0.02217321267834031
+9 0.5 True 0.021769617996296706
+9 0.75 True 0.021376454885375606
+9 1.0 True 0.020993680510995365
+10 0.25 True 0.020404013242263926
+10 0.5 True 0.019864199103611625
+10 0.75 True 0.019268906308552783
+10 1.0 True 0.018723268654446658
+11 0.25 True 0.01826780030900601
+Traceback (most recent call last):
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/densify_route_v2.py", line 25, in <module>
+    raw_c=dict(hand_rotation_in_knife=r.tolist(),hand_root_in_knife_m=t.tolist(),joint_rad=q.tolist(),cutting_pose=K.tolist());raw_result=validate(raw_c,seed)
+                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/densify_route_v2.py", line 18, in validate
+    K=np.array(c['cutting_pose']);H=m.hand.kin.transforms(a['arm_q'])[m.hand.kin.hand_path];rel=np.linalg.inv(K)@H;actual=dict(c,hand_rotation_in_knife=rel[:3,:3].tolist(),hand_root_in_knife_m=rel[:3,3].tolist());hand=force_check_strict(actual);board=board_force(m,actual)
+                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/strict_contact_force.py", line 7, in force_check_strict
+    b=build(m,c,threshold=.0001);A,T,G,P,g,q=[b[k] for k in ['A','T','G','P','g','q']];hi=np.minimum(CAPS,STIFF*(limits[:,1]-q));lo=np.maximum(-CAPS,STIFF*(limits[:,0]-q));palm=b['audit']['right_rh_hand_base_link']['handle']['distance_m'];mins=np.array([.3 if palm<.0001 else 0.,.3,.3,.3,.3,0]);lp=linprog(np.ones(A.shape[1]),A_eq=A,b_eq=-np.r_[g,[0,0,0]],A_ub=np.r_[T,-T,P@G,-P@G],b_ub=np.r_[hi,-lo,[4,8,4,4,4,4],-mins],bounds=(0,None),method='highs');out=dict(feasible=bool(lp.success),palm_gap_m=palm,contacts=b['contacts'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/wrench_model.py", line 11, in build
+    if gap<1e-7 or c['handle_overlap_radius_m']>1e-6:raise ValueError(('Overlapping/undefined normal',name,gap))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('Overlapping/undefined normal', 'right_rh_pinky_distal', 2.186723881063322e-09)

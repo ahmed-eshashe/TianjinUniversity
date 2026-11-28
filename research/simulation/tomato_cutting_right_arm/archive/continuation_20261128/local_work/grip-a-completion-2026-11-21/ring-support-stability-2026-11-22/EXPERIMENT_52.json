@@ -1,0 +1,16 @@
+{
+  "change": "Ring desired-force deadband 0.50\u20130.65 N instead of 0.35\u20130.40 N; require 6 s sustained support instead of 3 s.",
+  "unchanged": [
+    "original pickup placement and preshape",
+    "thumb/index/middle controller",
+    "ring approach rate and per-update increments",
+    "ring post-contact target lower bound contact_q minus 0.025 rad",
+    "ring soft unloading threshold 4 N",
+    "support threshold 0.3 N",
+    "support-loss stop >0.2 s",
+    "all physics and native safety checks"
+  ],
+  "hypothesis": "Avoid unloading near the support threshold; test whether maintaining available preload prevents the observed ring-force dips. A saturated bound may still be insufficient.",
+  "training": false,
+  "demonstration_collection": false
+}

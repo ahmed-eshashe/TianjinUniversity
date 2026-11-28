@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 323, in <module>
+    np.savez_compressed(out/'demonstration.partial.npz',**{k:np.stack([x[k] for x in demo]) for k in demo[0]});(out/'demonstration.partial.npz').replace(out/'demonstration.npz')
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/recovery_entry_hook.py", line 113, in <module>
+    test_coordinated_seating()
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/recovery_entry_hook.py", line 30, in test_coordinated_seating
+    assert checked['passed'],'Measured contact target rejected';contact_checked=project_measured_contacts(last,list(right)+list(hids));assert contact_checked['passed'],'Measured wrist contact projection rejected';command_caps=limits[:,1].copy();command_caps[1]=.315;command_caps[2:4]=np.minimum(1.45,hq[2:4]+args.finger_extra_flex);allocation=allocate_seating_force(contact_checked['candidate'],pressure_target.tolist() if pressure_initialized else [0.,.6,.6,.6,.55,0.],minimum_finger_forces,board_min=board_target_min,command_caps=command_caps);assert allocation['feasible'],'Supported board-force allocation rejected'
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/measured_contact_projection.py", line 4, in project
+    K=matrix(state['knife_pose']);H=matrix(state['hand_pose']);grounding=-min((np.concatenate(m.handle+m.blade)@K[:3,:3].T+K[:3,3])[:,2]);assert abs(grounding)<.0002;K[2,3]+=grounding;rel=np.linalg.inv(K)@H;c=dict(cutting_pose=K.tolist(),hand_rotation_in_knife=rel[:3,:3].tolist(),hand_root_in_knife_m=rel[:3,3].tolist(),joint_rad=np.array(state['q'])[ids[7:]].tolist());r=fast_checked(c,np.array(state['q'])[ids[:7]]);r['grounding_m']=float(grounding);return r
+                                                                                                                                                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/fast_extended_contact_target.py", line 6, in fast_checked
+    fitted,records=polish(c);r=validate(fitted,seed);r['refit_method']='independent contact roots';r['contact_root_records']=records
+                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-force-clearance-2026-11-22/search.py", line 23, in validate
+    a=check_pose(c,seed,check_force=False);h=b=None
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/transition_checks.py", line 26, in check_pose
+    lb=np.linalg.norm(np.maximum(np.maximum(v.min(0)-e.max(0),e.min(0)-v.max(0)),0))
+                                                              ^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/numpy/_core/_methods.py", line 47, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

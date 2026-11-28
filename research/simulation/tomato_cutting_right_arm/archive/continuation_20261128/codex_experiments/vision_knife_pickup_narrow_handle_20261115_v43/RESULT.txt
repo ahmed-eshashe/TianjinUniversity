@@ -1,0 +1,23 @@
+Knife pickup resumption — verified status, 2026-11-15
+
+Current best candidate: vision_knife_pickup_contact_order_20261115_v42.
+The original robot/kitchen/cutting setup remains unchanged. All new work is isolated.
+
+Changes made: image-based selection among three grip styles; retained finger closing targets; reachable medium-knife wrist/finger placement; supporting middle finger for the wide knife; unchanged grip-drift protection extended through holding. A documented PhysX solver-order option is enabled at1920Hz. Geometry, masses, friction, motor caps, force stop and hold criteria are unchanged. No attachment or knife commands after the single reset.
+
+Evidence:
+- v42:6/6live development checks passed (short,wide,medium;bothflatfaces). Each includes a three-second stationary unsupported hold.
+- v42 fresh frozen evaluation:3/4attempted passed (two new wide-knife opposite-face placements and one unseen narrow-handle first-face placement).
+- Unseen narrow handle on the opposite face slipped10.007mm during initial lift. This failed the full predeclared generalization gate;10other cases were not attempted. Prior passes must not be pooled or used to mark the gate complete.
+- One older force-spike case passed only as a reused numerical diagnostic; not independent evidence.
+- v43: manually selecting the existing supported grip failed to establish sustained three-finger support on both narrow-handle faces. This diagnostic is rejected; no visual retraining or production adoption was performed.
+- v40 force-spike failure and v41 smaller-timestep failure remain preserved.
+
+What is learned: head RGB-D grasp location/orientation and grip-style selection. Arm/finger execution is engineered contact control in Isaac Sim/PhysX, not an RL joint-motion policy. One robot environment at a time.
+
+Decision pending: qualify the three trained knife models across the remaining new placements first (recommended for a usable bounded version), or prioritize further narrow-handle grasp development. The latter requires contact-placement/grip work; the existing tested alternatives are insufficient at the failed placement. The medium-tripod alternative has not been tested on this narrow handle, so no claim of fundamental mechanical impossibility is made.
+
+No simulation is left running. Current sources, evidence and a restart note are saved. Arbitrary knives, arbitrary resting poses, all-board reach, real-robot transfer, and large-scaleRLthroughput remain unqualified.
+
+Primary numerical reference:
+https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/guides/articulation_stability_guide.html

@@ -1,0 +1,32 @@
+{
+  "preservation_manifest_entries": 2475,
+  "preservation_mismatches": [],
+  "baseline_actor_functions_match_after_removing_documented_override": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "isolated_tick_override": "  if update_command and globals().get('coordinated_finger_targets') is not None:\n   for joint_index,command_value in coordinated_finger_targets.items():target[0,hids[joint_index]]=float(command_value)\n",
+  "interruption": {
+    "completed": false,
+    "qualification_passed": false,
+    "reason": "Interrupted after >5s unchanged path at existing 0.5mm recovery correction cap and persistent board-support advance-gate stall. All recorded finger support retained; first checkpoint not reached.",
+    "windows": 688,
+    "last_elapsed_s": 34.400000000000006,
+    "last_path_fraction": 0.1616868387129102,
+    "last_five_seconds_board_range_N": [
+      0.5897074795017639,
+      0.6384070894370476
+    ],
+    "final_actual_inward_mm": 0.5376084496392166,
+    "final_actual_gap_mm": 35.868238029591176,
+    "training_started": false
+  },
+  "current_trial_files_preserved": 1275
+}

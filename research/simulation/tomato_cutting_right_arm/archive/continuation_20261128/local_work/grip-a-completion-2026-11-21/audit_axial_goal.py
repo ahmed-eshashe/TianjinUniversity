@@ -1,0 +1,5 @@
+import json,numpy as np
+from scipy.spatial.transform import Rotation
+from cooked_model import Model,R,PALM_OFFSET
+from wrench_model import analyze
+m=Model();start=json.loads((R/'axial_gravity_cage_hold_27b.json').read_text());goal=json.loads((R/'route_clear_candidate.json').read_text());pos,hr=m.hand.kin.pose(np.array(start['arm_rad']));H=np.eye(4);H[:3,:3]=hr;H[:3,3]=pos-hr@PALM_OFFSET;T=np.eye(4);T[:3,:3]=goal['hand_rotation_in_knife'];T[:3,3]=goal['hand_root_in_knife_m'];K=H@np.linalg.inv(T);goal['cutting_pose']=K.tolist();w=analyze(m,goal,part_min=[.3,.3,.3,.3,0,.3]);z=min(float((v@K[:3,:3].T+K[:3,3])[:,2].min()) for v in m.handle+m.blade);out=dict(scope='Offline terminal-grip force feasibility in the new world orientation; not native proof.',minimum_knife_z_m=z,wrench=w);(R/'axial_goal_force_audit.json').write_text(json.dumps(out,indent=2));print('z',z,[(x['case'],x['feasible']) for x in w['cases']]);spec=dict(start);spec.update(tag='axial_goal_geometry',joint_rad=goal['joint_rad'],knife_pose_xyzw=np.r_[K[:3,3],Rotation.from_matrix(K[:3,:3]).as_quat()].tolist());(R/'axial_goal_geometry.json').write_text(json.dumps(spec,indent=2))

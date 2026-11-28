@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_support_finger_20261115_v39/actor_multi_grasp_v06.py", line 276, in <module>
+    exec(compile(sequence_source,str(W/sequence_name),'exec'),globals())
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_support_finger_20261115_v39/sequence_legacy_v03.py", line 50, in <module>
+    tick(last_ik,not args.freeze_lift)
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_support_finger_20261115_v39/controller_legacy_v16.py", line 47, in tick
+    last=observe()
+         ^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_support_finger_20261115_v39/actor_multi_grasp_v06.py", line 132, in observe
+    (out/'stop_state.json').write_text(json.dumps(dict(sim_s=step*dt,bad=bad,knife_pose=tp.tolist(),q=r.data.joint_pos.torch[0].tolist(),qd=r.data.joint_vel.torch[0].tolist(),contacts=contacts,hand_pose=hp.tolist(),target_q=target[0].tolist()),indent=2));raise ValueError(('Contact stop',bad[:5]))
+                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('Contact stop', [('/dual_ar5_o6/MountedKnife', '/Indoor/RZ/SM_kitchen_Board', 64.06612014770508)])

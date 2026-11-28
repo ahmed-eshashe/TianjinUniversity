@@ -1,0 +1,10 @@
+from contact_control import *
+from fast_extended_contact_target import fast_checked
+from ring_loading_force_targets import solve
+from scipy.spatial.transform import Rotation
+source=json.loads((P/'margin_route_v4_nodes.json').read_text())['samples'];v=json.loads((P/'native_force_response_17/force_response_vectors.jsonl').read_text().splitlines()[0]);K=matrix(v['knife_pose']);verts=np.concatenate(m.handle+m.blade);points=[K[:3,:3].T@(np.array(c['point_m'])-K[:3,3]) for c in v['board_contacts'] if c['force_N']>1e-6];nearest=[int(np.argmin(np.linalg.norm(verts-p,axis=1))) for p in points];edge=verts[nearest[1]]-verts[nearest[0]];edge/=np.linalg.norm(edge);results=[]
+for i in [0,16,35,65,85,200,345,390,500,663]:
+ original=source[i];c=dict(original.get('candidate',original));pose=np.array(c['cutting_pose']);e=pose[:3,:3]@edge;flat=e.copy();flat[2]=0.;flat/=np.linalg.norm(flat);axis=np.cross(e,flat);angle=np.arctan2(np.linalg.norm(axis),e@flat);correction=Rotation.from_rotvec(axis/max(np.linalg.norm(axis),1e-15)*angle).as_matrix();pose[:3,:3]=correction@pose[:3,:3];pose[2,3]=-min((verts@pose[:3,:3].T)[:,2]);c['cutting_pose']=pose.tolist();world=verts@pose[:3,:3].T+pose[:3,3];edge_low=bool(np.all(abs(world[nearest,2]-world[:,2].min())<1e-7));seed=original.get('audit',{}).get('arm_q')
+ if seed is None:seed=json.loads((P/'native_force_response_17/palm_live_route.json').read_text())['samples'][0]['audit']['arm_q']
+ check=fast_checked(c,seed);force=solve(c,[0,.8,.8,.8,.8,0],[.6,.6,.6],.75) if check['passed'] else None;r=dict(index=i,correction_deg=float(np.rad2deg(angle)),native_edge_is_lowest=edge_low,geometry=check,allocation=force);results.append(r);print(i,r['correction_deg'],edge_low,check['passed'],None if force is None else force['feasible'],flush=True)
+(P/'level_support_edge_search.json').write_text(json.dumps(dict(nearest_vertex_indices=nearest,native_to_vertex_distance_m=[float(np.linalg.norm(verts[j]-p)) for p,j in zip(points,nearest)],samples=results,scope='Offline alternative world orientation; no native execution or changes to physics. Isolated anchors do not establish a continuous path.'),indent=2))

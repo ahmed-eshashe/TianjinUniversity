@@ -1,0 +1,81 @@
+{
+  "tag": "route_supported_load_06",
+  "arm_rad": [
+    1.013544269017071,
+    1.194306715997249,
+    0.23383221260704876,
+    1.1746626038390218,
+    2.388903783327024,
+    0.327019897548558,
+    1.0403725517284217
+  ],
+  "joint_rad": [
+    0.6196231501028546,
+    0.11192096213851568,
+    1.0438597695695089,
+    1.275315224499748,
+    1.58499994900944,
+    1.5849999933281893
+  ],
+  "knife_pose_xyzw": [
+    -0.0015865243040024957,
+    -0.643996621966362,
+    0.15235383979976178,
+    0.5,
+    0.4999999999999999,
+    0.5,
+    0.5000000000000001
+  ],
+  "hand_command": [
+    0.624308180566914,
+    0.13081224554615709,
+    1.059579983951873,
+    1.2886449974660836,
+    1.5876765522943017,
+    1.595106987220443
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 9.0,
+  "control": "fixed_wrench",
+  "scope": "Initialized palm-supported wrap with thumb/finger or palm/finger opposition; 1 N blade-up load diagnostic, not pickup or cutting qualification.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.3,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 3,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "supported_wrap_v2",
+    "opposition_rule": "A loaded finger must oppose either the loaded thumb or loaded palm (dot < -0.5). Palm and thumb each >0.3 N; at least three fingers each >0.3 N; all other original limits unchanged.",
+    "rationale": "Palm can cradle the handle while thumb opposes fingers. Requiring palm itself to oppose fingers excludes this valid contact topology. Old results remain unchanged; future tests use this declared contract."
+  },
+  "load_hand_command": [
+    0.6530097868329311,
+    0.17333105341594626,
+    1.1354533780317506,
+    1.3086013157809462,
+    1.5783954231594113,
+    1.6000000186820897
+  ],
+  "load_vector_local_N": [
+    0,
+    1,
+    0
+  ],
+  "load_point_local_m": [
+    -0.26,
+    0,
+    0
+  ],
+  "com_local_m": [
+    -0.15620795,
+    0.00558425,
+    0.00141868
+  ]
+}

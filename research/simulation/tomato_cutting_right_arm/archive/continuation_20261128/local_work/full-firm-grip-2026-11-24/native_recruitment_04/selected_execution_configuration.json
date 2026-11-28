@@ -1,0 +1,370 @@
+{
+  "profile": "tripod_medium",
+  "args": {
+    "output": "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/native_recruitment_04",
+    "shift": -0.025,
+    "goal_force": 4.0,
+    "lift": 0.08,
+    "grasp": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/grasp_candidate_v09.json",
+    "freeze_lift": false,
+    "thumb_force": 10.0,
+    "compliant": true,
+    "thumb_effort": 0.75,
+    "finger_effort": 0.12,
+    "hand_damping": 3.0,
+    "velocity_iterations": 4,
+    "solver": 0,
+    "close_seconds": 12.0,
+    "lift_route": null,
+    "lift_seconds": 5.0,
+    "hold_seconds": 6.0,
+    "render": true,
+    "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/medium_original_handle_v01.usda",
+    "physics_hz": 1920,
+    "neutral_start": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/reports/neutral_start.json",
+    "dx": 0.006609486391572883,
+    "dy": 0.004456882709862664,
+    "yaw_deg": 8.367215286948706,
+    "control_hz": 20,
+    "record_demo": false,
+    "policy": null,
+    "joint_space_approach": true,
+    "finger_extra_flex": 0.1,
+    "vision_ablation": "none",
+    "rest_roll_deg": 0.0,
+    "teacher_wrist_yaw_deg": 0.0,
+    "teacher_target": false,
+    "teacher_along_shift": 0.0,
+    "balance_timeout": 8.0,
+    "visual_checkpoint": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_generalization_20261114_v33/policies/grasp_vision_v02_expanded/best.pt"
+  },
+  "hand_configuration": {
+    "zheight": 0.001,
+    "hand_target_world": [
+      [
+        0.736031716212657,
+        0.17566850256209915,
+        -0.6537567513507143,
+        -0.10284429982832927
+      ],
+      [
+        0.030730495607210764,
+        -0.9734178411571316,
+        -0.22696551094103157,
+        -0.7071885810479556
+      ],
+      [
+        -0.6762491769819652,
+        0.14696354556344263,
+        -0.7218647843652135,
+        0.12881394903914942
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hand_in_knife": [
+      [
+        -0.042853472026751084,
+        -0.9772756786614817,
+        -0.20759534636400517,
+        -0.10997659211454802
+      ],
+      [
+        0.5608877830210978,
+        0.1484188675681951,
+        -0.8144794255274048,
+        0.049638965883141595
+      ],
+      [
+        0.8267819995578817,
+        -0.1513409648658068,
+        0.541781725015302,
+        -0.10810253902746876
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hand_from_knife": [
+      [
+        -0.042853472026751174,
+        0.5608877830210984,
+        0.8267819995578829,
+        0.05682246503498126
+      ],
+      [
+        -0.9772756786614832,
+        0.14841886756819536,
+        -0.151340964865807,
+        -0.13120515036011515
+      ],
+      [
+        -0.20759534636400548,
+        -0.8144794255274057,
+        0.5417817250153025,
+        0.07616726775715918
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "q": [
+      1.4837221888514665,
+      1.7691916031854726,
+      0.3078391495074214,
+      0.06855692963327845,
+      2.9769635861636483,
+      0.21429676956241922,
+      -0.7200679830856305
+    ],
+    "hand_joint_rad": [
+      0.9455827496252832,
+      0.20618378760789702,
+      0.8516973059079402,
+      0.8805657003993765,
+      1.5,
+      1.5698159089487416
+    ],
+    "pre_hand_joint_rad": [
+      0.9418606162071228,
+      0.015,
+      0.7071954092828707,
+      0.7900296858592551,
+      0.1,
+      0.1
+    ],
+    "contact_errors_mm": [
+      1.0333843276349877,
+      1.067421686570975,
+      1.1268541788119935
+    ],
+    "normal_errors": [
+      0.1679372077191142,
+      0.4829291866320717,
+      0.11382910575560189
+    ],
+    "gaps": {
+      "right_rh_thumb_distal": {
+        "board": 0.003982887583813308,
+        "handle": -0.000119685193418307,
+        "blade": 0.004044667370247945
+      },
+      "right_rh_thumb_metacarpals": {
+        "board": 0.04115128917441489,
+        "handle": 0.021872369222731104,
+        "blade": 0.0293543867247672
+      },
+      "right_rh_thumb_metacarpals_base2": {
+        "board": 0.09055133010089866,
+        "handle": 0.06619852250000666,
+        "blade": 0.07815299974538968
+      },
+      "right_rh_index_distal": {
+        "board": 0.007767143829514055,
+        "handle": 0.00038791525196973237,
+        "blade": 0.0054668922031266935
+      },
+      "right_rh_index_proximal": {
+        "board": 0.018127605445033473,
+        "handle": 0.0328030689657936,
+        "blade": 0.02119008171829806
+      },
+      "right_rh_middle_distal": {
+        "board": 0.005155586372691829,
+        "handle": 8.103009757669949e-05,
+        "blade": 0.022920134452574074
+      },
+      "right_rh_middle_proximal": {
+        "board": 0.0139044674566559,
+        "handle": 0.032212074897381884,
+        "blade": 0.03093504091966497
+      },
+      "right_rh_ring_distal": {
+        "board": 0.020875644070193128,
+        "handle": 0.00871729593060143,
+        "blade": 0.04749213184249291
+      },
+      "right_rh_ring_proximal": {
+        "board": 0.02063347102619994,
+        "handle": 0.010445930791255095,
+        "blade": 0.04542797390774184
+      },
+      "right_rh_pinky_distal": {
+        "board": 0.023665898398126977,
+        "handle": 0.006225022826360536,
+        "blade": 0.06493914384360303
+      },
+      "right_rh_pinky_proximal": {
+        "board": 0.0231659995327036,
+        "handle": 0.006820120739835223,
+        "blade": 0.0633343350036368
+      },
+      "right_rh_hand_base_link": {
+        "board": 0.04588062732996634,
+        "handle": 0.0375773917889506,
+        "blade": 0.0510779560579339
+      }
+    },
+    "pre_gaps": {
+      "right_rh_thumb_distal": {
+        "board": 0.004053979771034645,
+        "handle": 0.0022066583173763754,
+        "blade": 0.0054608569475499205
+      },
+      "right_rh_thumb_metacarpals": {
+        "board": 0.04125107822089119,
+        "handle": 0.02224655330304816,
+        "blade": 0.029701736148800326
+      },
+      "right_rh_thumb_metacarpals_base2": {
+        "board": 0.09055133010089866,
+        "handle": 0.06619852250000666,
+        "blade": 0.07815299974538968
+      },
+      "right_rh_index_distal": {
+        "board": 0.0035161390596611594,
+        "handle": 0.006244331919294528,
+        "blade": 0.003912541589224026
+      },
+      "right_rh_index_proximal": {
+        "board": 0.018362175064393728,
+        "handle": 0.03469676145163479,
+        "blade": 0.022808227505719064
+      },
+      "right_rh_middle_distal": {
+        "board": 0.0008936434936450185,
+        "handle": 0.005736684125595561,
+        "blade": 0.02209701639686065
+      },
+      "right_rh_middle_proximal": {
+        "board": 0.014038498481879519,
+        "handle": 0.03415209760173573,
+        "blade": 0.03239118726265723
+      },
+      "right_rh_ring_distal": {
+        "board": 0.020875644070193128,
+        "handle": 0.00871729593060143,
+        "blade": 0.04749213184249291
+      },
+      "right_rh_ring_proximal": {
+        "board": 0.02063347102619994,
+        "handle": 0.010445930791255095,
+        "blade": 0.04542797390774184
+      },
+      "right_rh_pinky_distal": {
+        "board": 0.023665898398126977,
+        "handle": 0.006225022826360536,
+        "blade": 0.06493914384360303
+      },
+      "right_rh_pinky_proximal": {
+        "board": 0.0231659995327036,
+        "handle": 0.006820120739835223,
+        "blade": 0.0633343350036368
+      },
+      "right_rh_hand_base_link": {
+        "board": 0.04588062732996634,
+        "handle": 0.0375773917889506,
+        "blade": 0.0510779560579339
+      }
+    },
+    "targets": [
+      {
+        "point": [
+          -0.15667529005006142,
+          0.02296543276613674,
+          0.001
+        ],
+        "normal": [
+          -0.024087347037892143,
+          0.9997098577650798,
+          -0.0
+        ]
+      },
+      {
+        "point": [
+          -0.1596713435859222,
+          -0.00024393572384460123,
+          0.001
+        ],
+        "normal": [
+          -0.3066673600303977,
+          -0.9518167524748059,
+          5.4805166957913e-07
+        ]
+      },
+      {
+        "point": [
+          -0.14150544511183397,
+          -0.005324306455038287,
+          0.001
+        ],
+        "normal": [
+          -0.2179591210476162,
+          -0.9759578994773036,
+          0.0
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "dz": 0.045,
+        "pe": 4.1703427039968097e-07,
+        "re": 2.205697736811392e-06
+      },
+      {
+        "dz": 0,
+        "pe": 5.290633495852125e-06,
+        "re": 2.857894832034758e-05
+      },
+      {
+        "dz": 0.012,
+        "pe": 3.703868891922901e-07,
+        "re": 1.9773286116470254e-06
+      },
+      {
+        "dz": 0.08,
+        "pe": 7.171949068491486e-08,
+        "re": 7.328473946201367e-07
+      }
+    ],
+    "nfev": 39,
+    "wall_s": 23.087616256998444,
+    "pass_screen": false,
+    "scope": "Conditional native candidate: place contact points on handle side faces with thumb longitudinally between index and middle. The old transferred pad-normal test failed; actual contact normals and retention must be checked natively. No physical gate pass claimed.",
+    "conditional_native_trial_checks": {
+      "pre_clearance_board_m": 0.0008936434936450185,
+      "pre_clearance_handle_m": 0.0022066583173763754,
+      "closed_clearance_blade_m": 0.004044667370247945,
+      "reachable": true,
+      "quasistatic_handle_face_wrench_feasible": true
+    }
+  },
+  "sequence": "sequence_tripod_preflight_v01.py",
+  "selector": {
+    "image_selected_profile": "tripod_medium",
+    "shared_handle_grip_mapping": false,
+    "profile": "tripod_medium",
+    "grasp_variant": "tripod_medium",
+    "confidence": 1.0,
+    "style_probabilities": [
+      5.552378556927806e-10,
+      3.1346310963575874e-11,
+      1.0
+    ],
+    "source": "Current head RGB-D crop aligned by image-predicted grasp landmarks",
+    "external_family_or_rest_pose_input": false,
+    "checkpoint": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_shape_grips_20261115_v40/learned_models/supported_selector_v02/best.pt",
+    "checkpoint_sha256": "9199c64b62123998a9adbe797c3aae1bab5f27397f216ef1a8ef17b7be189ed4"
+  },
+  "original_physics_limits_unchanged": true
+}

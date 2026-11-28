@@ -1,0 +1,43 @@
+ from scipy.spatial.transform import Slerp
+ route_rows=review['relative_route'];rf=np.array([x['fraction'] for x in route_rows]);relative_rotations=Slerp(rf,Rotation.from_matrix([x['hand_rotation_in_knife'] for x in route_rows]));relative_translations=np.array([x['hand_root_in_knife_m'] for x in route_rows]);kin.lower[-2:]=np.maximum(kin.lower[-2:],-.85);kin.upper[-2:]=np.minimum(kin.upper[-2:],.85);kin.upper[1]=min(kin.upper[1],1.9);kin.upper[3]=min(kin.upper[3],2.2)
+ phase='object_relative_transfer';samples=[];passed=False;reason=None;maxslip=0.;maxrot=0.;maxload=0.;hold_windows=0;lost_windows=0;parts=['palm','thumb',*fingers];sum_load=np.zeros(6);sum_normal=np.zeros((6,3));average={};metrics={};commands=np.array(review['route_commands']);geometries=np.array(review['route_geometries']);fractions=np.array(review['route_fractions']);velocity=torch.zeros_like(target);hold_arm=None;hold_reference=None
+ target[0,right+hids]=torch.tensor(review['command_target'],dtype=torch.float32);T0=matrix(knife.data.root_pose_w.torch[0].numpy());Tcommand=T0.copy();H0=matrix(r.data.body_link_pose_w.torch[0,palm_id].numpy());desired_r=np.array(route_rows[0]['hand_rotation_in_knife']);desired_t=np.array(route_rows[0]['hand_root_in_knife_m'])
+ try:
+  for _ in range(round(review['max_s']*args.physics_hz)):
+   if step%96==0:
+    time_fraction=float(np.clip((step*dt-1.)/review['route_duration_s'],0,1));fraction=time_fraction**3*(10-15*time_fraction+6*time_fraction*time_fraction);fraction_rate=30*time_fraction*time_fraction*(1-time_fraction)**2/review['route_duration_s'];i=min(len(fractions)-2,max(0,int(np.searchsorted(fractions,fraction,side='right')-1)));u=(fraction-fractions[i])/(fractions[i+1]-fractions[i]);goal=(1-u)*commands[i]+u*commands[i+1];vel=(geometries[i+1]-geometries[i])/(fractions[i+1]-fractions[i])*fraction_rate;desired_r=relative_rotations(fraction).as_matrix();desired_t=(1-u)*relative_translations[i]+u*relative_translations[i+1]
+    Tcommand=matrix(knife.data.root_pose_w.torch[0].numpy());Hactual=matrix(r.data.body_link_pose_w.torch[0,palm_id].numpy())
+    if fraction<.9999:
+     wrist_r=Tcommand[:3,:3]@desired_r;wrist_t=Tcommand[:3,3]+Tcommand[:3,:3]@desired_t;arm,pe,re=kin.solve(wrist_t+wrist_r@PALM_OFFSET,wrist_r,target[0,right].numpy());
+     if pe>.0002 or re>.002:raise ValueError(('Feedback IK failure',pe,re))
+     if float(np.max(abs(arm-((1-u)*geometries[i,:7]+u*geometries[i+1,:7]))))>.25:raise ValueError('Feedback arm correction exceeds preflight neighbourhood')
+     goal[:7]=arm
+    else:
+     if hold_arm is None:hold_arm=r.data.joint_pos.torch[0,right].numpy().copy();hold_reference=np.linalg.inv(Hactual)@Tcommand
+     goal[:7]=hold_arm;goal[7:]=np.array(review['final_hand_command']);vel[:]=0
+    old=target[0,right+hids].clone();bound=torch.tensor([.04]*7+[.02]*6);target[0,right+hids]=old+torch.clamp(torch.tensor(goal,dtype=torch.float32)-old,-bound,bound);velocity[:]=0;velocity[0,hids]=torch.tensor(np.clip(vel[7:],-.2,.2),dtype=torch.float32)
+   effort=torch.zeros_like(target);effort[:,arms]=r.data.gravity_compensation_forces.torch[:,arms];r.set_joint_position_target_index(target=target);r.set_joint_velocity_target_index(target=velocity);r.set_joint_effort_target_index(target=effort);r.write_data_to_sim();knife.write_data_to_sim();sim.step(render=False);r.update(dt);knife.update(dt);step+=1
+   last=observe();current=matrix(last['knife_pose']);Hcurrent=matrix(last['hand_pose']);relative=np.linalg.inv(Hcurrent)@current;expected=np.eye(4);expected[:3,:3]=desired_r.T;expected[:3,3]=-desired_r.T@desired_t
+   if hold_reference is not None:expected=hold_reference
+   slip=float(np.linalg.norm(relative[:3,:3]@hc+relative[:3,3]-expected[:3,:3]@hc-expected[:3,3]));rotation=float(Rotation.from_matrix(relative[:3,:3]@expected[:3,:3].T).magnitude());maxslip=max(maxslip,slip);maxrot=max(maxrot,rotation);maxload=max(maxload,last['force_max_N']);world_drift=float(np.linalg.norm(current[:3,:3]@hc+current[:3,3]-T0[:3,:3]@hc-T0[:3,3]));world_rotation=float(Rotation.from_matrix(current[:3,:3]@T0[:3,:3].T).magnitude());kv=np.array(last['knife_velocity'])
+   if slip>.01 or rotation>.261799:raise ValueError(('Planned relative-grip tracking limit',slip,rotation))
+   if world_drift>.10 or world_rotation>np.pi/4 or np.linalg.norm(kv[:3])>.2 or np.linalg.norm(kv[3:])>1.:raise ValueError(('Acquisition workspace/knife-speed limit',world_drift,world_rotation,kv.tolist()))
+   if last['minimum_tool_height_m']<.003 or last['support_N']>.05:raise ValueError('Knife no longer unsupported')
+   for contact in last['contacts']:
+    if contact['part'] in parts:
+     j=parts.index(contact['part']);sum_load[j]+=contact['force_N'];sum_normal[j]+=contact['force_N']*np.array(contact['normal'])
+   if step%96==0:
+    mean=sum_load/96;normal=sum_normal/np.maximum(np.linalg.norm(sum_normal,axis=1,keepdims=True),1e-12);loaded=[j for j in range(2,6) if mean[j]>.3];opposed=any(float(normal[j]@normal[k])<-.5 for j in [0,1] for k in loaded);transfer_valid=bool(mean[1]>.3 and len(loaded)>=2 and opposed);lost_windows=0 if transfer_valid else lost_windows+1;valid=bool(mean[0]>.3 and mean[1]>.3 and len(loaded)>=3 and opposed);hold_windows=hold_windows+1 if valid and hold_arm is not None else 0;average=dict(zip(parts,mean.tolist()));metrics=dict(natural_opposed=opposed,loaded_fingers=[parts[j] for j in loaded],valid=valid,hold_s=hold_windows*.05,transfer_valid=transfer_valid,lost_support_s=lost_windows*.05)
+    samples.append(dict(sim_s=step*dt,fraction=fraction,relative_tracking_error_m=slip,relative_tracking_rotation_rad=rotation,world_drift_m=world_drift,world_rotation_rad=world_rotation,mean_loads=average,metrics=metrics,command_target=target[0,right+hids].tolist(),actual_q=r.data.joint_pos.torch[0,right+hids].tolist(),hand_pose=last['hand_pose'],knife_pose=last['knife_pose']));sum_load[:]=0;sum_normal[:]=0
+    if step%960==0:print('PROGRESS',step*dt,fraction,slip,world_drift,average,metrics,flush=True)
+    if step*dt>1 and lost_windows>4:raise ValueError('Opposing support absent for >0.2 seconds')
+    if hold_windows>=60:passed=True;break
+  if not passed:reason='Final natural wrap support not sustained'
+ except Exception as e:reason=repr(e)
+ if (out/'stop_state.json').exists():
+  stop=json.loads((out/'stop_state.json').read_text());maxload=max([maxload]+[float(x[2]) for x in stop['bad'] if isinstance(x[2],(float,int))])
+ capture('final');(out/'result.json').write_text(json.dumps(dict(scope=review['scope'],passed=passed,reason=reason,sim_s=step*dt,max_relative_tracking_error_m=maxslip,max_relative_tracking_rotation_rad=maxrot,max_contact_load_N=maxload,last=last,samples=samples,metrics=metrics,mean_loads=average,final_command_target=target[0].tolist(),training=False,demonstration_collection=False),indent=2));print('OBJECT_RELATIVE_RESULT',passed,reason,flush=True)
+except Exception:
+ (out/'failure.txt').write_text(traceback.format_exc());traceback.print_exc()
+finally:
+ if app:app.close()

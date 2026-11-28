@@ -1,0 +1,479 @@
+{
+  "scope": "Isolated candidate-A grip engineering; no training or demonstration collection.",
+  "baseline_files_checked": 217,
+  "baseline_changed": [],
+  "native_tests": [
+    {
+      "test": "anchored_feedback_transfer_16",
+      "passed": false,
+      "reason": "ValueError(('Planned relative-grip tracking limit', 0.010048354001115792, 0.18671903939528225))",
+      "sim_s": 5.950520833333333,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 7.864078521728516,
+      "scope": "Measured-knife feedback blended with the nominal pose and reduced to a reachable IK target. Privileged isolated transfer diagnostic, not full pickup.",
+      "retention_metrics": {
+        "max_relative_tracking_error_m": 0.010048354001115792,
+        "max_relative_tracking_rotation_rad": 0.18671903939528225
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/anchored_feedback_transfer_16/result.json"
+    },
+    {
+      "test": "axial_gravity_cage_hold_27",
+      "passed": false,
+      "reason": "Natural grip support criterion not sustained",
+      "sim_s": 8.0,
+      "max_slip_m": 0.00031597633646708145,
+      "max_rotation_rad": 0.003763081244492092,
+      "max_contact_load_N": 4.988956451416016,
+      "scope": "Initialized cage tilted to align gravity with combined axial/palm seating direction. Four-finger hold only, not pickup or seated grip.",
+      "retention_metrics": {
+        "max_slip_m": 0.00031597633646708145,
+        "max_rotation_rad": 0.003763081244492092
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/axial_gravity_cage_hold_27/result.json"
+    },
+    {
+      "test": "axial_gravity_cage_hold_27b",
+      "passed": true,
+      "reason": null,
+      "sim_s": 3.1,
+      "max_slip_m": 0.0002613488645824491,
+      "max_rotation_rad": 0.0032835849154435022,
+      "max_contact_load_N": 4.929421424865723,
+      "scope": "Initialized cage tilted to align gravity with combined axial/palm seating direction. Four-finger hold only, not pickup or seated grip.",
+      "retention_metrics": {
+        "max_slip_m": 0.0002613488645824491,
+        "max_rotation_rad": 0.0032835849154435022
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/axial_gravity_cage_hold_27b/result.json"
+    },
+    {
+      "test": "cage_balanced_closure_21",
+      "passed": false,
+      "reason": "ValueError(('Controlled closure envelope exceeded', 0.035521106134625315, 0.6033966896051088, [0.008207404986023903, 0.004918466322124004, -0.014127673581242561, 0.17806939780712128, 0.9454572200775146, 0.38510555028915405]))",
+      "sim_s": 7.583854166666667,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 13.123998403549194,
+      "scope": "Initialized four-finger cage with slower thumb/index/middle closure and faster ring/little-finger follow-up under lower soft force caps. Diagnostic only; not pickup.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.035521106134625315,
+        "max_acquisition_rotation_rad": 0.6040236419290761,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/cage_balanced_closure_21/result.json"
+    },
+    {
+      "test": "cage_power_closure_18",
+      "passed": false,
+      "reason": "ValueError(('Controlled closure envelope exceeded', 0.0006379110698231452, 0.01899297113051326, [-0.0024604136124253273, 0.006523871328681707, -0.01694771833717823, 0.7141468524932861, -0.7675781846046448, -0.015606355853378773]))",
+      "sim_s": 0.08072916666666667,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 4.6661704778671265,
+      "scope": "Gentle force-limited whole-hand closure from an initialized four-finger cage, arm fixed. Final palm-supported stationary hold checked separately. Not a pickup.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.0006379110698231452,
+        "max_acquisition_rotation_rad": 0.01899297113051326,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/cage_power_closure_18/result.json"
+    },
+    {
+      "test": "cage_power_closure_19",
+      "passed": false,
+      "reason": "ValueError(('Controlled closure envelope exceeded', 0.02002100423425497, 0.307828485562762, [0.007862534373998642, 0.006788473576307297, -0.028757240623235703, 0.03167952224612236, 1.106557011604309, 0.22387003898620605]))",
+      "sim_s": 7.357291666666667,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 13.343724250793457,
+      "scope": "Gentle force-limited whole-hand closure from an initialized four-finger cage, arm fixed. Final palm-supported stationary hold checked separately. Not a pickup.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.020036326729022873,
+        "max_acquisition_rotation_rad": 0.307828485562762,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/cage_power_closure_19/result.json"
+    },
+    {
+      "test": "cage_yaw_closure_20",
+      "passed": false,
+      "reason": "ValueError('Opposing three-finger support absent for >0.2 s')",
+      "sim_s": 8.55,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 13.83655834197998,
+      "scope": "Initialized four-finger cage with slow thumb-yaw decrease and force-limited closure. Diagnostic only; not a pickup.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.02648821428655889,
+        "max_acquisition_rotation_rad": 0.41916418586728543,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/cage_yaw_closure_20/result.json"
+    },
+    {
+      "test": "contact_directed_seating_22b",
+      "passed": false,
+      "reason": "No sustained natural palm-supported hold after closure",
+      "sim_s": 25.0,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 8.9337158203125,
+      "scope": "Initialized cage with contact-normal kinematic seating and orientation feedback. Privileged diagnostic teacher, not learned behavior or board pickup.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.009812791397580225,
+        "max_acquisition_rotation_rad": 0.35185501677410247,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/contact_directed_seating_22b/result.json"
+    },
+    {
+      "test": "cooked_wrench_hold_01",
+      "passed": true,
+      "reason": null,
+      "sim_s": 3.1,
+      "max_slip_m": 0.00035933777415861215,
+      "max_rotation_rad": 0.022775942909210894,
+      "max_contact_load_N": 12.716259121894836,
+      "scope": "Cooked-shape equilibrium endpoint diagnostic. Not a pickup or regrasp.",
+      "retention_metrics": {
+        "max_slip_m": 0.00035933777415861215,
+        "max_rotation_rad": 0.022775942909210894
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/cooked_wrench_hold_01/result.json"
+    },
+    {
+      "test": "cutting_reaction_1N_02",
+      "passed": false,
+      "reason": "ValueError(('Retention limit', 0.006828986507884981, 0.2643766116862615))",
+      "sim_s": 4.278645833333333,
+      "max_slip_m": 0.006828986507884981,
+      "max_rotation_rad": 0.2643766116862615,
+      "max_contact_load_N": 17.99306011199951,
+      "scope": "Initialized cooked natural grip, model-derived preload ramp, then 1 N blade-point reaction probe. Not complete pickup or tomato cutting.",
+      "retention_metrics": {
+        "max_slip_m": 0.006828986507884981,
+        "max_rotation_rad": 0.2643766116862615
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/cutting_reaction_1N_02/result.json"
+    },
+    {
+      "test": "full_pose_axial_seating_28",
+      "passed": false,
+      "reason": "ValueError(('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', '/dual_ar5_o6/MountedKnife', 450.2245149612427), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 202.31830954551697), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_middle_proximal/right_rh_middle_distal', '/dual_ar5_o6/MountedKnife', 125.51842311024666), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_ring_proximal/right_rh_ring_distal', '/dual_ar5_o6/MountedKnife', 74.29011607170105), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', 450.2245149612427)]))",
+      "sim_s": 5.760416666666667,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 450.2245149612427,
+      "scope": "Full relative-pose contact-normal motion from validated tilted cage toward the separately modeled palm-supported endpoint. Initialized-grip diagnostic, not pickup or training.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.0018876798571091302,
+        "max_acquisition_rotation_rad": 0.026620464653855876,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/full_pose_axial_seating_28/result.json"
+    },
+    {
+      "test": "full_pose_axial_seating_28_repeat",
+      "passed": false,
+      "reason": "ValueError(('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', '/dual_ar5_o6/MountedKnife', 450.2245149612427), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 202.31830954551697), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_middle_proximal/right_rh_middle_distal', '/dual_ar5_o6/MountedKnife', 125.51842311024666), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_ring_proximal/right_rh_ring_distal', '/dual_ar5_o6/MountedKnife', 74.29011607170105), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', 450.2245149612427)]))",
+      "sim_s": 5.760416666666667,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 450.2245149612427,
+      "scope": "Repeat of the first eight seconds of test 28 with identical commands/physics and extra contact-state diagnostics. Not a new success qualification.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.0018876798571091302,
+        "max_acquisition_rotation_rad": 0.026620464653855876,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/full_pose_axial_seating_28_repeat/result.json"
+    },
+    {
+      "test": "gravity_assisted_cage_hold_25",
+      "passed": true,
+      "reason": null,
+      "sim_s": 3.15,
+      "max_slip_m": 0.0036971207910187734,
+      "max_rotation_rad": 0.2207090280415313,
+      "max_contact_load_N": 25.737013816833496,
+      "scope": "Initialized cage in a gravity-assisted palm-up orientation. Four-finger hold validation only; not pickup or seating.",
+      "retention_metrics": {
+        "max_slip_m": 0.0036971207910187734,
+        "max_rotation_rad": 0.2207090280415313
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/gravity_assisted_cage_hold_25/result.json"
+    },
+    {
+      "test": "gravity_assisted_seating_26",
+      "passed": false,
+      "reason": "ValueError('Opposing three-finger support absent for >0.2 s')",
+      "sim_s": 7.1,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 25.737013816833496,
+      "scope": "Slow contact-guided closure from separately validated gravity-assisted cage. Initialized grip diagnostic, not board pickup or training.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.010883803253151208,
+        "max_acquisition_rotation_rad": 0.23388267381408534,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/gravity_assisted_seating_26/result.json"
+    },
+    {
+      "test": "gravity_retained_preload_14",
+      "passed": false,
+      "reason": "ValueError(('World knife retention limit during transfer', 0.010004873937322327, 0.1838338918849659))",
+      "sim_s": 5.958854166666667,
+      "max_slip_m": 0.010004873937322327,
+      "max_rotation_rad": 0.1838338918849659,
+      "max_contact_load_N": 4.8960466384887695,
+      "scope": "Gravity-directed transfer with retained baseline preload, followed by a planned final wrap preload. Restored pinch diagnostic; not full pickup.",
+      "retention_metrics": {
+        "max_slip_m": 0.010004873937322327,
+        "max_rotation_rad": 0.1838338918849659
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/gravity_retained_preload_14/result.json"
+    },
+    {
+      "test": "gravity_wrist_clear_transfer_13",
+      "passed": false,
+      "reason": "ValueError(('World knife retention limit during transfer', 0.00767091356832337, 0.2618937705198304))",
+      "sim_s": 6.051041666666666,
+      "max_slip_m": 0.007702080114767477,
+      "max_rotation_rad": 0.2618937705198304,
+      "max_contact_load_N": 5.369836688041687,
+      "scope": "Restored pinch rotated 300 degrees around knife axis; gravity-directed surface transfer. Diagnostic, not full visual pickup.",
+      "retention_metrics": {
+        "max_slip_m": 0.007702080114767477,
+        "max_rotation_rad": 0.2618937705198304
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/gravity_wrist_clear_transfer_13/result.json"
+    },
+    {
+      "test": "object_relative_transfer_15",
+      "passed": false,
+      "reason": "ValueError(('Feedback IK failure', 0.0008341948887101309, 0.006786925135649543))",
+      "sim_s": 0.55,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 4.429137229919434,
+      "scope": "Privileged measured-knife feedback transfer with planned hand/handle tracking. Final stationary hold retains 10 mm/15 degree limits. Restored pinch diagnostic, not full visual pickup.",
+      "retention_metrics": {
+        "max_relative_tracking_error_m": 0.0006375789138370056,
+        "max_relative_tracking_rotation_rad": 0.025606502726682828
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/object_relative_transfer_15/result.json"
+    },
+    {
+      "test": "palm_advance_seating_23",
+      "passed": false,
+      "reason": "ValueError('Palm advance exceeds 40 mm')",
+      "sim_s": 23.5,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 8.9337158203125,
+      "scope": "Initialized cage with slow palm advance, contact-normal finger yielding and knife-orientation feedback. Privileged diagnostic, not learned behavior or board pickup.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.010366850401802213,
+        "max_acquisition_rotation_rad": 0.3695052718636425,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm_advance_seating_23/result.json"
+    },
+    {
+      "test": "route_clear_hold_05",
+      "passed": false,
+      "reason": "Natural grip support criterion not sustained",
+      "sim_s": 8.0,
+      "max_slip_m": 0.0005246664531680213,
+      "max_rotation_rad": 0.05395689961996011,
+      "max_contact_load_N": 21.843539714813232,
+      "scope": "Route-terminal cooked-shape equilibrium endpoint diagnostic. Not pickup or regrasp.",
+      "retention_metrics": {
+        "max_slip_m": 0.0005246664531680213,
+        "max_rotation_rad": 0.05395689961996011
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_clear_hold_05/result.json"
+    },
+    {
+      "test": "route_initial_audit_04",
+      "passed": false,
+      "reason": "ValueError(('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals', '/dual_ar5_o6/MountedKnife', 71.33578491210938), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals', 71.33578491210938)]))",
+      "sim_s": 0.0005208333333333333,
+      "max_slip_m": 0.0,
+      "max_rotation_rad": 0.0,
+      "max_contact_load_N": 71.33578491210938,
+      "scope": "Route-terminal cooked-shape equilibrium endpoint diagnostic. Not pickup or regrasp.",
+      "retention_metrics": {
+        "max_slip_m": 0.0,
+        "max_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_initial_audit_04/result.json"
+    },
+    {
+      "test": "route_supported_down_07",
+      "passed": true,
+      "reason": null,
+      "sim_s": 8.5,
+      "max_slip_m": 0.0005495484884599452,
+      "max_rotation_rad": 0.05395689961996011,
+      "max_contact_load_N": 21.843539714813232,
+      "scope": "Initialized palm-supported wrap under blade load [0, -1, 0] N; not a pickup or tomato-cutting test.",
+      "retention_metrics": {
+        "max_slip_m": 0.0005495484884599452,
+        "max_rotation_rad": 0.05395689961996011
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_supported_down_07/result.json"
+    },
+    {
+      "test": "route_supported_load_06",
+      "passed": true,
+      "reason": null,
+      "sim_s": 8.5,
+      "max_slip_m": 0.0005057197081186081,
+      "max_rotation_rad": 0.05395689961996011,
+      "max_contact_load_N": 21.843539714813232,
+      "scope": "Initialized palm-supported wrap with thumb/finger or palm/finger opposition; 1 N blade-up load diagnostic, not pickup or cutting qualification.",
+      "retention_metrics": {
+        "max_slip_m": 0.0005057197081186081,
+        "max_rotation_rad": 0.05395689961996011
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_supported_load_06/result.json"
+    },
+    {
+      "test": "route_supported_side_minus_09",
+      "passed": true,
+      "reason": null,
+      "sim_s": 8.5,
+      "max_slip_m": 0.0005057197081186081,
+      "max_rotation_rad": 0.05395689961996011,
+      "max_contact_load_N": 21.843539714813232,
+      "scope": "Initialized palm-supported wrap under blade load [0, 0, -0.5] N; not a pickup or tomato-cutting test.",
+      "retention_metrics": {
+        "max_slip_m": 0.0005057197081186081,
+        "max_rotation_rad": 0.05395689961996011
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_supported_side_minus_09/result.json"
+    },
+    {
+      "test": "route_supported_side_plus_08",
+      "passed": true,
+      "reason": null,
+      "sim_s": 8.5,
+      "max_slip_m": 0.0005059707894759487,
+      "max_rotation_rad": 0.05395689961996011,
+      "max_contact_load_N": 21.843539714813232,
+      "scope": "Initialized palm-supported wrap under blade load [0, 0, 0.5] N; not a pickup or tomato-cutting test.",
+      "retention_metrics": {
+        "max_slip_m": 0.0005059707894759487,
+        "max_rotation_rad": 0.05395689961996011
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_supported_side_plus_08/result.json"
+    },
+    {
+      "test": "route_wrap_hold_03",
+      "passed": false,
+      "reason": "ValueError(('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals', '/dual_ar5_o6/MountedKnife', 71.33578491210938), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals', 71.33578491210938)]))",
+      "sim_s": 0.0005208333333333333,
+      "max_slip_m": 0.0,
+      "max_rotation_rad": 0.0,
+      "max_contact_load_N": 71.33578491210938,
+      "scope": "Route-terminal cooked-shape equilibrium endpoint diagnostic. Not pickup or regrasp.",
+      "retention_metrics": {
+        "max_slip_m": 0.0,
+        "max_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/route_wrap_hold_03/result.json"
+    },
+    {
+      "test": "side_cage_hold_17",
+      "passed": true,
+      "reason": null,
+      "sim_s": 3.3,
+      "max_slip_m": 0.0023827479360670548,
+      "max_rotation_rad": 0.0474914504197756,
+      "max_contact_load_N": 8.9337158203125,
+      "scope": "Initialized four-finger side-contact cage retaining thumb/index witnesses. Preparatory grasp, not palm-supported wrap or pickup.",
+      "retention_metrics": {
+        "max_slip_m": 0.0023827479360670548,
+        "max_rotation_rad": 0.0474914504197756
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/side_cage_hold_17/result.json"
+    },
+    {
+      "test": "surface_retained_preload_11",
+      "passed": false,
+      "reason": "ValueError(('World knife retention limit during transfer', 0.010125439256195471, 0.08545209046876459))",
+      "sim_s": 3.8333333333333335,
+      "max_slip_m": 0.010125439256195471,
+      "max_rotation_rad": 0.08545209046876459,
+      "max_contact_load_N": 13.116711139678955,
+      "scope": "Restored raised pinch followed by surface route retaining empirically validated baseline preload offsets. Isolated transfer diagnostic; no full pickup.",
+      "retention_metrics": {
+        "max_slip_m": 0.010125439256195471,
+        "max_rotation_rad": 0.08545209046876459
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/surface_retained_preload_11/result.json"
+    },
+    {
+      "test": "surface_slow_prefix_12",
+      "passed": false,
+      "reason": "ValueError(('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', '/dual_ar5_o6/MountedKnife', 268.71045422554016), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 96.69688802957535), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_middle_proximal/right_rh_middle_distal', '/dual_ar5_o6/MountedKnife', 149.11593639850616), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', 268.71045422554016), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', 96.69688802957535)]))",
+      "sim_s": 6.372395833333333,
+      "max_slip_m": 0.0069803286779796464,
+      "max_rotation_rad": 0.0919916053206254,
+      "max_contact_load_N": 268.71045422554016,
+      "scope": "Only the first 10 percent of surface transfer, zero velocity feedforward, baseline preload. Tests two-finger opposing support; not a natural wrap or full pickup.",
+      "retention_metrics": {
+        "max_slip_m": 0.0069803286779796464,
+        "max_rotation_rad": 0.0919916053206254
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/surface_slow_prefix_12/result.json"
+    },
+    {
+      "test": "surface_transfer_10",
+      "passed": false,
+      "reason": "ValueError(('World knife retention limit during transfer', 0.0100145520666997, 0.06480205653527131))",
+      "sim_s": 3.581770833333333,
+      "max_slip_m": 0.0100145520666997,
+      "max_rotation_rad": 0.06480205653527131,
+      "max_contact_load_N": 6.044203996658325,
+      "scope": "Restored successful pinch at a raised staging pose, then model-guided surface transfer. Diagnostic only; not full visual pickup.",
+      "retention_metrics": {
+        "max_slip_m": 0.0100145520666997,
+        "max_rotation_rad": 0.06480205653527131
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/surface_transfer_10/result.json"
+    },
+    {
+      "test": "thumb_yielding_seating_24",
+      "passed": false,
+      "reason": "ValueError('Opposing three-finger support absent for >0.2 s')",
+      "sim_s": 7.45,
+      "max_slip_m": null,
+      "max_rotation_rad": null,
+      "max_contact_load_N": 8.9337158203125,
+      "scope": "Initialized cage, reduced thumb preload with slower curling fingers and angular-speed-dependent motion slowdown. Diagnostic only; no pickup/training.",
+      "retention_metrics": {
+        "max_acquisition_displacement_m": 0.011820134718519412,
+        "max_acquisition_rotation_rad": 0.17409259133514712,
+        "max_final_hold_slip_m": 0.0,
+        "max_final_hold_rotation_rad": 0.0
+      },
+      "result_path": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/thumb_yielding_seating_24/result.json"
+    }
+  ],
+  "full_pickup_to_wrap_validated": false,
+  "tomato_cutting_validated": false
+}

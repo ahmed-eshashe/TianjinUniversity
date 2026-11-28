@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 323, in <module>
+    np.savez_compressed(out/'demonstration.partial.npz',**{k:np.stack([x[k] for x in demo]) for k in demo[0]});(out/'demonstration.partial.npz').replace(out/'demonstration.npz')
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/tracked_staged_hook.py", line 76, in <module>
+    test_coordinated_seating()
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/tracked_staged_hook.py", line 26, in test_coordinated_seating
+    seg=min(int(virtual_s/.5),len(path)-2);fraction=float(np.clip((virtual_s-times[seg])/.5,0,1));candidate=interpolated(path[seg]['candidate'],path[seg+1]['candidate'],fraction);expectedK=np.array(candidate['cutting_pose']);checked=tracked_target(candidate,matrix(last['knife_pose']),matrix(last['hand_pose']),np.array(last['q'])[right],rotation_correction,translation_correction,advance=bool(support and averages['ring']>=.50 and board_average>=.30 and lag<.001));checked['sim_s']=step*dt;checked['path_s']=virtual_s
+                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/wrist_tracking_target.py", line 13, in tracked_target
+    H[:3,3]+=correction;rel=np.linalg.inv(K)@H;c2=refit(dict(fitted,hand_rotation_in_knife=rel[:3,:3].tolist(),hand_root_in_knife_m=rel[:3,3].tolist()));out=validate(c2,seed)
+                                                                                                                                                             ^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-force-clearance-2026-11-22/search.py", line 23, in validate
+    a=check_pose(c,seed,check_force=False);h=b=None
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/transition_checks.py", line 40, in check_pose
+    H=m.hand.kin.transforms(arm)[m.hand.kin.hand_path];actual=np.linalg.inv(K)@H;ac=dict(c,hand_rotation_in_knife=actual[:3,:3].tolist(),hand_root_in_knife_m=actual[:3,3].tolist());audit=m.audit(actual[:3,:3],actual[:3,3],q);required=['right_rh_'+f+'_distal' for f in ['thumb','index','middle','ring']];row['actual_contact_gaps_m']={n:audit[n]['handle']['distance_m'] for n in required};row['actual_palm_gap_m']=audit['right_rh_hand_base_link']['handle']['distance_m'];row['actual_max_handle_overlap_m']=max(x['handle_overlap_radius_m'] for x in audit.values());row['actual_min_blade_gap_m']=min(x['blade_gap_m'] for x in audit.values());nn=[]
+                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/cooked_model.py", line 26, in audit
+    closest=min((convex_distance(v,h) for v in vs for h in self.handle),key=lambda d:d['distance_m'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/cooked_model.py", line 26, in <genexpr>
+    closest=min((convex_distance(v,h) for v in vs for h in self.handle),key=lambda d:d['distance_m'])
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/teamwork_projects/tomato_cutting_right_arm/rl/offline_grasp_audit.py", line 88, in convex_distance
+    fit = minimize(objective, np.r_[av.mean(0), bv.mean(0)], jac=jac,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 796, in minimize
+    res = _minimize_slsqp(fun, x0, args, jac, bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_slsqp_py.py", line 524, in _minimize_slsqp
+    fx = sf.fun(x)
+         ^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 394, in fun
+    self._update_fun()
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/_lib/_util.py", line 603, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

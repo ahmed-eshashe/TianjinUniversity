@@ -1,0 +1,25 @@
+Knife pickup resumption result — 2026-11-15
+
+Fresh frozen v38 independent evaluation: 6 successful pickups / 8 attempted / 14 planned. 6 not attempted.
+Bounded gate: NOT PASSED. Required at least 12/14, at least one success per family/face, zero blade/contact-load violations.
+
+Changes: retained finger closing targets resist opening under load; learned RGB-D crop-based selector chooses grasp style; a separately validated arm/finger placement makes previously unreachable tripod grasps reachable. Material, friction, geometry, motor caps and safety/hold limits unchanged. No fixed attachment.
+
+Validation: two new development trials passed. Six v36 development trials are inherited only for byte-identical unaffected execution branches; they are not six extra runs. The new v38 test placements were generated with seed 2026111504 before evaluation. Earlier v35/v36 failures and rejected v37 fallback remain saved. No test images were used for training or grasp fitting.
+
+Learned head RGB-D grasp landmarks and style selection; engineered approach, finger contact and lift/hold control. No RL motion policy.
+Four related knife geometries, two flat resting faces, bounded board positions/angles; no arbitrary shape, clutter or 3D resting-pose guarantee.
+The original simulation remains unchanged. Experimental physical validation and large-scale robot RL throughput remain unqualified.
+
+Successful test handle-rise range: 110.07–119.47 mm.
+Maximum recorded fixed-window contact load among successful tests: 37.06 N; stop remains 50 N averaged over 1/960 s. This is not a calibrated instantaneous-force measurement.
+Each counted success includes a three-second stationary unsupported hold, opposed thumb/finger contact, and unchanged drift limits.
+
+reachable_test_short_face0_00: PASS
+reachable_test_short_face0_01: PASS
+reachable_test_short_face180_00: PASS
+reachable_test_short_face180_01: PASS
+reachable_test_wide_face0_00: PASS
+reachable_test_wide_face0_01: PASS
+reachable_test_wide_face180_00: FAIL — ValueError: ('Retention stop during lift', 0.003934131475696259, 0.2618772390233616)
+reachable_test_wide_face180_01: FAIL — ValueError: ('Retention stop during lift', 0.004537549474664047, 0.26182827441877127)

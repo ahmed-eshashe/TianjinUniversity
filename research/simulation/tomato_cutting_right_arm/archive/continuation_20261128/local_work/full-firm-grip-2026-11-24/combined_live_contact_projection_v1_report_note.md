@@ -1,0 +1,1 @@
+The first offline audit completed all13 checks successfully but its JSON report write failed on a NumPy index. The partial JSON is not a valid report. Use combined_live_contact_projection_audit_v2.json after successful rerun. Native recordings are unchanged.

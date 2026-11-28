@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_reachable_tripod_20261115_v38/actor_multi_grasp_v05.py", line 276, in <module>
+    exec(compile(sequence_source,str(W/sequence_name),'exec'),globals())
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_reachable_tripod_20261115_v38/sequence_legacy_v02.py", line 38, in <module>
+    route(contact_T,end,args.lift_seconds,not args.freeze_lift)
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_reachable_tripod_20261115_v38/actor_multi_grasp_v05.py", line 222, in route
+    tick(q,pressure)
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_reachable_tripod_20261115_v38/controller_legacy_v15.py", line 50, in tick
+    (out/'retention_stop.json').write_text(json.dumps(last,indent=2));raise ValueError(('Retention stop during lift',translation,rotation))
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('Retention stop during lift', 0.003934131475696259, 0.2618772390233616)

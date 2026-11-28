@@ -1,0 +1,27 @@
+{
+  "scope": "Bounded knife-orientation feedback added to coordinated contact controller; staged ~4mm prefix only",
+  "orientation_integral_gain_per_s": 0.5,
+  "maximum_orientation_correction_deg": 1.0,
+  "maximum_orientation_correction_rate_deg_s": 0.5,
+  "rotation_advance_gate_rad": 0.005,
+  "unchanged_rotation_stop_rad": 0.02,
+  "unchanged_position_stop_m": 0.002,
+  "position_advance_gate_m": 0.001,
+  "checkpoint_nodes": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "checkpoint_hold_s": 3,
+  "per_checkpoint_bound_s": 45,
+  "minimum_inward_m": 0.0005,
+  "maximum_planned_actual_inward_deficit_m": 0.0005,
+  "extension_requires_actual_progress": true,
+  "geometry_checker": "Exact board calculation and conservative vertex-displacement certificates, fallback to full distance/intersection queries",
+  "safety_threshold_changes": false,
+  "physics_changes": false,
+  "training": false,
+  "demonstrations": false,
+  "lift": false
+}

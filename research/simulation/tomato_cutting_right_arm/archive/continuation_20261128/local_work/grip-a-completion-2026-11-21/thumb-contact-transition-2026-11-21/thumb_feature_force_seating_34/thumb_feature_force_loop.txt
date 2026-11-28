@@ -1,0 +1,57 @@
+ phase='cage_settle';samples=[];passed=False;reason=None;maxload=0.;parts=['palm','thumb',*fingers];sum_load=np.zeros(6);sum_normal=np.zeros((6,3));average={};metrics={};loaded=[];valid_windows=0;hold_windows=0;lost_windows=0;hold_ref=None;max_hold_slip=0.;max_hold_rotation=0.;max_acquisition_displacement=0.;max_acquisition_rotation=0.;initial_command=np.array(review['hand_command']);closure_goal=np.array(review['closure_goal']);T0=matrix(knife.data.root_pose_w.torch[0].numpy());H0=matrix(r.data.body_link_pose_w.torch[0,palm_id].numpy());rel0=np.linalg.inv(H0)@T0
+ from full_pose_seating_planner import FullPoseSeatingPlanner
+ from collections import deque
+ history=deque(maxlen=384)
+ planner=FullPoseSeatingPlanner();planner_info={}
+ try:
+  for _ in range(round(review['max_s']*args.physics_hz)):
+   if step%96==0:
+    if step%960==0 and __import__('shutil').disk_usage(out).free<128*1024**2:raise ValueError('Less than 128 MiB free; stopping to preserve results')
+    now=step*dt;old=target[0,hids].numpy().copy();goal=old.copy()
+    if now<3.5:goal=initial_command.copy()
+    elif hold_ref is None:
+     phase='contact_directed_seating';qdot,planner_info=planner.step(last['knife_pose'],last['hand_pose'],r.data.joint_pos.torch[0,hids].numpy(),normal)
+     goal=old+.05*qdot
+     goal[1]+=np.clip(review['thumb_force_gain_rad_N']*(review['thumb_force_target_N']-average.get('thumb',0.)),-.001,.001)
+     for j,part in enumerate(['thumb','index','middle','ring','pinky'],1):
+      force=average.get(part,0.);cap=8. if part=='thumb' else 4.
+      if force>cap:goal[j]=min(goal[j],old[j]-.001)
+      elif j>=2 and force<.6:goal[j]=max(goal[j],old[j]+.001)
+      elif force<.4:goal[j]=max(goal[j],old[j]+.0005)
+     planner_info.update(thumb_force_target_N=review['thumb_force_target_N'])
+     goal=np.clip(goal,[0,0,0,0,0,0],[1.36,.58,1.6,1.6,1.6,1.6])
+    target[0,hids]=torch.tensor(old+np.clip(goal-old,-.02,.02),dtype=torch.float32)
+   effort=torch.zeros_like(target);effort[:,arms]=r.data.gravity_compensation_forces.torch[:,arms];r.set_joint_position_target_index(target=target);r.set_joint_velocity_target_index(target=torch.zeros_like(target));r.set_joint_effort_target_index(target=effort);r.write_data_to_sim();knife.write_data_to_sim();sim.step(render=False);r.update(dt);knife.update(dt);step+=1
+   last=observe();history.append(last);relative=np.array(last['relative_tool']);displacement=float(np.linalg.norm(relative[:3,:3]@hc+relative[:3,3]-rel0[:3,:3]@hc-rel0[:3,3]));rotation=float(Rotation.from_matrix(relative[:3,:3]@rel0[:3,:3].T).magnitude());max_acquisition_displacement=max(max_acquisition_displacement,displacement);max_acquisition_rotation=max(max_acquisition_rotation,rotation);maxload=max(maxload,last['force_max_N']);kv=np.array(last['knife_velocity'])
+   if step*dt<3.5:
+    if displacement>.01 or rotation>.261799:raise ValueError(('Initial cage retention exceeded',displacement,rotation))
+   elif displacement>.06 or rotation>np.pi/4 or np.linalg.norm(kv[:3])>.2 or np.linalg.norm(kv[3:])>1.:raise ValueError(('Controlled closure envelope exceeded',displacement,rotation,kv.tolist()))
+   if last['minimum_tool_height_m']<.003 or last['support_N']>.05:raise ValueError('Knife no longer unsupported')
+   if hold_ref is not None:
+    slip=float(np.linalg.norm(relative[:3,:3]@hc+relative[:3,3]-hold_ref[:3,:3]@hc-hold_ref[:3,3]));angle=float(Rotation.from_matrix(relative[:3,:3]@hold_ref[:3,:3].T).magnitude());max_hold_slip=max(max_hold_slip,slip);max_hold_rotation=max(max_hold_rotation,angle)
+    if slip>.01 or angle>.261799:raise ValueError(('Final hold retention exceeded',slip,angle))
+   for contact in last['contacts']:
+    if contact['part'] in parts:
+     j=parts.index(contact['part']);sum_load[j]+=contact['force_N'];sum_normal[j]+=contact['force_N']*np.array(contact['normal'])
+   if step%96==0:
+    mean=sum_load/96;normal=sum_normal/np.maximum(np.linalg.norm(sum_normal,axis=1,keepdims=True),1e-12);loaded=[j for j in range(2,6) if mean[j]>.3];opposed=any(float(normal[j]@normal[k])<-.5 for j in [0,1] for k in loaded);supported=bool(mean[1]>.3 and len(loaded)>=3 and opposed);lost_windows=0 if supported else lost_windows+1;valid=bool(supported and mean[0]>.3);valid_windows=valid_windows+1 if valid else 0
+    if step*dt>=3.5 and valid_windows>=3 and hold_ref is None:hold_ref=relative.copy();phase='stationary_natural_hold'
+    hold_windows=hold_windows+1 if valid and hold_ref is not None else 0;average=dict(zip(parts,mean.tolist()));metrics=dict(natural_opposed=opposed,loaded_fingers=[parts[j] for j in loaded],valid=valid,hold_s=hold_windows*.05,closure_support=supported,phase=phase)
+    samples.append(dict(contacts=last['contacts'],knife_velocity=last['knife_velocity'],peak_guarded_load_N=maxload,planner=planner_info,sim_s=step*dt,acquisition_displacement_m=displacement,acquisition_rotation_rad=rotation,mean_loads=average,mean_normals=normal.tolist(),metrics=metrics,command_target=target[0,right+hids].tolist(),actual_q=r.data.joint_pos.torch[0,right+hids].tolist(),hand_pose=last['hand_pose'],knife_pose=last['knife_pose']));sum_load[:]=0;sum_normal[:]=0
+    with (out/'diagnostic_progress.jsonl').open('a') as progress_file:progress_file.write(json.dumps(samples[-1])+'\n')
+    if step%960==0:print('PROGRESS',step*dt,displacement,rotation,average,metrics,planner_info,flush=True)
+    if step*dt>1 and lost_windows>4:raise ValueError('Opposing three-finger support absent for >0.2 s')
+    if hold_windows>=60:passed=True;break
+  if not passed:reason='No sustained natural palm-supported hold after closure'
+ except Exception as e:
+  reason=repr(e)
+  (out/'pre_stop_history.json').write_text(json.dumps(list(history)))
+  raw=[arr(v) for v in view.get_contact_data(dt=dt)];n=int(raw[4].sum());(out/'stop_contact_details.json').write_text(json.dumps(dict(sim_s=step*dt,forces=raw[0][:n].tolist(),points=raw[1][:n].tolist(),normals=raw[2][:n].tolist(),separations=raw[3][:n].tolist(),counts=raw[4].tolist(),starts=raw[5].tolist(),joint_positions=r.data.joint_pos.torch[0].tolist(),joint_velocities=r.data.joint_vel.torch[0].tolist(),knife_pose=knife.data.root_pose_w.torch[0].tolist(),knife_velocity=knife.data.root_vel_w.torch[0].tolist())))
+ if (out/'stop_state.json').exists():
+  stop=json.loads((out/'stop_state.json').read_text());maxload=max([maxload]+[float(x[2]) for x in stop['bad'] if isinstance(x[2],(float,int))])
+ (out/'result.json').write_text(json.dumps(dict(scope=review['scope'],passed=passed,reason=reason,sim_s=step*dt,max_acquisition_displacement_m=max_acquisition_displacement,max_acquisition_rotation_rad=max_acquisition_rotation,max_final_hold_slip_m=max_hold_slip,max_final_hold_rotation_rad=max_hold_rotation,max_contact_load_N=maxload,last=last,samples=samples,metrics=metrics,mean_loads=average,final_command_target=target[0].tolist(),training=False,demonstration_collection=False),indent=2));print('POWER_CLOSURE_RESULT',passed,reason,flush=True)
+ capture('final')
+except Exception:
+ (out/'failure.txt').write_text(traceback.format_exc());traceback.print_exc()
+finally:
+ if app:app.close()

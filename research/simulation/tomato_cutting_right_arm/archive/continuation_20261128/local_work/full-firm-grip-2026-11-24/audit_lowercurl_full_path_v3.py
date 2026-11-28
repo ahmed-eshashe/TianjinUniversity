@@ -1,0 +1,4 @@
+from recruitment_screen import *
+from plan_lowercurl_full_path_v3 import plan
+from copy import deepcopy
+prior=json.loads((P/'roll_board_target_native13_preflight.json').read_text());assert prior['passed'];end=prior['samples'][-1];s=deepcopy(json.loads((P/'native_recruitment_13/recruitment_result.json').read_text())['last']);K=np.array(end['candidate']['cutting_pose']);H=np.array(end['hand_world']);s['knife_pose']=np.r_[K[:3,3],Rotation.from_matrix(K[:3,:3]).as_quat()].tolist();s['hand_pose']=np.r_[H[:3,3],Rotation.from_matrix(H[:3,:3]).as_quat()].tolist();q=np.array(s['q']);q[ids[:7]]=end['candidate']['arm_q'];q[ids[7:]]=end['contact_q'];s['q']=q.tolist();q[ids[7:]]=end['force']['command'];s['target_q']=q.tolist();r=plan(s,ids,K,beta_end=1.,roll_degrees=59.);(P/'lowercurl_full_path_preflight_v3.json').write_text(json.dumps(r,indent=2));print('RESULT',r['passed'])

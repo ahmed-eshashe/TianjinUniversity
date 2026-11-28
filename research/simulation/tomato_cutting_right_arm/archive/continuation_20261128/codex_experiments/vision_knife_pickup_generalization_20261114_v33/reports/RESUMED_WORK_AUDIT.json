@@ -1,0 +1,118 @@
+{
+  "updated": "2026-11-14T17:00:07.710253+08:00",
+  "baseline_hashes_unchanged": {
+    "/home/omen/Documents/Codex/experiments/vision_knife_pickup_20261113_v32/hybrid_pickup_v07.py": true,
+    "/home/omen/Documents/Codex/experiments/vision_knife_pickup_20261113_v32/visual_grasp.py": true,
+    "/home/omen/Documents/Codex/experiments/vision_knife_pickup_20261113_v32/policies/handle_vision_v01/best.pt": true,
+    "/home/omen/Documents/Codex/experiments/vision_knife_pickup_20261113_v32/pickup_criteria.json": true,
+    "/home/omen/Documents/Codex/experiments/vision_knife_pickup_20261113_v32/STATUS.json": true
+  },
+  "fresh_tests_consumed": 0,
+  "candidate_frozen": false,
+  "new_trials": [
+    {
+      "tag": "v35_camera_readiness_validation",
+      "id": "validation_medium_face0_00",
+      "family": "medium",
+      "face": 0,
+      "split": "validation",
+      "success": false,
+      "teacher": false,
+      "wall_s": 198.68408152599977,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/MountedKnife', '/Indoor/RZ/SM_kitchen_Board', 51.98088574409485)])",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v31_feedback_fine_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 487.6285062019997,
+      "failure": "ValueError: ('Balanced thumb/index support not sustained before lift', 0.09374999999999975)",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v36_filtered_readiness_fine_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 336.6141127699998,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', '/dual_ar5_o6/MountedKnife', 4675.619941055775), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 4437.600568592548), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', 4675.619941055775), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', 4437.600568592548), ('/dual_ar5_o6/MountedKnife', '/Indoor/RZ/SM_kitchen_Board', 565.3334374725819)])",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v36_tgs_comparison_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 256.1637608680003,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 531.1642456054688), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', 531.1642456054688), ('/dual_ar5_o6/MountedKnife', '/Indoor/RZ/SM_kitchen_Board', 361.83426281809807)])",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v40_finger_load_sharing_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 375.2423216930001,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 55.11736775748432), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', 55.11736775748432)])",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v42_retained_contact_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 461.1366012790004,
+      "failure": "ValueError: ('Opposed handle support not sustained before lift', 0.0)",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v44_robot_joint_range_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 392.56441840000025,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_pinky_proximal/right_rh_pinky_distal', '/dual_ar5_o6/MountedKnife', 68.96965658664703), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_pinky_proximal/right_rh_pinky_distal', 68.96965658664703), ('/dual_ar5_o6/MountedKnife', '/Indoor/RZ/SM_kitchen_Board', 58.02420701086521)])",
+      "maximum_contact_load_N": null,
+      "final_hold_s": null
+    },
+    {
+      "tag": "v46_preserve_established_grip_teacher",
+      "id": "train_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "train",
+      "success": false,
+      "teacher": true,
+      "wall_s": 319.628254149,
+      "failure": null,
+      "maximum_contact_load_N": 31.255066394805908,
+      "final_hold_s": 0.0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+Warning: in _ReportErrors at line 3309 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- Could not load sublayer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/SubUSDs/textures/UnitsAdjust-238947e75d6c04db8e8a7b24e401cb90.metricsAssembler@ of layer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/Indoor.usd@; skipping. (instantiating stage on stage @/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/medium_original_handle_v01.usda@ <0x644bb47269e0>)
+Warning: in _ReportErrors at line 3309 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- Could not load sublayer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/SubUSDs/textures/UnitsAdjust-238947e75d6c04db8e8a7b24e401cb90.metricsAssembler@ of layer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/Indoor.usd@; skipping. (instantiating stage on stage @/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/medium_original_handle_v01.usda@ <0x644bb4b6cfd0>)
+LIVE_CONTACT_PROJECTION 0 True [0.0, -1.3526260530083434e-05, 6.221180444188068e-05, 7.800783288136603e-05, 6.0992299311668496e-05, 2.2941015423660893e-05]
+LIVE_CONTACT_PROJECTION 25 True [0.0, 7.68770670885599e-05, -0.00012852453601719382, -0.00011281145406660809, -7.972381811982565e-05, -7.66590782345089e-05]
+LIVE_CONTACT_PROJECTION 50 True [0.0, 0.000157094630818172, -0.0002783474307612721, -0.0002829371013290949, -0.0002297509263582409, -0.00018791009971641515]
+LIVE_CONTACT_PROJECTION 75 True [0.0, 0.00016535494936475992, -0.0002801407964855285, -0.000290396129717152, -0.00024513532196512866, -0.00020053449950796498]
+LIVE_CONTACT_PROJECTION 100 True [0.0, 0.00016628400817839117, -0.000271256112993834, -0.0002839324756492845, -0.0002457142947078772, -0.00020318683803521864]
+LIVE_CONTACT_PROJECTION 125 True [0.0, 0.00016232824691742032, -0.00025603368808546634, -0.00026892014147916754, -0.00023652435399790228, -0.00019714129930692437]
+LIVE_CONTACT_PROJECTION 150 True [0.0, 0.00015623233833483852, -0.00023845405547562315, -0.0002501024707378674, -0.00022231158439356413, -0.00018905162197691006]
+LIVE_CONTACT_PROJECTION 175 True [0.0, 0.0001401633436389771, -0.00021174006114388355, -0.00021064204356169292, -0.00017874791403693635, -0.00015467248214595664]
+LIVE_CONTACT_PROJECTION 200 True [0.0, 0.00011779434392769628, -0.0002168751430389193, -0.00016708876534810013, -8.996052822995981e-05, -6.804731212539661e-05]
+LIVE_CONTACT_PROJECTION 225 True [0.0, -6.000342694961747e-06, 0.0011663300416208111, 0.002031321422457766, 0.0018070683937680965, 0.0005468085404740641]
+LIVE_CONTACT_PROJECTION 250 True [0.0, -0.0003065435387133719, 0.0033113014842620636, 0.005565710025484338, 0.005085498188937665, 0.001952263797803111]
+LIVE_CONTACT_PROJECTION 275 True [0.0, -0.0006508257280069263, 0.00477105295171909, 0.008180719291664751, 0.007754426698251549, 0.0034152254393755577]
+LIVE_CONTACT_PROJECTION 300 True [0.0, -0.0013142383494211818, 0.00679030173587003, 0.011611703035455667, 0.01106336788512663, 0.006695747874036928]
+Traceback (most recent call last):
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/audit_combined_live_contact_projection.py", line 7, in <module>
+    (P/'combined_live_contact_projection_audit.json').write_text(json.dumps(dict(passed=all(x['passed'] for x in rows),samples=rows,scope='Measured-geometry contact roots within unchanged acquisition caps. Offline loaded-command screen only; native effectiveness unproven'),indent=2))
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

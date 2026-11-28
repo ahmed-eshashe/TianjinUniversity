@@ -1,0 +1,305 @@
+{
+  "baseline_files_checked": 217,
+  "baseline_changed": [],
+  "tests": [
+    {
+      "test": "thumb_alignment_recovery_30",
+      "passed": false,
+      "reason": "No sustained natural palm-supported hold after closure",
+      "sim_s": 12.0,
+      "max_contact_load_N": 16.419780731201172,
+      "scope": "Thumb-normal alignment with proactive four-finger contact recovery. Bounded initialized-grip transition diagnostic, not pickup or training.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 15.005738970508267,
+      "active_planned_motion_s": 1.6,
+      "final_planner": {
+        "goal_distance_m": 0.04391123675217411,
+        "path_progress": 0.23662299624618124,
+        "orientation_tracking_error_rad": 0.20383358169727983,
+        "palm_gap_m": 0.029546915200283765,
+        "desired_translation_knife_m_s": [
+          -0.0014589322897999464,
+          -0.0006326747970913377,
+          0.0012129464847653083
+        ],
+        "desired_angular_knife_rad_s": [
+          0.04951846848287193,
+          0.03156018412454792,
+          0.05433117021687872
+        ],
+        "qdot_rad_s": [
+          -0.029999999999999995,
+          0.02999999997655068,
+          0.04999999998826867,
+          0.04999999531699872,
+          0.04587980845565744,
+          0.03413187077447383
+        ],
+        "normal_velocity_residual_m_s": [
+          -3.029457551328302e-07,
+          0.0005891547590230499,
+          0.0003054409525989131,
+          8.571262521146067e-07,
+          4.802581420608638e-07
+        ],
+        "original_thumb_qdot_rad_s": [
+          -0.010589910118221208,
+          -0.03547982098458548
+        ],
+        "thumb_alignment_error_rad": 0.12412703481713695,
+        "thumb_normal_in_knife": [
+          -0.2443872282228439,
+          -0.9676413571198937,
+          -0.0628099249539997
+        ],
+        "thumb_reference_normal_in_knife": [
+          -0.34710858305933867,
+          -0.9378249470564981,
+          1.5652957177536564e-05
+        ],
+        "contact_recovery": false,
+        "minimum_finger_load_N": 0.5960033029938737
+      }
+    },
+    {
+      "test": "thumb_alignment_recovery_31",
+      "passed": false,
+      "reason": "ValueError(('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', '/dual_ar5_o6/MountedKnife', 184.98367309570312), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_middle_proximal/right_rh_middle_distal', '/dual_ar5_o6/MountedKnife', 82.5467380285263), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', 184.98367309570312), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_middle_proximal/right_rh_middle_distal', 82.5467380285263)]))",
+      "sim_s": 13.56875,
+      "max_contact_load_N": 184.98367309570312,
+      "scope": "Extended run of controller 30 with unchanged motion law, physics and safety limits; extra diagnostics only. Palm-supported final hold still required. Not pickup or training.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 17.794770711700252,
+      "active_planned_motion_s": 1.9000000000000001,
+      "final_planner": {
+        "goal_distance_m": 0.04120314753529825,
+        "path_progress": 0.29503334365163214,
+        "orientation_tracking_error_rad": 0.23835759196939954,
+        "palm_gap_m": 0.028148414768525493,
+        "desired_translation_knife_m_s": [
+          -0.0014752046291692492,
+          -0.0006303531673135645,
+          0.0011943308530450749
+        ],
+        "desired_angular_knife_rad_s": [
+          0.04833204580035703,
+          0.03117964146156717,
+          0.05560434611683077
+        ],
+        "qdot_rad_s": [
+          -0.029999999999999995,
+          0.029999999999988546,
+          0.049999999999999996,
+          0.049999999999999996,
+          0.04887078899228682,
+          0.03509608708507819
+        ],
+        "normal_velocity_residual_m_s": [
+          -3.0680125588482265e-07,
+          0.0007406621076203679,
+          0.0007791625446164812,
+          1.1402538259886082e-06,
+          5.230329256627336e-07
+        ],
+        "original_thumb_qdot_rad_s": [
+          -0.010840045015722536,
+          -0.03597987641911882
+        ],
+        "thumb_alignment_error_rad": 0.14243322946009876,
+        "thumb_normal_in_knife": [
+          -0.2242794680116162,
+          -0.9724897856602768,
+          -0.06294709695336315
+        ],
+        "thumb_reference_normal_in_knife": [
+          -0.34710858305933867,
+          -0.9378249470564981,
+          1.5652957177536564e-05
+        ],
+        "contact_recovery": true,
+        "minimum_finger_load_N": 0.619779878257153
+      }
+    },
+    {
+      "test": "thumb_feature_force_seating_34",
+      "passed": false,
+      "reason": "ValueError(('Controlled closure envelope exceeded', 0.00577676961270921, 0.11413512759766435, [0.046320222318172455, -0.06726916134357452, -0.14441776275634766, 0.8816471695899963, -0.11961157619953156, 0.5229718089103699]))",
+      "sim_s": 6.975,
+      "max_contact_load_N": 17.499764919281006,
+      "scope": "Revised thumb contact with original full-pose planner, thumb preload feedback and early weak-finger recovery. Unchanged physics and safety limits. Bounded initialized-grip diagnostic.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 6.539461105533294,
+      "active_planned_motion_s": 3.45,
+      "final_planner": {
+        "goal_distance_m": 0.05336307873617081,
+        "path_progress": 0.04255555070494308,
+        "orientation_tracking_error_rad": 0.07754285223300664,
+        "palm_gap_m": 0.0327311907022118,
+        "desired_translation_knife_m_s": [
+          -0.0014566207313642652,
+          -0.00037524427602556254,
+          0.0013181228236662495
+        ],
+        "desired_angular_knife_rad_s": [
+          -0.028274838706870167,
+          0.011187332601132433,
+          0.0061188327776546154
+        ],
+        "qdot_rad_s": [
+          -0.001877941682962008,
+          -0.0075943525909916735,
+          0.016276801864458727,
+          0.01836378519188827,
+          0.01630761969362298,
+          0.01580344662788579
+        ],
+        "normal_velocity_residual_m_s": [
+          -6.107276056556941e-08,
+          1.9703230827732184e-07,
+          2.3102851567403937e-07,
+          2.08454217598018e-07,
+          2.0089521014852833e-07
+        ],
+        "thumb_force_target_N": 4.5
+      }
+    },
+    {
+      "test": "thumb_feature_hold_32",
+      "passed": false,
+      "reason": "ValueError(('Retention limit', 0.010046099571133005, 0.14374687196201624))",
+      "sim_s": 0.0546875,
+      "max_contact_load_N": 6.521048069000244,
+      "scope": "Initialized four-finger cage with revised thumb contact feature. Hold validation only, not seating/pickup.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 8.236089081630958,
+      "active_planned_motion_s": 0.0
+    },
+    {
+      "test": "thumb_feature_hold_32b",
+      "passed": true,
+      "reason": null,
+      "sim_s": 3.15,
+      "max_contact_load_N": 9.053961753845215,
+      "scope": "Initialized four-finger cage with revised thumb contact feature. Hold validation only, not seating/pickup.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 1.3605465732846338,
+      "active_planned_motion_s": 0.0
+    },
+    {
+      "test": "thumb_feature_seating_33",
+      "passed": false,
+      "reason": "ValueError(('Controlled closure envelope exceeded', 0.008313622097026912, 0.19872166771017105, [0.04613301157951355, -0.05876846984028816, -0.16430938243865967, 0.8866162300109863, -0.10265078395605087, 0.5078971982002258]))",
+      "sim_s": 8.9375,
+      "max_contact_load_N": 9.598585844039917,
+      "scope": "Original full-pose seating motion from validated revised thumb-contact feature. Bounded transition test, not pickup or training.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 11.385912857593972,
+      "active_planned_motion_s": 5.4,
+      "final_planner": {
+        "goal_distance_m": 0.0521715513673006,
+        "path_progress": 0.06727767254436323,
+        "orientation_tracking_error_rad": 0.15809479282887182,
+        "palm_gap_m": 0.0319543625351954,
+        "desired_translation_knife_m_s": [
+          -0.0014707638734028881,
+          -0.00022200004747039738,
+          0.0013370002272311235
+        ],
+        "desired_angular_knife_rad_s": [
+          -0.05949817291639367,
+          0.020318119673950797,
+          0.006795262736830534
+        ],
+        "qdot_rad_s": [
+          -0.0013046592446706656,
+          -0.005412301633125338,
+          0.01877044663574861,
+          0.019832043892224874,
+          0.01731166176455198,
+          0.015481856804254642
+        ],
+        "normal_velocity_residual_m_s": [
+          -4.369543036197767e-08,
+          2.274387768332227e-07,
+          2.6403160889414135e-07,
+          2.3690889105814836e-07,
+          1.9866389711509919e-07
+        ]
+      }
+    },
+    {
+      "test": "thumb_normal_alignment_29",
+      "passed": false,
+      "reason": "ValueError('Opposing three-finger support absent for >0.2 s')",
+      "sim_s": 6.15,
+      "max_contact_load_N": 6.4133219718933105,
+      "scope": "Bounded thumb-contact transition test: align established thumb contact-face orientation while retaining the prior full-pose finger planner. Initialized grip, not pickup or training.",
+      "original_observer_retained": true,
+      "training": false,
+      "demonstration_collection": false,
+      "max_rotation_deg": 3.8146978038493944,
+      "active_planned_motion_s": 2.6500000000000004,
+      "final_planner": {
+        "goal_distance_m": 0.05305421575685673,
+        "path_progress": 0.05227495680123676,
+        "orientation_tracking_error_rad": 0.05695047805084447,
+        "palm_gap_m": 0.03420319307249542,
+        "desired_translation_knife_m_s": [
+          -0.0014343799491255878,
+          -0.0005670368417286201,
+          0.0012731941649524276
+        ],
+        "desired_angular_knife_rad_s": [
+          0.015919214626477357,
+          0.002886600809810941,
+          0.016036934042269517
+        ],
+        "qdot_rad_s": [
+          -0.029999999999999114,
+          -0.013383772864925675,
+          0.0197115543715348,
+          0.021533323394220583,
+          0.017107307072182477,
+          0.018013284392482964
+        ],
+        "normal_velocity_residual_m_s": [
+          -9.807541612215712e-08,
+          2.798226104460712e-07,
+          3.4225598214907005e-07,
+          2.852322056221771e-07,
+          2.3191646487865508e-07
+        ],
+        "original_thumb_qdot_rad_s": [
+          -0.0032603056288962214,
+          -0.013812718641893724
+        ],
+        "thumb_alignment_error_rad": 0.03574423754197221,
+        "thumb_normal_in_knife": [
+          -0.3246359162853371,
+          -0.9454618910382716,
+          -0.026708321772729686
+        ],
+        "thumb_reference_normal_in_knife": [
+          -0.34710858305933867,
+          -0.9378249470564981,
+          1.5652957177536564e-05
+        ]
+      }
+    }
+  ],
+  "firm_palm_seating_validated": false,
+  "full_pickup_to_wrap_validated": false,
+  "conclusion": "No new motion passed final palm-supported seating. Static cage hold 32b is a hold-only result."
+}

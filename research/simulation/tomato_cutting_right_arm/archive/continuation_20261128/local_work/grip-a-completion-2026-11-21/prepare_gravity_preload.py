@@ -1,0 +1,6 @@
+import json,numpy as np
+import wrench_model
+from cooked_model import Model,R
+from scipy.spatial.transform import Rotation
+m=Model();p=json.loads((R/'gravity_wrist_clear_transfer_13.json').read_text());offset=np.array(p['command_target'][7:])-p['joint_rad'];limits=np.array([1.36,.58,1.6,1.6,1.6,1.6]);p['route_commands']=[g[:7]+np.minimum(limits-.001,np.maximum(.001,np.array(g[7:])+offset)).tolist() for g in p['route_geometries']];p.update(tag='gravity_retained_preload_14',max_s=27.,scope='Gravity-directed transfer with retained baseline preload, followed by a planned final wrap preload. Restored pinch diagnostic; not full pickup.')
+node=json.loads((R/'supported_surface_route_complete.json').read_text())['rows'][-1];K=np.eye(4);K[:3,:3]=Rotation.from_quat(p['knife_pose_xyzw'][3:]).as_matrix();K[:3,3]=p['knife_pose_xyzw'][:3];node=dict(node,cutting_pose=K.tolist());old=wrench_model.build;wrench_model.build=lambda m,p:old(m,p,threshold=.0005);w=wrench_model.analyze(m,node,force_scale=0,part_min=[1,1,.8,.8,0,.6]);(R/'gravity_final_preload.json').write_text(json.dumps(w,indent=2));assert w['cases'][0]['feasible'];p['final_hand_command']=w['cases'][0]['hand_command'];(R/'gravity_retained_preload_14.json').write_text(json.dumps(p,indent=2));print('final preload',p['final_hand_command'])

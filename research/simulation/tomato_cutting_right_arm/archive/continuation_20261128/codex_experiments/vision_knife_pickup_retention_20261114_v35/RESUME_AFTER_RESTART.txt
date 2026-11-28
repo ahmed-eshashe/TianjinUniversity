@@ -1,0 +1,65 @@
+SAVED FOR LAPTOP SHUTDOWN — 2026-11-14, Asia/Shanghai
+
+USER TASK
+Fix grasp placement and retention so the head-camera-driven robot can lift and hold the knife securely. Keep the existing setup unchanged, real finger contact/friction, NO FIXED ATTACHMENT. Continue without approval for routine steps. User has now explicitly paused work to turn off laptop. Resume only when user returns.
+
+ANSWER ALREADY GIVEN
+Previous compliant pilot: 3 simulation runs (one material fixture, two robot trials), one environment at a time. Simulation engine PhysX in Isaac Sim/Isaac Lab; learned image model PyTorch. No RL training yet. Learned grasp targeting/selection plus engineered motion/contact controller.
+
+ISOLATED WORK DIRECTORY
+/home/omen/Documents/Codex/experiments/vision_knife_pickup_retention_20261114_v35
+Original qualified v32 and earlier v33/v34 preserved; no changes to original robot/kitchen/grip setup files. New candidates use original RIGID contact, NOT soft PhysX contact. Legacy --compliant flag means effort-style control only.
+Native Python: /home/omen/teamwork_projects/tomato_cutting_right_arm/.venv-native/bin/python
+Use OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1. One native worker at a time.
+
+VERIFIED COMPONENT RESULTS
+- datasets/tripod_teacher03/train_medium_face180_00: physical teacher PASS, 80.64mm rise, 78.07mm tool clearance; not learned.
+- datasets/tripod_camera01/train_medium_face180_00: image-only development PASS, 81.02mm rise, 77.22mm clearance, 3s stationary hold, .0895mm drift/.0494deg rotation.
+- datasets/tripod_validation01: medium face180_00 and medium face0_01 both PASS using actor_tripod_v05.py.
+- datasets/tripod_guarded01/validation_short_face180_00: image-only validation PASS using actor_tripod_v06.py. The other three cases in that batch failed; do not hide these.
+Main fixes: actual finger preshape readiness above board; thumb/index/middle contact on side faces; retaining minimum finger position targets under load rather than following fingers opening; guarded descent and canonical above-board approach where required.
+Existing older grasp worked for short face0, wide face0/180 in v33. A three-finger arrangement was not universal, so built a camera-selected grasp library.
+
+CURRENT COMBINED CANDIDATE — NOT QUALIFIED
+actor_multi_grasp_v01.py selects only from current head RGB-D using existing PyTorch selector, with confidence>=.95. It never receives simulator family/rest-face labels for selection.
+- legacy profile: controller_legacy_v14.py + sequence_legacy_v01.py, old image target, .65Nm thumb/.1Nm finger, 120mm lift.
+- medium profile: sequence_medium_v01.py from verified actor_tripod_v05.py, new common tripod tick, 80mm lift.
+- guarded profile: sequence_guarded_v01.py from verified actor_tripod_v06.py for opposite short face, 80mm lift.
+Selector checkpoint policies/grasp_selector_v01/best.pt; locator policies/grasp_vision_v02_expanded/best.pt. No new training in this task.
+visual_tripod_v03.py keeps both old and transformed target. tripod_visual_calibration_v03.json; grasp_candidate_v09.json; tripod_override_v03.json.
+IMPORTANT: configuration.json contains startup args; selected_execution_configuration.json contains actual chosen args/profile. Audit both.
+prepare_multi_grasp.py generator still has an outdated assertion comparing selector classes as lists. Main actor was corrected to [list(x) for x in selector_saved['classes']]. Fix generator before any regeneration; do not overwrite tested source accidentally.
+
+LATEST BATCH: datasets/multi_grasp_validation01
+Completed before shutdown:
+1. validation_short_face0_00 PASS (260.8s wall).
+2. validation_wide_face0_00 PASS (238.4s wall).
+3. validation_wide_face180_00 FAILED contact-force stop (~441N thumb, ~438N index). Failure, stop_state, trajectory and images saved. Do NOT reuse older v33 pass as a pass for this combined candidate.
+4. validation_short_face180_00 was interrupted by user shutdown. Available disk progress and configuration copied to shutdown_*.json; USER_INTERRUPTED.json records that it is NOT a completed failed validation. SIGINT did not promptly stop native loop; runner then terminated. In-memory PhysX state is not resumable; rerun from fresh reset with NEW output tag after checking diagnosis.
+5–6. medium face0_01 and medium face180_00 NOT RUN in this combined batch (earlier component passes remain valid).
+Partial batch progress.json preserved, PAUSED.json records shutdown. No results.json for incomplete batch.
+Last log from interrupted short180 referenced legacy controller: inspect grasp_profile_selection.json to see why selector chose that profile; potentially wrong image classification. Do not assume short180 used guarded profile.
+
+NEXT RESUME STEPS
+1. Confirm no stale Isaac process; check original hashes via PRESERVED.json; read current paused status and combined failure evidence.
+2. Compare wide180 failed combined run to v33 datasets/v14_camera_validation_five/validation_wide_face180_00 (successful original v14). Candidate starts at a slightly different thumb-yaw neutral configuration; inspect actual contact placement/commands and selected target. Diagnose saved data first, avoid blind retries.
+3. Inspect interrupted short180 image, selector probabilities and profile. All prior successes used fixed appropriate profile; combined classifier can still choose wrongly. Require uncertainty rejection, not simulator labels.
+4. Implement any fix in a NEW candidate version, retain all old runs. Test only relevant validation cases; expand to full six known family/face combinations once justified. Run blank-image control before any independent test.
+5. Only after six live camera validations and blank-input rejection: freeze/hash ALL dependencies including three sequences, legacy tick, camera wrapper/calibration, selector code+checkpoint, locator, scene/criteria and override. Existing v33 freeze_candidate.py requires extension for these dependencies and selected execution settings.
+6. Independent 14 test cases remain untouched. Do not tune on them. Manifest gate >=12/14 and no force/blade violations; a full sweep is not yet authorized by a passed candidate gate.
+7. Update checklist honestly. No full generalization or physical-robot claim. Original setup must stay unchanged.
+
+PHYSICAL REQUIREMENTS PRESERVED
+PhysX CPU PGS solver0,1920Hz,64 position/4 velocity iterations, damping3,20Hz control; original friction .8/.6. No attachment and one knife pose/velocity write only at reset. >=50mm handle rise, >3mm whole-tool clearance, support<.05N, opposing thumb/finger normals, 3s stationary unsupported hold, <=10mm/15deg drift. No blade/unknown contact>.05N. Fixed1/960s average contact limit50N, hand-board10N, otherrobot-board5N; max joint speed3rad/s, original motor effort limits .3Nm fingers/1Nm thumb/80Nm arms. No limit relaxation.
+
+OTHER FAILURES PRESERVED
+tripod_validation02: direct-approach collision/board or knife force stops on smaller variants.
+tripod_guarded01: short face0 and wide variants did not establish balanced grip; only short180 passed.
+Original v32 had 7/8 independent successes, not universal. New models checked known families/two flat faces only, not arbitrary resting poses.
+
+CHECKLIST
+/home/omen/Documents/Codex/2026-10-31/tomato-project-handoff/outputs/learning-roadmap.json
+http://127.0.0.1:8766/learning-roadmap.html#stage-10
+After restart, server may need restarting with python3 -m http.server 8766 --bind 127.0.0.1 --directory /home/omen/Documents/Codex/2026-10-31/tomato-project-handoff/outputs . Do not start it now.
+
+No automatic startup/resume scheduled. User can say: Resume the knife-grasp work from the saved v35 handoff.

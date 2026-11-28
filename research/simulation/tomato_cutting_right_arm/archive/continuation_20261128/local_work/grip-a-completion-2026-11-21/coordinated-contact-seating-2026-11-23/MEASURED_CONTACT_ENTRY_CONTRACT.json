@@ -1,0 +1,44 @@
+{
+  "scope": "Isolated previous-feasible-target pressure control and revised approximately4mm entry, after same-run stationary qualification.",
+  "pressure_goal_rate_N_s": 0.1,
+  "force_target_preference": "First allocation requests thumb/index/middle 0.6N; later allocations prefer previous feasible normal-force targets.",
+  "ring_target_band_N": [
+    0.5,
+    0.65
+  ],
+  "pressure_ready_seconds": 3.0,
+  "pressure_transition_requires_all_four_contacts_every_window": true,
+  "pressure_timeout_s": 45.0,
+  "checkpoint_timeout_s": 45.0,
+  "original_force_caps_N": [
+    4,
+    8,
+    4,
+    4,
+    4,
+    4
+  ],
+  "original_support_min_N": 0.3,
+  "original_support_loss_stop_s": 0.2,
+  "original_position_stop_m": 0.002,
+  "original_rotation_stop_rad": 0.02,
+  "orientation_compensation_cap_deg": 1.0,
+  "wrist_translation_compensation": false,
+  "baseline_unchanged": true,
+  "physics_unchanged": true,
+  "training": false,
+  "demonstration_collection": false,
+  "finger_reference": "Measured hand and knife poses; planned wrist target checked separately",
+  "ring_opening_rule": "Allow opening only when measured ring force exceeds existing 0.65N upper target; otherwise retain previous command within unchanged preload range",
+  "ring_feedback_step_rad": 0.0002,
+  "ring_emergency_open_step_rad": 0.001,
+  "ring_preload_bounds_rad": [
+    -0.028,
+    0
+  ],
+  "finger_feedforward_slew_rad_s": 0.002,
+  "loaded_clearance_checks": [
+    "measured wrist",
+    "planned wrist"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "seed": 2026111502,
+  "episodes": [
+    {
+      "id": "diagnostic_narrow_face180",
+      "split": "diagnostic",
+      "family": "novel",
+      "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_contact_order_20261115_v42/intermediate_narrow_handle_v01.usda",
+      "rest_roll_deg": 180,
+      "dx": -0.02659699319657166,
+      "dy": -0.04524644853632691,
+      "yaw_deg": 10.048506514857294,
+      "board_margin_m": 0.06157429250149149,
+      "ik_errors": [
+        [
+          5.226382206394512e-07,
+          2.1846039101412447e-06
+        ],
+        [
+          4.940301600516079e-08,
+          1.3379471783540573e-08
+        ],
+        [
+          6.156037286726207e-08,
+          6.719562088135937e-07
+        ]
+      ],
+      "reused_test_case": "order_test_novel_face180_00"
+    },
+    {
+      "id": "diagnostic_narrow_face0",
+      "split": "diagnostic",
+      "family": "novel",
+      "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_contact_order_20261115_v42/intermediate_narrow_handle_v01.usda",
+      "rest_roll_deg": 0,
+      "dx": 0.06342664678539267,
+      "dy": -0.030169475936306457,
+      "yaw_deg": 3.0176803631884574,
+      "board_margin_m": 0.04617901854247475,
+      "ik_errors": [
+        [
+          1.261833883099668e-07,
+          5.549621434382091e-07
+        ],
+        [
+          1.8788111587520463e-08,
+          2.9074708192910555e-07
+        ],
+        [
+          2.8947775684422996e-08,
+          5.714779577425572e-07
+        ]
+      ],
+      "reused_test_case": "order_test_novel_face0_00"
+    }
+  ],
+  "scope": "Four related knife geometry variants, two settled faces, larger bounded board region; not arbitrary knives or all possible poses.",
+  "partition": "Two prior reserved cases reused solely to determine mechanical suitability of supported grip; no training or independent qualification.",
+  "proposed_test_gate": "At least 12/14 successful pickups; at least one success per family/face; zero blade/contact-load violations. Same physical criteria as v32.",
+  "geometric_screen": "Full-tool footprint and endpoint IK only; continuous path/contact qualification still required."
+}

@@ -1,0 +1,71 @@
+# Isolated coordinated contact targets; original baseline file is read-only.
+def test_coordinated_seating():
+ global phase,grasp_hand,coordinated_finger_targets
+ import sys
+ from pathlib import Path as HybridPath
+ root=HybridPath('/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23');sys.path.insert(0,str(root))
+ from contact_control import fitted_target,command_clearance,closing_signs,limits
+ from orientation_target import oriented_target
+ from clearance_cache import ClearanceCache
+ clearance_checker=ClearanceCache()
+ from palm_planner import coarse,densify,interpolated,m as palm_model
+ from preload_geometry import PreloadGeometry
+ samples=[];passed=False;reason=None;scene_before=json.dumps(c,sort_keys=True);coordinated_finger_targets=None
+ try:
+  orientation=json.loads((out/'orientation_result.json').read_text());assert orientation['passed'],'Orientation prerequisite did not pass';initial=last;capture('palm_start');(out/'palm_measured_start.json').write_text(json.dumps(initial,indent=2))
+  cp=coarse(last,list(right)+list(hids));(out/'palm_live_coarse.json').write_text(json.dumps(cp,indent=2));assert cp['complete'],'Coarse path rejected';dp=densify(cp['samples']);(out/'palm_live_dense.json').write_text(json.dumps(dp,indent=2));assert dp['complete'],'Dense path rejected';path=dp['samples'][:5];(out/'palm_live_route.json').write_text(json.dumps(dict(samples=path),indent=2))
+  hpath=np.array([x['candidate']['joint_rad'] for x in path]);apath=np.array([x['audit']['arm_q'] for x in path]);times=np.arange(len(path))*.5;bias=target[0,hids].numpy().copy()-hpath[0];preloads=[]
+  for i,node in enumerate(path):
+   cc=node['candidate'];kk=np.array(cc['cutting_pose']);rr=np.eye(4);rr[:3,:3]=cc['hand_rotation_in_knife'];rr[:3,3]=cc['hand_root_in_knife_m'];virtual=dict(relative_tool=np.linalg.inv(rr).tolist(),knife_pose=np.r_[kk[:3,3],Rotation.from_matrix(kk[:3,:3]).as_quat()].tolist());ring_check=PreloadGeometry().check(virtual,cc['joint_rad'],float(cc['joint_rad'][4])-.028,float(c['board_world_bounds'][1][2]));loaded=clearance_checker.check(cc,np.array(cc['joint_rad'])+bias,float(c['board_world_bounds'][1][2]));signs=closing_signs(cc);row=dict(index=i,ring=ring_check,loaded=loaded,signs=signs);preloads.append(row);assert ring_check['passed'] and loaded['passed'] and [x['closing_sign'] for x in signs]==[1,1,1,-1],'Loaded command or closing-direction preflight rejected'
+  (out/'palm_preload_checks.json').write_text(json.dumps(preloads,indent=2));parts=['palm','thumb','index','middle','ring','pinky'];stable_loads=np.mean([[x['loads_N'][part] for part in parts] for x in orientation['samples'][-20:]],axis=0);bands={j:(max(.5,.8*stable_loads[j]),min([4,8,4,4,4,4][j]-.1,1.2*stable_loads[j])) for j in [1,2,3]};bands[4]=(.50,.65);(out/'force_bands.json').write_text(json.dumps(bands,indent=2));ff=hpath[0].copy();desired=ff.copy();arm_bias=target[0,right].numpy().copy()-apath[0];qgoal=target[0,right].numpy().copy();qinitial=qgoal.copy();arm_from=qgoal.copy();arm_to=qgoal.copy();arm_transition=step;feedback_stride=4*control_stride;checked=path[0];phase='grip_balance';start_s=step*dt;rotation_correction=np.zeros(3);seg=0;state='baseline_hold';state_start=step*dt;virtual_s=0.;support=True;averages=dict(zip(parts,stable_loads));board_average=last['support_N'];lost=tracking_lost=0;hold=0;force_sum=np.zeros(6);normal_sum=np.zeros((6,3));board_sum=0.;expectedK=matrix(initial['knife_pose']);pos=0.;lag=0.;baseline_rows=[];handover_rows=[];entry_ready=False
+  print('HYBRID_PREFLIGHT_PASSED',len(path),flush=True)
+  for _ in range(round(45./dt)):
+   hq=np.array([np.interp(virtual_s,times,hpath[:,j]) for j in range(6)])
+   if state=='motion' and step%feedback_stride==0:
+    seg=min(int(virtual_s/.5),len(path)-2);fraction=float(np.clip((virtual_s-times[seg])/.5,0,1));candidate=interpolated(path[seg]['candidate'],path[seg+1]['candidate'],fraction);expectedK=np.array(candidate['cutting_pose']);checked=oriented_target(candidate,matrix(last['knife_pose']),np.array(last['q'])[right],rotation_correction,advance=bool(support and averages['ring']>=.50 and board_average>=.30 and lag<.001));checked['sim_s']=step*dt;checked['path_s']=virtual_s
+    with (out/'live_goal_checks.jsonl').open('a') as f:f.write(json.dumps(checked)+'\n')
+    assert checked['passed'],'Measured contact target rejected';rotation_correction=np.array(checked['rotation_correction_world_rad']);desired=np.array(checked['candidate']['joint_rad']);assert [x['closing_sign'] for x in closing_signs(checked['candidate'])]==[1,1,1,-1],'Contact closing direction changed';arm_from=qgoal.copy();arm_to=np.array(checked['audit']['arm_q'])+arm_bias;arm_transition=step
+   if state=='motion':qgoal=arm_from+(arm_to-arm_from)*float(np.clip((step-arm_transition)/feedback_stride,0,1))
+   if step%control_stride==0:
+    # Existing ring feedback, bounds, and rates are unchanged.
+    f=averages['ring']
+    if f<.50:bias[4]-=.0002
+    elif f>4.:bias[4]+=.001
+    elif f>.65:bias[4]+=.0002
+    bias[4]=np.clip(bias[4],-.028,0.)
+    if state!='baseline_hold':
+     for j in [1,2,3]:
+      low,high=bands[j];f=averages[parts[j]]
+      if f<low:bias[j]+=.0002
+      elif f>high:bias[j]-=.0002
+      bias[j]=np.clip(bias[j],0.,.1)
+    ff[1:5]+=np.clip(desired[1:5]-ff[1:5],-.0001,.0001);lag=float(np.max(abs(desired[1:5]-ff[1:5])));grasp_hand[4]=float(ff[4]+bias[4]);grasp_hand[5]=float(hq[5]+bias[5]);target[0,hids[0]]=float(hq[0]+bias[0])
+    if state!='baseline_hold':
+     coordinated_finger_targets={}
+     for j in [1,2,3]:
+      grasp_hand[j]=float(hq[j]);cap=.315 if j==1 else min(1.45,grasp_hand[j]+args.finger_extra_flex);coordinated_finger_targets[j]=float(np.clip(ff[j]+bias[j],limits[j,0],min(limits[j,1],cap)))
+     cmd=np.r_[float(target[0,hids[0]]),[coordinated_finger_targets[j] for j in [1,2,3]],grasp_hand[4],grasp_hand[5]];clearance=clearance_checker.check(checked['candidate'],cmd,float(c['board_world_bounds'][1][2]));assert clearance['passed'],'Loaded hand command clearance rejected'
+   tick(qgoal,True);at_endpoint=virtual_s>=times[-1]-1e-9
+   if state=='motion' and support and averages['ring']>=.50 and board_average>=.30 and pos<.001 and angle<.005 and lag<.001 and not at_endpoint:
+    slope=float(np.max(np.abs(hpath[min(seg+1,len(path)-1),1:5]-hpath[seg,1:5]))/.5);virtual_s=min(times[-1],virtual_s+dt*min(1.,.002/max(slope,1e-12)))
+   vel=np.array(last['knife_velocity']);assert np.linalg.norm(vel[:3])<=.2 and np.linalg.norm(vel[3:])<=1.,'Existing continuation velocity limit exceeded';assert last['minimum_tool_height_m']<=.003,'Unexpected lift before seating';board_sum+=last['support_N']
+   for ct in last['contacts']:
+    if ct['part'] in parts:
+     j=parts.index(ct['part']);force_sum[j]+=ct['force_N'];normal_sum[j]+=ct['force_N']*np.array(ct['normal'])
+   if step%control_stride==0:
+    means=force_sum/control_stride;norms=normal_sum/np.maximum(np.linalg.norm(normal_sum,axis=1,keepdims=True),1e-12);board_average=board_sum/control_stride;support=bool(all(means[j]>.3 for j in [1,2,3,4]) and norms[1]@norms[2]<-.5);lost=0 if support else lost+1;actualK=matrix(last['knife_pose']);pos=float(np.linalg.norm(actualK[:3,3]-expectedK[:3,3]));angle=float(Rotation.from_matrix(actualK[:3,:3].T@expectedK[:3,:3]).magnitude());tracking=pos<.002 and angle<.02;tracking_lost=0 if tracking else tracking_lost+1;averages=dict(zip(parts,means.tolist()));hold=hold+1 if state=='motion' and at_endpoint and support and tracking and board_average>.05 else 0;row=dict(sim_s=step*dt,elapsed_s=step*dt-start_s,state=state,path_s=virtual_s,path_fraction=virtual_s/times[-1],checkpoint_hold_s=hold/20.,loads_N=averages,board_support_N=board_average,four_contact_support=support,knife_position_error_m=pos,knife_rotation_error_rad=angle,rotation_correction_rad=rotation_correction.tolist(),bias_rad=bias.tolist(),feedforward_rad=ff.tolist(),feedforward_lag_rad=lag,knife_pose=last['knife_pose'],hand_pose=last['hand_pose'],q=last['q'],target_q=last['target_q']);samples.append(row)
+    with (out/'palm_progress.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
+    force_sum[:]=0;normal_sum[:]=0;board_sum=0.;assert lost<=4,'Four-finger support lost for >0.2 s';assert tracking_lost<=4,'Knife tracking exceeded 2 mm/0.02 rad for >0.2 s';assert board_average>.05,'Board support lost';assert all(means<=np.array([4.,8.,4.,4.,4.,4.])),'Part-force bound exceeded'
+    if state=='baseline_hold':baseline_rows.append(row)
+    if state=='hybrid_hold':handover_rows.append(row)
+    if step%(control_stride*20)==0:print('HYBRID_PROGRESS',row['elapsed_s'],state,row['path_fraction'],pos,means[4],flush=True)
+    if state=='baseline_hold' and step*dt-state_start>=3.:
+     assert all(x['four_contact_support'] for x in baseline_rows),'Stationary baseline support incomplete';prior=target[0,hids].numpy().copy();bias=prior-ff;state='hybrid_hold';state_start=step*dt;(out/'hybrid_handover.json').write_text(json.dumps(dict(prior_command=prior.tolist(),initial_ff=ff.tolist(),initial_bias=bias.tolist(),initial_jump_rad=0.),indent=2))
+    elif state=='hybrid_hold' and step*dt-state_start>=3.:
+     assert all(x['four_contact_support'] for x in handover_rows) and pos<.001,'Stationary coordinated hold failed';state='motion';state_start=step*dt;entry_ready=True;capture('hybrid_hold')
+    if hold>=60:passed=True;capture('palm_prefix_hold');break
+  if not passed:reason='Supported prefix and endpoint hold not completed within bounded trial'
+ except Exception as e:reason=repr(e);(out/'palm_exception.txt').write_text(traceback.format_exc())
+ coordinated_finger_targets=None;assert json.dumps(c,sort_keys=True)==scene_before
+ (out/'palm_result.json').write_text(json.dumps(dict(passed=passed,reason=reason,samples=samples,last=last,scope='Bounded orientation-feedback, stationary handover and first approximately1mm palm-seating prefix with all-four-finger contact-position feedforward and force feedback. No lift/training/demonstration collection. Full palm seating unqualified.'),indent=2));print('HYBRID_RESULT',passed,reason,flush=True)
+test_coordinated_seating()

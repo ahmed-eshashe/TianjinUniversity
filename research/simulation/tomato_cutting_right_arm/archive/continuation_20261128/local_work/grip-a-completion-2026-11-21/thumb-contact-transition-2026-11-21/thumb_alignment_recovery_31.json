@@ -1,0 +1,108 @@
+{
+  "tag": "thumb_alignment_recovery_31",
+  "arm_rad": [
+    1.7666903101688385,
+    1.223009198524676,
+    -0.5529583789917827,
+    1.5161984311057888,
+    1.325844973060783,
+    0.456706081028872,
+    -0.829999993195045
+  ],
+  "joint_rad": [
+    0.8543685669398166,
+    0.27516670813936844,
+    0.7331502927226531,
+    0.8598354618234584,
+    0.8825135031767812,
+    0.8859816399725035
+  ],
+  "knife_pose_xyzw": [
+    0.00929572294410842,
+    -0.6860349997465472,
+    0.3611816001520213,
+    0.9056251795427048,
+    -0.02588201218125404,
+    0.3941598966129899,
+    0.15430855947007707
+  ],
+  "hand_command": [
+    0.8797668071694376,
+    0.3266264065909223,
+    0.7697549890006589,
+    0.8690467962979953,
+    0.8930642895465367,
+    0.8960332628039087
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 40.0,
+  "control": "fixed_wrench",
+  "scope": "Extended run of controller 30 with unchanged motion law, physics and safety limits; extra diagnostics only. Palm-supported final hold still required. Not pickup or training.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.3,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 3,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "supported_wrap_v2",
+    "opposition_rule": "A loaded finger must oppose either the loaded thumb or loaded palm (dot < -0.5). Palm and thumb each >0.3 N; at least three fingers each >0.3 N; all other original limits unchanged.",
+    "rationale": "Palm can cradle the handle while thumb opposes fingers. Requiring palm itself to oppose fingers excludes this valid contact topology. Old results remain unchanged; future tests use this declared contract."
+  },
+  "initial_contact_penetration_bound_m": 2.5e-05,
+  "initial_contact_note": "Thumb/index material witnesses come from measured loaded baseline contacts; permits only their baseline-scale microscopic contact penetration. Other contacts separated.",
+  "closure_goal": [
+    0.8753670999835224,
+    0.58,
+    1.4,
+    1.4,
+    1.4,
+    1.4
+  ],
+  "acquisition_limits": {
+    "displacement_m": 0.06,
+    "rotation_rad": 0.785398,
+    "knife_speed_m_s": 0.2,
+    "knife_angular_speed_rad_s": 1.0,
+    "soft_thumb_force_N": 8.0,
+    "soft_finger_force_N": 4.0
+  },
+  "startup_contract": {
+    "duration_s": 3.5,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "rationale": "Use the previously validated cage-hold retention contract during initialization; closure velocity envelope begins only when closure begins. Original observe guards remain active throughout."
+  },
+  "planner": {
+    "translation_speed_m_s": 0.002,
+    "orientation_gain_per_s": 0.5,
+    "joint_speed_bound_rad_s": 0.05,
+    "action": "13 position targets; zero velocity targets; unchanged baseline gravity compensation",
+    "force_recovery_increment_rad": 0.0005,
+    "goal": "route_clear_candidate.json",
+    "orientation_path": "Rotation advances with projected handle-center progress; corrective gain 0.4/s, angular command capped 0.08 rad/s",
+    "thumb_alignment": {
+      "gain_per_s": 4.0,
+      "rate_limit_rad_s": 0.03,
+      "reference": "Established contact normal at seating start, expressed in thumb and knife frames"
+    }
+  },
+  "repeat_note": "Repeat of disk-interrupted test 22; same motion and safety limits, diagnostic checkpoints and early low-disk stop added.",
+  "initial_hold_evidence": "axial_gravity_cage_hold_27b/result.json",
+  "goal_geometry_evidence": "axial_goal_geometry_audit.json",
+  "goal_force_evidence": "axial_goal_force_audit.json",
+  "diagnostic_goal": "Attempt full seating and unchanged three-second final hold.",
+  "contact_recovery": {
+    "enter_below_N": 0.45,
+    "exit_above_N": 0.65,
+    "weak_finger_target_increment_rad": 0.001,
+    "planned_seating_paused_during_recovery": true,
+    "existing_support_guard_unchanged": true
+  }
+}

@@ -1,0 +1,15 @@
+# Resume after native27 — no active simulation
+
+Latest completed: native_release_orientation_27. No firm grip, palm contact, inward checkpoint, transfer or lift qualified. No training or demonstration collection. Original baseline, physics and safety limits retained. All results saved separately.
+
+25 completed matched fixed-wrist control:756/756entry and260/260probe support. Entry+first60probe records exactly match24. Pulse24 adds0.555N unloading duringoutwardhold and0.446N afterreturn versus25. Bothendoutside original0.005rad progressionrotationgate.25frozen113files.
+
+26 intentionally stopped duringstartup: original motion deadline reconstructed50mslate fromfirstmotionrecord. Fixed27 uses precedingpressure-transitionrecord. No recovery applied26;65filesfrozen, interrupted-runbaseline/physicsvalidationpassed.
+
+27 starts differently from24 (prelift differs, native27_initial_repeat_variability.json). Do not claim matchedcausalrecoverycomparison.630/630entrywindows supported; pressurequalifiedat24.7s, stalledpathfraction0.025439.260/260releasewindows supported; ringmeansbaseline1.2684N,outwardhold1.1991N,return1.26785N. Pulse response muchsmaller, return removesunloading.60/60recoveryalignmentwindows supported, allarm/fingercommands held. At3s, unchanged1.2N high-ringmotiongate stoppedrecoverybeforeanyrotation. Orientationalready~0.00048rad, withinoriginal0.005gate. No inwardcheckpoint. Probeendpalmgap36.464917mm,inwardfromentry-0.059070mm,palm0N.
+
+Validation files: VALIDATION_native_release_orientation_27.json, WRIST_PROBE_VALIDATION_native_release_orientation_27.json, ORIENTATION_RECOVERY_VALIDATION_native_release_orientation_27.json. Allbaseline/physics/recordedguardchecks pass; originalknife reference and exactdeadline retained.950/950supportwindows across3phases.2517previousfileshashverified;120run27filesfrozen in native_release_orientation_27_hashes.json.
+
+Offline preparation only: contact_guided_release_geometry_preflight.json passesheldfingercommandpositions0/10/20/30/40micrometres alongloadedringnormal fromfinal27. This doesnotpredictforcesorqualifydynamiccontact. No native28runnerlaunched/prepared. Next: designcontact-guidedboundedrelease thatholdsanattainedunloading ratherthanblindreturn; enforce original cumulativewristcaps, rates, originalknife reference, measuredringceiling, force/support/board/tracking/velocityguards andoriginalsegmentdeadline. Carrycounters acrossmodes. Do notrelax1.2N existingmotiongate,.65N boardgate,.005rad progressionrotationgate,4N ringcapororiginalcommandlimits. Iforientationrecoveryneededwhilehighloadblocked, stoporredesignwithinlimits; do notbypassgate. Needfreshnativeboardmanifoldbeforeforceallocation/pathresume. Fullpathbeyondfirst4mmstillunqualified.
+
+Prepared functionsrelease_orientation_target.py and release_orientation_sequence.py arediagnostic-only. Native27 appliedonly3sfixed-command internalalignment, no recoveryrotation. Heldfinger FF/biasrebaseaudit passesoffline24butnotnativeintegrated. Originalcontrollerfilesunchanged.

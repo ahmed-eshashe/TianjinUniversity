@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,hashlib,sys,os,ast,shutil
+R=Path(__file__).resolve().parent;tag=sys.argv[1];out=R/tag;assert shutil.disk_usage(R).free>1024**3;out.mkdir(exist_ok=False)
+W=Path('/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52');actor=W/'actor_guarded_approach_v02.py';source=actor.read_text();freeze=json.loads((R/'frozen_hashes.json').read_text());assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in freeze.items());P=R.parent.parent/'demonstration-pilot-run-2026-11-18/recording_pilot_medium_face0_00_on';args=json.loads((P/'configuration.json').read_text())['args'];args.update(output=str(out),record_demo=False,render=True);hook=(R/'pickup_ring_preload_hook_48.py').read_text();needle=" exec(compile(sequence_source,str(W/sequence_name),'exec'),globals())\n capture('final')";replacement=" exec(compile(sequence_source,str(W/sequence_name),'exec'),globals())\n control_hz_bridge=20.\n exec(compile(Path("+repr(str(R/'pickup_ring_preload_hook_48.py'))+").read_text(),"+repr(str(R/'pickup_ring_preload_hook_48.py'))+",'exec'),globals())\n capture('final')";assert source.count(needle)==1;patched=source.replace(needle,replacement);ast.parse(patched);(out/'executed_source.py').write_text(patched);(out/'pickup_ring_preload_hook_48.py').write_text(hook)
+for f in ['recruitment_planner.py','cooked_model.py']:(out/f).write_bytes((R/f).read_bytes())
+(out/'launch_args.json').write_text(json.dumps(args,indent=2));(out/'manifest.json').write_text(json.dumps(dict(baseline_sha256=hashlib.sha256(source.encode()).hexdigest(),only_source_change='Append isolated hook after the original pickup sequence; original physics, observer, tick and sequence untouched.',training=False,demonstration_collection=False),indent=2));sys.argv=[str(actor)]
+for k,v in args.items():
+ if isinstance(v,bool):
+  if v:sys.argv.append('--'+k.replace('_','-'))
+ elif v is not None:sys.argv.extend(['--'+k.replace('_','-'),str(v)])
+sys.path.insert(0,str(W));os.chdir(W);exec(compile(patched,str(actor),'exec'),{'__name__':'__main__','__file__':str(actor)})

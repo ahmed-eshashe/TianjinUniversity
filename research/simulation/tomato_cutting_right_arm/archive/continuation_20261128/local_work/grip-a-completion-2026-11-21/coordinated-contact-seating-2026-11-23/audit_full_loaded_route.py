@@ -1,0 +1,5 @@
+from contact_control import *
+n=P/'native_hybrid_prefix_01';state=json.loads((n/'palm_measured_start.json').read_text());ids=json.loads((n/'joint_names.json').read_text())['actor_indices'];start=json.loads((n/'palm_live_route.json').read_text())['samples'][0]['candidate'];bias=np.array(state['target_q'])[ids[7:]]-start['joint_rad'];route=json.loads((P.parent/'palm-force-clearance-2026-11-22/repaired_sampled_route.json').read_text())['samples'];rows=[]
+for i,node in enumerate(route):
+ c=node['candidate'];cmd=np.array(c['joint_rad'])+bias;cmd[1]=min(.315,cmd[1]);r=command_clearance(c,cmd);r.update(index=i,command_rad=cmd.tolist());rows.append(r)
+(P/'full_loaded_route_audit.json').write_text(json.dumps(dict(samples=rows,bias_rad=bias.tolist(),passed=all(x['passed'] for x in rows),scope='Offline loaded-target screening only; no permission to skip staged native validation'),indent=2));print('Samples',len(rows),'passing',sum(x['passed'] for x in rows),'failed',[x['index'] for x in rows if not x['passed']])

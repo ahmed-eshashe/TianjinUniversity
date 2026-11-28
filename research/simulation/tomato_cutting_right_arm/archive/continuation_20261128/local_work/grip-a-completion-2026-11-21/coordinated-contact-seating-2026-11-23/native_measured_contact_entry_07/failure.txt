@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 322, in <module>
+    if 'demo' in globals() and demo:
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/ring-supported-handover-2026-11-22/orientation_continuous_hook.py", line 49, in <module>
+    correct_knife_orientation()
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/ring-supported-handover-2026-11-22/orientation_continuous_hook.py", line 21, in correct_knife_orientation
+    qgoal=np.array([np.interp(virtual_s,np.linspace(0,2,9),path[:,j]) for j in range(7)])+arm_bias
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 1664, in interp
+    return interp_func(x, xp, fp, left, right)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

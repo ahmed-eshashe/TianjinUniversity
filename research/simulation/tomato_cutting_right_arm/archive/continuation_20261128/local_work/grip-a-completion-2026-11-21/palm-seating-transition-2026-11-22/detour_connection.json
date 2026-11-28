@@ -1,0 +1,878 @@
+{
+  "scope": "Refitted interior pose samples, not continuous or native validation.",
+  "samples": [
+    {
+      "segment_fraction": 0.25,
+      "candidate": {
+        "hand_rotation_in_knife": [
+          [
+            -0.3303965433439052,
+            -0.771378079409994,
+            -0.5438878402319249
+          ],
+          [
+            -0.9245104533309592,
+            0.14846255663410338,
+            0.351054541288743
+          ],
+          [
+            -0.19004879854443474,
+            0.6188172007009942,
+            -0.7621986134128047
+          ]
+        ],
+        "hand_root_in_knife_m": [
+          -0.029442400276052272,
+          0.030454840093940925,
+          0.055714373380274664
+        ],
+        "joint_rad": [
+          0.8253930680892765,
+          0.11255546340869083,
+          1.0534449927916385,
+          1.282180545852129,
+          1.576834661838435,
+          1.581224342493979
+        ],
+        "cutting_pose": [
+          [
+            -0.14060420609801477,
+            -0.29875964653278747,
+            0.9439137306084442,
+            -0.10982907339630707
+          ],
+          [
+            0.9895656547887584,
+            -0.07270961789272895,
+            0.1243910218962328,
+            -0.5706454034762553
+          ],
+          [
+            0.03146858894266952,
+            0.9515545097730855,
+            0.305865563345173,
+            0.03207619096839425
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "audit": {
+        "arm_q": [
+          1.008792193211258,
+          1.1356175579000989,
+          0.4717314331742589,
+          0.9455092902984553,
+          2.90415082062001,
+          -0.2145875333838694,
+          0.1614246756574496
+        ],
+        "ik_position_error_m": 2.7513095452668456e-09,
+        "ik_rotation_error_rad": 3.8487963499151703e-08,
+        "arm_corridor_passed": true,
+        "passed": true,
+        "knife_board_contact_inside_footprint": true,
+        "environment_intersections": [],
+        "minimum_environment_clearance_m": 0.0015147226760575032,
+        "closest_environment": {
+          "body": "/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal",
+          "environment": "board_path",
+          "gap_m": 0.0015147226760575032
+        },
+        "self_intersections": [],
+        "knife_nonhand_intersections": [],
+        "actual_contact_gaps_m": {
+          "right_rh_thumb_distal": 5.0000326965428964e-05,
+          "right_rh_index_distal": 5.000000479060743e-05,
+          "right_rh_middle_distal": 4.999909601683742e-05,
+          "right_rh_ring_distal": 4.9998550086733066e-05
+        },
+        "actual_palm_gap_m": 0.0019401465732310442,
+        "actual_max_handle_overlap_m": 0.0,
+        "actual_min_blade_gap_m": 0.0307889986204359,
+        "thumb_index_opposition": -0.7461541884939217,
+        "actual_hand_geometry_passed": true,
+        "force": {
+          "feasible": true,
+          "palm_gap_m": 0.0019401465732310442,
+          "contacts": [
+            {
+              "body": "right_rh_thumb_distal",
+              "part": "thumb",
+              "point": [
+                -0.11601325131549162,
+                -0.007925188654011383,
+                0.00897173636876678
+              ],
+              "normal": [
+                -0.053360596898333064,
+                -0.694767222305286,
+                0.7172525033130575
+              ],
+              "gap_m": 5.0000326965428964e-05
+            },
+            {
+              "body": "right_rh_index_distal",
+              "part": "index",
+              "point": [
+                -0.12009599603350816,
+                0.013824495738891211,
+                -0.008697255604190792
+              ],
+              "normal": [
+                -0.006186948971272757,
+                0.04305118578969035,
+                -0.9990537108006371
+              ],
+              "gap_m": 5.000000479060743e-05
+            },
+            {
+              "body": "right_rh_middle_distal",
+              "part": "middle",
+              "point": [
+                -0.09646827592300287,
+                0.018308886593564836,
+                -0.0086506276647643
+              ],
+              "normal": [
+                -0.006195638668157388,
+                0.04303211295726035,
+                -0.9990544786526505
+              ],
+              "gap_m": 4.999909601683742e-05
+            },
+            {
+              "body": "right_rh_ring_distal",
+              "part": "ring",
+              "point": [
+                -0.07061007530508408,
+                0.02439758859005916,
+                -0.004211579602650096
+              ],
+              "normal": [
+                -0.028269880304654216,
+                0.8471667300386108,
+                -0.5305745427207456
+              ],
+              "gap_m": 4.9998550086733066e-05
+            }
+          ],
+          "part_normal_N": [
+            0.0,
+            4.227220429802207,
+            1.9955079863856229,
+            0.3,
+            1.948615107968997,
+            0.0
+          ],
+          "joint_torque_Nm": [
+            0.056213904855293984,
+            0.44198006579111004,
+            0.060658514128325375,
+            0.006832544290053488,
+            -0.11913212674498565,
+            -7.310529189749665e-12
+          ]
+        }
+      },
+      "board_force": {
+        "feasible": true,
+        "scope": "Offline static board-normal model only; zero board friction contribution; hand minima/torque caps unchanged. Board normal constrained to 0.05\u20134 N as conservative planning bounds, not simulator settings.",
+        "board_points_local": [
+          [
+            -0.24205170571804036,
+            -0.025975650176405907,
+            0.0008437750511802733
+          ]
+        ],
+        "board_points_world": [
+          [
+            -0.06723865855763544,
+            -0.8081778204981551,
+            0.0
+          ]
+        ],
+        "board_normal_N": 0.5720210689132534,
+        "part_normal_N": [
+          0.0,
+          1.3134953308918023,
+          0.5606310282294498,
+          0.3,
+          0.3,
+          0.0
+        ],
+        "joint_torque_Nm": [
+          0.00951647607420529,
+          0.14116044809624317,
+          0.020433603242530473,
+          0.01883419696831024,
+          -0.01834104533016725,
+          -2.568796699918374e-12
+        ],
+        "equilibrium_residual": 3.469446951953614e-18
+      },
+      "thumb_recovery_trials": [],
+      "max_joint_refit_rad": 0.00016237890336689986,
+      "passed": true
+    },
+    {
+      "segment_fraction": 0.5,
+      "candidate": {
+        "hand_rotation_in_knife": [
+          [
+            -0.33235299184793127,
+            -0.7675399436650449,
+            -0.5481094085019789
+          ],
+          [
+            -0.9254535400370957,
+            0.15332883458880098,
+            0.34644770704458183
+          ],
+          [
+            -0.1818714767151169,
+            0.6223927243809172,
+            -0.7612818548968331
+          ]
+        ],
+        "hand_root_in_knife_m": [
+          -0.02888229497313888,
+          0.030632083241945433,
+          0.05526742970558411
+        ],
+        "joint_rad": [
+          0.8274460227747973,
+          0.11484601789272236,
+          1.0500183387140267,
+          1.2812827857628757,
+          1.5795739183123403,
+          1.581224342493979
+        ],
+        "cutting_pose": [
+          [
+            -0.14060420609801477,
+            -0.29875964653278747,
+            0.9439137306084442,
+            -0.10982907339630707
+          ],
+          [
+            0.9895656547887584,
+            -0.07270961789272895,
+            0.1243910218962328,
+            -0.5706454034762553
+          ],
+          [
+            0.03146858894266952,
+            0.9515545097730855,
+            0.305865563345173,
+            0.03207619096839425
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "audit": {
+        "arm_q": [
+          1.0107591292623865,
+          1.13568445948397,
+          0.4726213315739268,
+          0.941099109304397,
+          2.9107313702856707,
+          -0.22265761029976602,
+          0.15317397805551505
+        ],
+        "ik_position_error_m": 2.8055183231590586e-09,
+        "ik_rotation_error_rad": 3.903392885329253e-08,
+        "arm_corridor_passed": true,
+        "passed": true,
+        "knife_board_contact_inside_footprint": true,
+        "environment_intersections": [],
+        "minimum_environment_clearance_m": 0.0017415868439759523,
+        "closest_environment": {
+          "body": "/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal",
+          "environment": "board_path",
+          "gap_m": 0.0017415868439759523
+        },
+        "self_intersections": [],
+        "knife_nonhand_intersections": [],
+        "actual_contact_gaps_m": {
+          "right_rh_thumb_distal": 5.000034942797543e-05,
+          "right_rh_index_distal": 4.999999716992306e-05,
+          "right_rh_middle_distal": 4.9999070195745816e-05,
+          "right_rh_ring_distal": 4.999851575363749e-05
+        },
+        "actual_palm_gap_m": 0.001673411003706817,
+        "actual_max_handle_overlap_m": 0.0,
+        "actual_min_blade_gap_m": 0.03107752186356683,
+        "thumb_index_opposition": -0.7469444362193035,
+        "actual_hand_geometry_passed": true,
+        "force": {
+          "feasible": true,
+          "palm_gap_m": 0.001673411003706817,
+          "contacts": [
+            {
+              "body": "right_rh_thumb_distal",
+              "part": "thumb",
+              "point": [
+                -0.11581368654677732,
+                -0.007909066136900234,
+                0.009002200245166606
+              ],
+              "normal": [
+                -0.05356077797375679,
+                -0.6938810913692359,
+                0.7180948921299202
+              ],
+              "gap_m": 5.000034942797543e-05
+            },
+            {
+              "body": "right_rh_index_distal",
+              "part": "index",
+              "point": [
+                -0.12012683437317768,
+                0.013650669776618295,
+                -0.008704551863145697
+              ],
+              "normal": [
+                -0.0061950698344447105,
+                0.04303386099762725,
+                -0.9990544068855112
+              ],
+              "gap_m": 4.999999716992306e-05
+            },
+            {
+              "body": "right_rh_middle_distal",
+              "part": "middle",
+              "point": [
+                -0.09634545511072906,
+                0.01808966970310269,
+                -0.008660832102858037
+              ],
+              "normal": [
+                -0.0061960117010491445,
+                0.04303404495404206,
+                -0.9990543931207602
+              ],
+              "gap_m": 4.9999070195745816e-05
+            },
+            {
+              "body": "right_rh_ring_distal",
+              "part": "ring",
+              "point": [
+                -0.07031936117094632,
+                0.024359942667177385,
+                -0.004287176796964311
+              ],
+              "normal": [
+                -0.028266392318508787,
+                0.8471676627435186,
+                -0.5305732393053654
+              ],
+              "gap_m": 4.999851575363749e-05
+            }
+          ],
+          "part_normal_N": [
+            0.0,
+            4.1789985495887345,
+            1.9858560011997453,
+            0.3,
+            1.934833411881718,
+            0.0
+          ],
+          "joint_torque_Nm": [
+            0.05509968888397301,
+            0.4387411853849871,
+            0.06054821735749581,
+            0.0066347170291907965,
+            -0.11905382476622205,
+            -4.317891906167282e-12
+          ]
+        }
+      },
+      "board_force": {
+        "feasible": true,
+        "scope": "Offline static board-normal model only; zero board friction contribution; hand minima/torque caps unchanged. Board normal constrained to 0.05\u20134 N as conservative planning bounds, not simulator settings.",
+        "board_points_local": [
+          [
+            -0.24205170571804036,
+            -0.025975650176405907,
+            0.0008437750511802733
+          ]
+        ],
+        "board_points_world": [
+          [
+            -0.06723865855763544,
+            -0.8081778204981551,
+            0.0
+          ]
+        ],
+        "board_normal_N": 0.571542983048658,
+        "part_normal_N": [
+          0.0,
+          1.2978711195326629,
+          0.5563926093407074,
+          0.3,
+          0.3,
+          0.0
+        ],
+        "joint_torque_Nm": [
+          0.009288074110502852,
+          0.14007538726560656,
+          0.02063156190480451,
+          0.018201194736873216,
+          -0.018459546549533436,
+          -1.887462636448563e-12
+        ],
+        "equilibrium_residual": 4.440892098500626e-16
+      },
+      "thumb_recovery_trials": [],
+      "max_joint_refit_rad": 0.00021793702378181123,
+      "passed": true
+    },
+    {
+      "segment_fraction": 0.75,
+      "candidate": {
+        "hand_rotation_in_knife": [
+          [
+            -0.3342614758700697,
+            -0.7636761881862988,
+            -0.5523295622600767
+          ],
+          [
+            -0.9263399693199392,
+            0.15821536930282334,
+            0.34185107599173337
+          ],
+          [
+            -0.17367650097090684,
+            0.6259125949472628,
+            -0.7603090795833538
+          ]
+        ],
+        "hand_root_in_knife_m": [
+          -0.02832218967022549,
+          0.030809326389949945,
+          0.05482048603089355
+        ],
+        "joint_rad": [
+          0.829495382792636,
+          0.11712422684026118,
+          1.0464888049798267,
+          1.2802760688708157,
+          1.5822246723709317,
+          1.581224342493979
+        ],
+        "cutting_pose": [
+          [
+            -0.14060420609801477,
+            -0.29875964653278747,
+            0.9439137306084442,
+            -0.10982907339630707
+          ],
+          [
+            0.9895656547887584,
+            -0.07270961789272895,
+            0.1243910218962328,
+            -0.5706454034762553
+          ],
+          [
+            0.03146858894266952,
+            0.9515545097730855,
+            0.305865563345173,
+            0.03207619096839425
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "audit": {
+        "arm_q": [
+          1.012743421624607,
+          1.135798668943329,
+          0.47351416942995384,
+          0.9365880256453893,
+          2.9173510867732175,
+          -0.2307193010663821,
+          0.1448434097128808
+        ],
+        "ik_position_error_m": 2.8613010835374886e-09,
+        "ik_rotation_error_rad": 3.959689443486895e-08,
+        "arm_corridor_passed": true,
+        "passed": true,
+        "knife_board_contact_inside_footprint": true,
+        "environment_intersections": [],
+        "minimum_environment_clearance_m": 0.00196624216118462,
+        "closest_environment": {
+          "body": "/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal",
+          "environment": "board_path",
+          "gap_m": 0.00196624216118462
+        },
+        "self_intersections": [],
+        "knife_nonhand_intersections": [],
+        "actual_contact_gaps_m": {
+          "right_rh_thumb_distal": 5.000037224130806e-05,
+          "right_rh_index_distal": 4.9999989646617565e-05,
+          "right_rh_middle_distal": 4.99990438941382e-05,
+          "right_rh_ring_distal": 4.999848061041727e-05
+        },
+        "actual_palm_gap_m": 0.0014125049526936741,
+        "actual_max_handle_overlap_m": 0.0,
+        "actual_min_blade_gap_m": 0.031370190686278714,
+        "thumb_index_opposition": -0.7477841876230793,
+        "actual_hand_geometry_passed": true,
+        "force": {
+          "feasible": true,
+          "palm_gap_m": 0.0014125049526936741,
+          "contacts": [
+            {
+              "body": "right_rh_thumb_distal",
+              "part": "thumb",
+              "point": [
+                -0.11561755322384396,
+                -0.007893220840781923,
+                0.009032140305961021
+              ],
+              "normal": [
+                -0.053770526966591965,
+                -0.6929510726087202,
+                0.7189767321688337
+              ],
+              "gap_m": 5.000037224130806e-05
+            },
+            {
+              "body": "right_rh_index_distal",
+              "part": "index",
+              "point": [
+                -0.12016254662412344,
+                0.013480654536408461,
+                -0.008711653748704699
+              ],
+              "normal": [
+                -0.006196011685797169,
+                0.04303404495701089,
+                -0.9990543931207346
+              ],
+              "gap_m": 4.9999989646617565e-05
+            },
+            {
+              "body": "right_rh_middle_distal",
+              "part": "middle",
+              "point": [
+                -0.09622602180312066,
+                0.017870223447114385,
+                -0.008671025411937235
+              ],
+              "normal": [
+                -0.006193754088711307,
+                0.04303406699771617,
+                -0.9990544061701327
+              ],
+              "gap_m": 4.99990438941382e-05
+            },
+            {
+              "body": "right_rh_ring_distal",
+              "part": "ring",
+              "point": [
+                -0.07002946452615558,
+                0.024321088230180997,
+                -0.00436466007697866
+              ],
+              "normal": [
+                -0.02826914343817483,
+                0.8471583781801435,
+                -0.5305879171339749
+              ],
+              "gap_m": 4.999848061041727e-05
+            }
+          ],
+          "part_normal_N": [
+            0.0,
+            4.131115984279796,
+            1.9760465805754672,
+            0.3,
+            1.920935467429876,
+            0.0
+          ],
+          "joint_torque_Nm": [
+            0.05400169186063524,
+            0.43558941676182517,
+            0.06043161128289587,
+            0.006438151778843691,
+            -0.11892448231117579,
+            -8.185804022374805e-12
+          ]
+        }
+      },
+      "board_force": {
+        "feasible": true,
+        "scope": "Offline static board-normal model only; zero board friction contribution; hand minima/torque caps unchanged. Board normal constrained to 0.05\u20134 N as conservative planning bounds, not simulator settings.",
+        "board_points_local": [
+          [
+            -0.24205170571804036,
+            -0.025975650176405907,
+            0.0008437750511802733
+          ]
+        ],
+        "board_points_world": [
+          [
+            -0.06723865855763544,
+            -0.8081778204981551,
+            0.0
+          ]
+        ],
+        "board_normal_N": 0.5710057585018569,
+        "part_normal_N": [
+          0.0,
+          1.2828226433373997,
+          0.5524107821900078,
+          0.3,
+          0.3,
+          0.0
+        ],
+        "joint_torque_Nm": [
+          0.009066335808010674,
+          0.13906595345392325,
+          0.020823548738639244,
+          0.017582221563787085,
+          -0.018572901224669133,
+          -2.4163865987800908e-12
+        ],
+        "equilibrium_residual": 4.440892098500626e-16
+      },
+      "thumb_recovery_trials": [],
+      "max_joint_refit_rad": 0.0001645383413899637,
+      "passed": true
+    },
+    {
+      "segment_fraction": 1.0,
+      "candidate": {
+        "hand_rotation_in_knife": [
+          [
+            -0.33612184018661884,
+            -0.7597871272265484,
+            -0.5565479582663025
+          ],
+          [
+            -0.9271696690830853,
+            0.16312176333715442,
+            0.33726502199033315
+          ],
+          [
+            -0.16546453783794154,
+            0.6293765261166057,
+            -0.7592803665915973
+          ]
+        ],
+        "hand_root_in_knife_m": [
+          -0.0277620843673121,
+          0.030986569537954454,
+          0.054373542356203
+        ],
+        "joint_rad": [
+          0.8315429537404337,
+          0.11938976818879167,
+          1.042855865700954,
+          1.2791582123197578,
+          1.5847928934274929,
+          1.581224342493979
+        ],
+        "cutting_pose": [
+          [
+            -0.14060420609801477,
+            -0.29875964653278747,
+            0.9439137306084442,
+            -0.10982907339630707
+          ],
+          [
+            0.9895656547887584,
+            -0.07270961789272895,
+            0.1243910218962328,
+            -0.5706454034762553
+          ],
+          [
+            0.03146858894266952,
+            0.9515545097730855,
+            0.305865563345173,
+            0.03207619096839425
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "audit": {
+        "arm_q": [
+          1.0147453214990623,
+          1.135960875272993,
+          0.4744101075070305,
+          0.9319747336676735,
+          2.9240104139495138,
+          -0.23877225446274988,
+          0.13643155647831426
+        ],
+        "ik_position_error_m": 2.9187080347088198e-09,
+        "ik_rotation_error_rad": 4.017785638984398e-08,
+        "arm_corridor_passed": true,
+        "passed": true,
+        "knife_board_contact_inside_footprint": true,
+        "environment_intersections": [],
+        "minimum_environment_clearance_m": 0.002191276993621042,
+        "closest_environment": {
+          "body": "/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal",
+          "environment": "board_path",
+          "gap_m": 0.002191276993621042
+        },
+        "self_intersections": [],
+        "knife_nonhand_intersections": [],
+        "actual_contact_gaps_m": {
+          "right_rh_thumb_distal": 5.000037112624436e-05,
+          "right_rh_index_distal": 4.999998217094228e-05,
+          "right_rh_middle_distal": 4.999901704636875e-05,
+          "right_rh_ring_distal": 4.999844460729885e-05
+        },
+        "actual_palm_gap_m": 0.0011574039901988465,
+        "actual_max_handle_overlap_m": 0.0,
+        "actual_min_blade_gap_m": 0.031667122557741324,
+        "thumb_index_opposition": -0.7486574608366815,
+        "actual_hand_geometry_passed": true,
+        "force": {
+          "feasible": true,
+          "palm_gap_m": 0.0011574039901988465,
+          "contacts": [
+            {
+              "body": "right_rh_thumb_distal",
+              "part": "thumb",
+              "point": [
+                -0.11542478729899686,
+                -0.00787764759136031,
+                0.009061566328119233
+              ],
+              "normal": [
+                -0.05400256418718265,
+                -0.6919799807255799,
+                0.7198940403533401
+              ],
+              "gap_m": 5.000037112624436e-05
+            },
+            {
+              "body": "right_rh_index_distal",
+              "part": "index",
+              "point": [
+                -0.12020322894315057,
+                0.013314541738005913,
+                -0.008718556713705736
+              ],
+              "normal": [
+                -0.00619540401407361,
+                0.04303408222090888,
+                -0.9990543952841219
+              ],
+              "gap_m": 4.999998217094228e-05
+            },
+            {
+              "body": "right_rh_middle_distal",
+              "part": "middle",
+              "point": [
+                -0.09611016700560561,
+                0.017650455834318932,
+                -0.008681210369911473
+              ],
+              "normal": [
+                -0.006193312880002134,
+                0.04303463298301028,
+                -0.9990543845254832
+              ],
+              "gap_m": 4.999901704636875e-05
+            },
+            {
+              "body": "right_rh_ring_distal",
+              "part": "ring",
+              "point": [
+                -0.0697402089367302,
+                0.024281248325510256,
+                -0.004443682703433548
+              ],
+              "normal": [
+                -0.028266392318355444,
+                0.8471676627435276,
+                -0.5305732393053796
+              ],
+              "gap_m": 4.999844460729885e-05
+            }
+          ],
+          "part_normal_N": [
+            0.0,
+            4.082985484589848,
+            1.965825481019733,
+            0.3,
+            1.9067908667646274,
+            0.0
+          ],
+          "joint_torque_Nm": [
+            0.05290290913475484,
+            0.4324615817918014,
+            0.060309062619643174,
+            0.006243002960971765,
+            -0.1187424029193169,
+            -1.0107761570387344e-11
+          ]
+        }
+      },
+      "board_force": {
+        "feasible": true,
+        "scope": "Offline static board-normal model only; zero board friction contribution; hand minima/torque caps unchanged. Board normal constrained to 0.05\u20134 N as conservative planning bounds, not simulator settings.",
+        "board_points_local": [
+          [
+            -0.24205170571804036,
+            -0.025975650176405907,
+            0.0008437750511802733
+          ]
+        ],
+        "board_points_world": [
+          [
+            -0.06723865855763544,
+            -0.8081778204981551,
+            0.0
+          ]
+        ],
+        "board_normal_N": 0.5704015737952212,
+        "part_normal_N": [
+          0.0,
+          1.268278999037063,
+          0.5486596576764158,
+          0.3,
+          0.3,
+          0.0
+        ],
+        "joint_torque_Nm": [
+          0.008848729801914689,
+          0.1381243321678651,
+          0.021009230551518203,
+          0.016977888063699088,
+          -0.018682028269897902,
+          -2.578755011268171e-12
+        ],
+        "equilibrium_residual": 4.440892098500626e-16
+      },
+      "thumb_recovery_trials": [],
+      "max_joint_refit_rad": 0.0,
+      "passed": true
+    }
+  ],
+  "complete": true
+}

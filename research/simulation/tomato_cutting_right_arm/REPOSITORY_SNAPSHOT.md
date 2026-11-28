@@ -1,3 +1,9 @@
+# Update — 28 November 2026
+
+Right-hand knife-grip continuation is archived in [archive/continuation_20261128](archive/continuation_20261128/README.md). Read its current disposition before historical status files. Full firm grip remains unachieved; no training or simulations were launched for this publication. Large recordings/assets remain local and are indexed in its manifest.
+
+---
+
 # Update — 14 November 2026
 
 Code, plans, tests, reports, successful and failed experiment evidence are archived

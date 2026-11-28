@@ -1,0 +1,17 @@
+"""Isolated rigid-relative-grip roll about one fixed authored board point."""
+from recruitment_screen import *
+from scipy.optimize import least_squares
+from scipy.spatial.transform import Slerp
+from fast_full_geometry import GeometryCache
+from subset_entry_force_check_v3 import check as force_check
+
+def plan(state,actor_ids,authored_knife_reference=None,degrees=1.):
+ actualK=mat(state['knife_pose']);H0=mat(state['hand_pose']);X=np.linalg.inv(actualK)@H0;K0=actualK.copy() if authored_knife_reference is None else np.array(authored_knife_reference).copy();actual=np.array(state['q'])[actor_ids[7:]];command=np.array(state['target_q'])[actor_ids[7:]];seed=np.array(state['q'])[actor_ids[:7]];end=np.array(json.loads((P/'lower_curl_yaw094_margin_audit.json').read_text())['candidate']['cutting_pose']);rs=Slerp([0,1],Rotation.from_matrix([K0[:3,:3],end[:3,:3]]));total=Rotation.from_matrix(K0[:3,:3].T@end[:3,:3]).magnitude();alpha_end=np.deg2rad(degrees)/total;verts=np.concatenate(m.handle+m.blade);finalR=rs(alpha_end).as_matrix();pivot_index=int(np.argmin((verts@finalR.T)[:,2]));pivot_local=verts[pivot_index];pivot_world=K0[:3,:3]@pivot_local+K0[:3,3];assert abs(pivot_world[2]-board)<.0001,'Authored pivot not on initial board plane';g=GeometryCache();rows=[]
+ def unpack(z):
+  q=actual.copy();q[[1,2,3,5]]=z;q[4]=command[4];return q
+ def fun(z):return np.r_[[1000*(digit_gap(X[:3,:3],X[:3,3],unpack(z),d)[0]-.00005) for d in ['thumb','index','middle','pinky']],.001*(z-actual[[1,2,3,5]])]
+ fit=least_squares(fun,np.clip(actual[[1,2,3,5]],1e-6,caps[[1,2,3,5]]-1e-6),bounds=(np.zeros(4)+1e-6,caps[[1,2,3,5]]-1e-6),max_nfev=80,diff_step=1e-4);q=unpack(fit.x);assert max(abs(fun(fit.x)[:4]))<.05
+ for i,u in enumerate(np.linspace(0,1,41)):
+  K=K0.copy();K[:3,:3]=rs(alpha_end*u).as_matrix();K[:3,3]=pivot_world-K[:3,:3]@pivot_local;H=K@X;seed,pe,re=m.hand.kin.solve(H[:3,3]+H[:3,:3]@np.array([0,0,.065]),H[:3,:3],seed);c=dict(joint_rad=q.tolist(),arm_q=seed.tolist(),hand_rotation_in_knife=X[:3,:3].tolist(),hand_root_in_knife_m=X[:3,3].tolist(),cutting_pose=K.tolist());force=force_check(c,required_parts=('thumb','index','middle','pinky'))[0];geo=g.check(seed,q,K);loaded=g.check(seed,np.array(force['command']),K) if force['feasible'] else None;minz=float((verts@K[:3,:3].T+K[:3,3])[:,2].min());ok=bool(pe<.0003 and re<.003 and abs(seed[5])<=.9 and seed[1]<=1.9 and geo['passed'] and loaded and not loaded['self_intersections'] and not loaded['knife_nonhand_intersections'] and loaded['board_gap_m']>.003 and loaded['blade_gap_m']>.002 and np.all(np.array(force['command'])>=0) and np.all(np.array(force['command'])<=caps) and minz>=board-.0001);rows.append(dict(u=float(u),path_fraction=float(u),degrees=float(degrees*u),passed=ok,candidate=c,hand_world=H.tolist(),contact_q=q.tolist(),force=force,high_board_force=force,geometry=geo,loaded=loaded,minimum_knife_z_m=minz,palm_gap_m=m.audit(X[:3,:3],X[:3,3],q)['right_rh_hand_base_link']['handle']['distance_m']));print('STICKING_ROLL_PLAN',i,ok,force['feasible'],flush=True)
+  if not ok:break
+ return dict(passed=len(rows)==41 and all(x['passed'] for x in rows),samples=rows,pivot_vertex=pivot_index,pivot_world=pivot_world.tolist(),pivot_local=pivot_local.tolist(),authored_start_knife_reference=K0.tolist(),scope='Offline rigid-relative hand/knife roll about fixed authored board point. No relative palm seating, no native qualification.')

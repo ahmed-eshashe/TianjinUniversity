@@ -1,0 +1,41 @@
+{
+  "updated": "2026-11-15T20:45:01.136907+08:00",
+  "status": "qualification_not_passed",
+  "active_simulation": false,
+  "original_setup_unchanged": true,
+  "active_run": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_known_qualification_20261115_v44/datasets/known_independent01",
+  "current": null,
+  "passed": 2,
+  "attempted": 4,
+  "planned": 12,
+  "minimum_passes": 11,
+  "unattempted": 8,
+  "qualified": false,
+  "failures": [
+    {
+      "id": "known_test_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "test",
+      "success": false,
+      "teacher": false,
+      "wall_s": 20.958687245001784,
+      "failure": "ValueError: ('Image-selected grasp outside bounded reachable adjustment', 0.006992389939363353, 0.032210439085364535)",
+      "metrics": {}
+    },
+    {
+      "id": "known_test_short_face180_00",
+      "family": "short",
+      "face": 180,
+      "split": "test",
+      "success": false,
+      "teacher": false,
+      "wall_s": 181.15429504200074,
+      "failure": "ValueError: ('Retention stop during lift', 0.003415105757360139, 0.26179901114156523)",
+      "metrics": {}
+    }
+  ],
+  "prior_four_family_gate": "FAILED and unchanged",
+  "scope": "Three trained knife models,two flat faces,new bounded board placements",
+  "training": false
+}

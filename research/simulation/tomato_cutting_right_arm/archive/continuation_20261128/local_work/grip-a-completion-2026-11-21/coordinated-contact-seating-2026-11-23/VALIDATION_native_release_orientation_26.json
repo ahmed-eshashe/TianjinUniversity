@@ -1,0 +1,22 @@
+{
+  "preservation_manifest_entries": 2475,
+  "preservation_mismatches": [],
+  "baseline_actor_functions_match_after_removing_documented_override": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "isolated_tick_override": "  if update_command and globals().get('coordinated_finger_targets') is not None:\n   for joint_index,command_value in coordinated_finger_targets.items():target[0,hids[joint_index]]=float(command_value)\n",
+  "interruption": {
+    "reason": "Stopped during startup before experimental recovery execution: offline review found reconstructed segment deadline used first motion record, one20Hzwindow later than original transition timestamp. Corrected new trial uses preceding pressure-transition record. No recovery result or grip claim.",
+    "stop": "SIGINT then SIGTERM after USD swallowed interrupt",
+    "time_utc": "2026-11-24T04:53:38.810298+00:00"
+  },
+  "current_trial_files_preserved": 2517
+}

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 253, in <module>
+    from visual_tripod_v03 import VisualGrasp
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/onboard_roll_hook_v5.py", line 45, in <module>
+    test_onboard_roll()
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/onboard_roll_hook_v5.py", line 28, in test_onboard_roll
+    assert abs(arm[5])<=.9 and arm[1]<=1.9 and np.all(arm>=kin.lower) and np.all(arm<=kin.upper);original_tick(arm,False);K=matrix(last['knife_pose']);position=float(np.linalg.norm(K[:3,3]-expected[:3,3]));assert position<.001,'Conservative original1mm soft tracking envelope';assert last['force_max_N']<=criteria['maximum_contact_load_N'];v=np.array(last['knife_velocity']);assert np.linalg.norm(v[:3])<=.2 and np.linalg.norm(v[3:])<=1.;assert last['minimum_tool_height_m']<=.003,'Unexpected knife lift';board_sum+=last['support_N']
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 200, in tick
+    rel=np.array(last['relative_tool']);root_translation=float(np.linalg.norm(rel[:3,3]-transfer_reference[:3,3]));translation=float(np.linalg.norm(rel[:3,:3]@transfer_grip_local+rel[:3,3]-transfer_reference[:3,:3]@transfer_grip_local-transfer_reference[:3,3]));rotation=float(Rotation.from_matrix(rel[:3,:3]@transfer_reference[:3,:3].T).magnitude());last.update(transfer_grip_center_slip_m=translation,transfer_root_translation_m=root_translation,transfer_rotation_rad=rotation)
+                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "/home/omen/IsaacLab/source/isaaclab/isaaclab/assets/articulation/base_articulation.py", line 1795, in set_joint_velocity_target_index
+    self.actuators.target_command.set_velocity_index(
+  File "/home/omen/IsaacLab/source/isaaclab/isaaclab/actuators/actuator_collection.py", line 785, in set_velocity_index
+    self._write_index_target(
+  File "/home/omen/IsaacLab/source/isaaclab/isaaclab/actuators/actuator_collection.py", line 927, in _write_index_target
+    collection._control.assert_shape_and_dtype(target, expected_shape, wp.float32, "target")
+  File "/home/omen/IsaacLab/source/isaaclab/isaaclab/actuators/actuator_control.py", line 399, in assert_shape_and_dtype
+    self._articulation.assert_shape_and_dtype(tensor, shape, dtype, name)
+  File "/home/omen/IsaacLab/source/isaaclab/isaaclab/assets/asset_base.py", line 293, in assert_shape_and_dtype
+    elif isinstance(tensor, torch.Tensor):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

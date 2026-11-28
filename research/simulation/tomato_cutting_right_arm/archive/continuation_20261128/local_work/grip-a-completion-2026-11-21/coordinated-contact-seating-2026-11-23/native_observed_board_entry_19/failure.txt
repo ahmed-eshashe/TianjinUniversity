@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 323, in <module>
+    np.savez_compressed(out/'demonstration.partial.npz',**{k:np.stack([x[k] for x in demo]) for k in demo[0]});(out/'demonstration.partial.npz').replace(out/'demonstration.npz')
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/observed_board_entry_hook.py", line 117, in <module>
+    test_coordinated_seating()
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/observed_board_entry_hook.py", line 29, in test_coordinated_seating
+    seg=min(int(virtual_s/.5),len(path)-2);fraction=float(np.clip((virtual_s-times[seg])/.5,0,1));candidate=interpolated(path[seg]['candidate'],path[seg+1]['candidate'],fraction);expectedK=np.array(candidate['cutting_pose']);checked=tracked_target(candidate,matrix(last['knife_pose']),matrix(last['hand_pose']),np.array(last['q'])[right],rotation_correction,translation_correction,advance=bool(support and averages['ring']>=max(.60,ring_goal-.05) and board_average>=.65 and lag<.001),translation_advance=state=='motion',translation_recovery=bool(state=='motion' and support and averages['ring']>=max(.60,ring_goal-.05) and board_average>=.30 and pos<.001 and angle<.005 and lag<.001));checked['sim_s']=step*dt;checked['path_s']=virtual_s
+                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/recovery_gap_target.py", line 14, in tracked_target
+    H[:3,3]+=tc;grounding=-min((np.concatenate(m.handle+m.blade)@K[:3,:3].T+K[:3,3])[:,2]);assert abs(grounding)<.0002;K[2,3]+=grounding;rel=np.linalg.inv(K)@H;fitted=dict(c,cutting_pose=K.tolist(),hand_rotation_in_knife=rel[:3,:3].tolist(),hand_root_in_knife_m=rel[:3,3].tolist());r=fast_checked(fitted,seed);r.update(orientation_error_world_rad=error.tolist(),rotation_correction_world_rad=rc.tolist(),grounding_m=float(grounding),correction_limit_rad=float(MAX_ROTATION),correction_rate_limit_rad_s=float(MAX_RATE),measured_palm_gap_m=float(actual_gap),planned_palm_gap_m=float(planned_gap),palm_gap_error_m=float(gap_error),wrist_position_error_world_m=werror.tolist(),translation_correction_world_m=tc.tolist(),translation_limit_m=MAX_TRANSLATION,translation_rate_limit_m_s=MAX_TRANSLATION_RATE);return r
+                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/fast_extended_contact_target.py", line 6, in fast_checked
+    fitted,records=polish(c);r=validate(fitted,seed);r['refit_method']='independent contact roots';r['contact_root_records']=records
+                   ^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/polish_contacts_extended.py", line 16, in polish
+    points=np.unique(np.clip(start+np.linspace(-radius,radius,17),limits[j,0]+1e-5,limits[j,1]-1e-5));values=[error(v) for v in points]
+                                                                                                              ^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/polish_contacts_extended.py", line 11, in error
+    qq=q.copy();qq[j]=value;vs=m.world(r,t,qq)[body];d,v,h=min([(convex_distance(v,h)['distance_m'],v,h) for v in vs for h in m.handle],key=lambda z:z[0]);signed=d-2*overlap_radius(v,h) if d<1e-8 else d;return signed-.00005
+                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/teamwork_projects/tomato_cutting_right_arm/rl/offline_grasp_audit.py", line 151, in overlap_radius
+    fit = linprog([0, 0, 0, -1], A_ub=np.c_[eq[:, :3], np.ones(len(eq))],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_wrapper.py", line 137, in _highs_wrapper
+    hoptmanager = hopt.HighsOptionsManager()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

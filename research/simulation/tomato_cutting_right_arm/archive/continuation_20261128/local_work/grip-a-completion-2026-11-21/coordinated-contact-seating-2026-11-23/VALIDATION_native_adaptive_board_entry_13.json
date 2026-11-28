@@ -1,0 +1,30 @@
+{
+  "preservation_manifest_entries": 2475,
+  "preservation_mismatches": [],
+  "baseline_actor_functions_match_after_removing_documented_override": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "isolated_tick_override": "  if update_command and globals().get('coordinated_finger_targets') is not None:\n   for joint_index,command_value in coordinated_finger_targets.items():target[0,hids[joint_index]]=float(command_value)\n",
+  "interruption": {
+    "completed": false,
+    "qualification_passed": false,
+    "reason": "Interrupted after persistent advance-gate stall; modeled board target 0.89 N and next increase infeasible under existing caps. All recorded finger support retained; no checkpoint or palm contact qualified.",
+    "windows": 705,
+    "last_elapsed_s": 35.25,
+    "last_path_fraction": 0.11102029489281133,
+    "last_five_seconds_board_range_N": [
+      0.6215306085844835,
+      0.6273530224959055
+    ],
+    "training_started": false
+  },
+  "current_trial_files_preserved": 1173
+}

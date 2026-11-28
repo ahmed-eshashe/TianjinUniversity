@@ -1,0 +1,47 @@
+Loading user config located at: '/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/user.config.json'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1794647312.387531   31159 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1794647312.387595   31159 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+2026-11-14T09:08:32Z [0ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+[ISAACLAB] AppLauncher initialization complete
+[ISAACLAB] Kit version: 110.3.0+feature.371399.00c488ae.gl
+[ISAACLAB] Kit kernel:  210.3.2+release.14366.2926fc80.gl
+[ISAACLAB] Kit hash:    00c488ae
+2026-11-14T09:08:34Z [2,236ms] [Warning] [carb] Failed to find a plugin with an interface pointer: 0x5904f92228f0. Client: carb.scripting-python.plugin
+[INFO]: Registered backend 'physx' for factory RigidObject.
+2026-11-14T09:08:35Z [2,440ms] [Error] [omni.physx.plugin] Physics scene enable external forces every iteration is not supported by the PGS solver type.
+2026-11-14T09:08:35Z [2,452ms] [Warning] [usdrt.population.plugin] Last global time was not created. Did you call setEnableUsdNoticeHandling?
+/home/omen/Documents/Codex/experiments/vision_knife_pickup_compliance_20261114_v34/contact_fixture_v01.py:35: DeprecationWarning: The function 'set_external_force_and_torque' is deprecated. Please use 'permanent_wrench_composer.reset' followed by 'permanent_wrench_composer.add_forces_and_torques' instead.
+  for b in blocks:b.set_external_force_and_torque(torch.tensor([[force]],dtype=torch.float32),torch.zeros((1,1,3)),is_global=True)
+settle
+release
+settle_stick
+subthreshold_slide
+settle_slip
+superthreshold_slide
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_compliance_20261114_v34/contact_fixture_v01.py", line 63, in <module>
+    result['pass_all']=all(x['pass_all'] for x in result['blocks']);(out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

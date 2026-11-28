@@ -1,0 +1,7 @@
+from contact_control import *
+from observed_board_force_targets import solve
+from clearance_cache import ClearanceCache
+run=P/'native_observed_board_entry_19';orientation=json.loads((run/'orientation_result.json').read_text());loads=np.mean([[r['loads_N'][part] for part in ['thumb','index','middle']] for r in orientation['samples'][-20:]],axis=0);mins=np.array([.8,.8,.6])*loads;inputs=[json.loads(x) for x in (run/'board_model_inputs.jsonl').read_text().splitlines()];checker=ClearanceCache();rows=[]
+for i in sorted(set(np.linspace(0,len(inputs)-1,16).astype(int).tolist())):
+ r=inputs[i];a=solve(r['candidate'],r['desired_part_normal_N'],mins,.75,r['command_caps'],r['state'],r['board_contacts']);l=checker.check(r['candidate'],np.array(r['candidate']['joint_rad'])+a['preload_rad']) if a['feasible'] else None;row=dict(source_index=i,sim_s=r['sim_s'],allocation=a,loaded=l,passed=bool(l and l['passed']));rows.append(row);print(i,row['passed'],flush=True)
+report=dict(samples=rows,minimum_finger_forces_N=mins.tolist(),passed=all(r['passed'] for r in rows),scope='Offline alternative thumb/index80%-stable and middle60%-stable force floors, retaining all actual force/motor/preload/command caps and0.75N modeled board objective. No native controller change or training; geometry/force feasibility is not dynamic support proof.');(P/'opposition_floor_audit.json').write_text(json.dumps(report,indent=2))

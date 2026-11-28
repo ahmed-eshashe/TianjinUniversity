@@ -1,0 +1,29 @@
+ phase='natural_grip_endpoint';samples=[];passed=False;reason=None;maxslip=0.;maxrot=0.;maxload=0.;hold_windows=0;parts=['palm','thumb',*fingers];sum_load=np.zeros(6);sum_normal=np.zeros((6,3));average={};metrics={};command=np.array(review['hand_command']);contract=review['natural_hold_contract']
+ T0=matrix(knife.data.root_pose_w.torch[0].numpy());H0=matrix(r.data.body_link_pose_w.torch[0,palm_id].numpy());reference_relative=np.linalg.inv(H0)@T0
+ try:
+  for _ in range(round(review['max_s']*args.physics_hz)):
+   if step%96==0:
+    previous=target[0,hids].clone();target[0,hids]=previous+torch.clamp(torch.tensor(command,dtype=torch.float32)-previous,-.02,.02)
+   effort=torch.zeros_like(target);effort[:,arms]=r.data.gravity_compensation_forces.torch[:,arms];r.set_joint_position_target_index(target=target);r.set_joint_velocity_target_index(target=torch.zeros_like(target));r.set_joint_effort_target_index(target=effort);r.write_data_to_sim();knife.write_data_to_sim();sim.step(render=False);r.update(dt);knife.update(dt);step+=1
+   last=observe();rel=np.array(last['relative_tool']);slip=float(np.linalg.norm(rel[:3,:3]@hc+rel[:3,3]-reference_relative[:3,:3]@hc-reference_relative[:3,3]));rotation=float(Rotation.from_matrix(rel[:3,:3]@reference_relative[:3,:3].T).magnitude());maxslip=max(maxslip,slip);maxrot=max(maxrot,rotation);maxload=max(maxload,last['force_max_N'])
+   if slip>contract['max_grip_center_drift_m'] or rotation>contract['max_rotation_rad']:raise ValueError(('Retention limit',slip,rotation))
+   if last['minimum_tool_height_m']<contract['unsupported_min_height_m'] or last['support_N']>contract['max_board_support_N']:raise ValueError('Knife no longer unsupported')
+   for contact in last['contacts']:
+    if contact['part'] in parts:
+     i=parts.index(contact['part']);sum_load[i]+=contact['force_N'];sum_normal[i]+=contact['force_N']*np.array(contact['normal'])
+   if step%96==0:
+    mean=sum_load/96;normal=sum_normal/np.maximum(np.linalg.norm(sum_normal,axis=1,keepdims=True),1e-12);loaded=[i for i in range(2,6) if mean[i]>contract['finger_min_N']];opposed=any(float(normal[j]@normal[i])<contract['opposition_dot_max'] for j in [0,1] for i in loaded)
+    valid=bool(mean[1]>contract['thumb_min_N'] and len(loaded)>=contract['required_loaded_fingers'] and opposed);hold_windows=hold_windows+1 if valid else 0;average=dict(zip(parts,mean.tolist()));metrics=dict(natural_opposed=opposed,loaded_fingers=[parts[i] for i in loaded],valid=valid,hold_s=hold_windows*.05)
+    samples.append(dict(sim_s=step*dt,slip_m=slip,rotation_rad=rotation,mean_loads=average,metrics=metrics,command_target=target[0,right+hids].tolist(),actual_q=r.data.joint_pos.torch[0,right+hids].tolist()));sum_load[:]=0;sum_normal[:]=0
+    if step%960==0:print('PROGRESS',step*dt,average,metrics,flush=True)
+    if hold_windows>=round(contract['consecutive_hold_s']/.05):passed=True;break
+  if not passed:reason='Natural grip support criterion not sustained'
+ except Exception as e:reason=repr(e)
+ if (out/'stop_state.json').exists():
+  stop=json.loads((out/'stop_state.json').read_text());maxload=max([maxload]+[float(x[2]) for x in stop['bad'] if isinstance(x[2],(float,int))])
+ capture('final')
+ (out/'result.json').write_text(json.dumps(dict(scope=review['scope'],passed=passed,reason=reason,sim_s=step*dt,max_slip_m=maxslip,max_rotation_rad=maxrot,max_contact_load_N=maxload,last=last,samples=samples,metrics=metrics,mean_loads=average,final_command_target=target[0].tolist(),training=False,demonstration_collection=False),indent=2));print('NATURAL_HOLD_RESULT',passed,reason,flush=True)
+except Exception:
+ (out/'failure.txt').write_text(traceback.format_exc());traceback.print_exc()
+finally:
+ if app:app.close()

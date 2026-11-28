@@ -1,0 +1,959 @@
+{
+  "updated": "2026-11-15T21:46:46.780222+08:00",
+  "qualified": false,
+  "scope": "Three trained knife models,two flat faces,new actual-grasp reachable-subset placements;original broader rectangle gate remains failed",
+  "successes": 2,
+  "attempted": 3,
+  "planned": 12,
+  "unattempted": 9,
+  "required_successes": 11,
+  "group_results": [
+    {
+      "family": "medium",
+      "face": 0,
+      "passed": 1,
+      "attempted": 1
+    },
+    {
+      "family": "medium",
+      "face": 180,
+      "passed": 1,
+      "attempted": 1
+    },
+    {
+      "family": "short",
+      "face": 0,
+      "passed": 0,
+      "attempted": 0
+    },
+    {
+      "family": "short",
+      "face": 180,
+      "passed": 0,
+      "attempted": 0
+    },
+    {
+      "family": "wide",
+      "face": 0,
+      "passed": 0,
+      "attempted": 0
+    },
+    {
+      "family": "wide",
+      "face": 180,
+      "passed": 0,
+      "attempted": 1
+    }
+  ],
+  "safety_violations": [
+    {
+      "id": "reachable_test_wide_face180_00",
+      "family": "wide",
+      "face": 180,
+      "split": "test",
+      "success": false,
+      "teacher": false,
+      "wall_s": 56.97368670200012,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7', 171.32374572753906), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5', 171.32374572753906)])",
+      "metrics": {}
+    }
+  ],
+  "rows": [
+    {
+      "id": "reachable_test_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "test",
+      "success": true,
+      "teacher": false,
+      "wall_s": 341.4767656439981,
+      "failure": null,
+      "metrics": {
+        "hold_s": 3.000520833333203,
+        "handle_rise_mm": 79.26701559418257,
+        "minimum_tool_height_mm": 78.32324011541928,
+        "support_N": 0.0,
+        "max_contact_N": 31.252726554870605,
+        "profile": "tripod_medium",
+        "grasp_variant": "tripod_medium",
+        "visual_confidence": 0.9999973773956299,
+        "max_transfer_slip_mm": 0.7142347315189158,
+        "max_transfer_rotation_deg": 2.2435873962910566
+      }
+    },
+    {
+      "id": "reachable_test_medium_face0_00",
+      "family": "medium",
+      "face": 0,
+      "split": "test",
+      "success": true,
+      "teacher": false,
+      "wall_s": 309.38883312500184,
+      "failure": null,
+      "metrics": {
+        "hold_s": 3.000520833333203,
+        "handle_rise_mm": 76.35549343314592,
+        "minimum_tool_height_mm": 77.46801942389521,
+        "support_N": 0.0,
+        "max_contact_N": 30.855911254882812,
+        "profile": "tripod_medium",
+        "grasp_variant": "tripod_medium",
+        "visual_confidence": 0.9999996423721313,
+        "max_transfer_slip_mm": 0.5629814044100099,
+        "max_transfer_rotation_deg": 1.8997243762004974
+      }
+    },
+    {
+      "id": "reachable_test_wide_face180_00",
+      "family": "wide",
+      "face": 180,
+      "split": "test",
+      "success": false,
+      "teacher": false,
+      "wall_s": 56.97368670200012,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7', 171.32374572753906), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5', 171.32374572753906)])",
+      "metrics": {}
+    }
+  ],
+  "source_hashes_verified": 971,
+  "original_baseline_files_verified": 5,
+  "parent_candidate": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/FROZEN_CANDIDATE.json",
+  "training": false,
+  "candidate_changed_before_freeze": true,
+  "physics_changed": false,
+  "original_setup_unchanged": true,
+  "head_vision_learned": true,
+  "motion_policy": "Engineered contact controller,not RL",
+  "no_attachment": true,
+  "prior_four_family_gate": "FAILED and unchanged:3/4attempted passed,10unattempted;unseen narrow opposite-face retention slip",
+  "limits": [
+    "Small finite test sample;not a universal reliability guarantee",
+    "Unseen/narrower knives,arbitrary3Drests,clutter and whole-board reach not qualified",
+    "Real-robot transfer and experimental friction calibration pending",
+    "Large-scaleRLthroughput and learned joint-motion policy not qualified"
+  ],
+  "wall_seconds": 707.839285471,
+  "median_episode_wall_seconds": 309.38883312500184,
+  "successful_ranges": {
+    "handle_rise_mm": [
+      76.35549343314592,
+      79.26701559418257
+    ],
+    "max_contact_N": 31.252726554870605,
+    "minimum_hold_s": 3.000520833333203,
+    "maximum_support_N": 0.0,
+    "max_transfer_slip_mm": 0.7142347315189158,
+    "max_transfer_rotation_deg": 2.2435873962910566
+  },
+  "component_evidence_note": "Six component development groups (unchanged medium/wide routines fromv42,corrected short routine fromv46v02) plus final-actor mediumregression. Does not claim six new v03developmentepisodes. Fresh12case whole-candidate qualification required.",
+  "prior_known_rectangle_gate": "v44FAILED:2/4attempted passed,8unattempted;notrescored",
+  "workspace_manifest": {
+    "seed": 2026111517,
+    "episodes": [
+      {
+        "id": "reachable_test_short_face0_00",
+        "split": "test",
+        "family": "short",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/knife_short_blade_v02.usda",
+        "rest_roll_deg": 0,
+        "dx": 0.026928575469226043,
+        "dy": -0.020825464749134298,
+        "yaw_deg": 1.7060554093022269,
+        "board_margin_m": 0.03663796631071525,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                5.576156264468431e-07,
+                2.6991154784279724e-06,
+                0.801115068605455
+              ],
+              [
+                1.0680187750920787e-08,
+                9.53680884031841e-08,
+                0.814525341091722
+              ],
+              [
+                6.025063435925791e-09,
+                9.851520504106786e-08,
+                0.8174231493009948
+              ],
+              [
+                1.1737017200839077e-08,
+                2.2480368010708988e-07,
+                0.8058806623338542
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                5.576156264468431e-07,
+                2.6991154784279724e-06,
+                0.801115068605455
+              ],
+              [
+                1.0680187750920787e-08,
+                9.53680884031841e-08,
+                0.814525341091722
+              ],
+              [
+                6.025063435925791e-09,
+                9.851520504106786e-08,
+                0.8174231493009948
+              ],
+              [
+                1.1737017200839077e-08,
+                2.2480368010708988e-07,
+                0.8058806623338542
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_short_face0_01",
+        "split": "test",
+        "family": "short",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/knife_short_blade_v02.usda",
+        "rest_roll_deg": 0,
+        "dx": 0.027348834814135747,
+        "dy": -0.05258410481538969,
+        "yaw_deg": -1.8047129001382345,
+        "board_margin_m": 0.06799347856014581,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                7.927832923198482e-07,
+                4.121318316774785e-06,
+                0.6469305045261499
+              ],
+              [
+                1.4062551608382044e-08,
+                7.893008683120323e-08,
+                0.6632496586807526
+              ],
+              [
+                6.533502928601047e-09,
+                9.832634761478955e-08,
+                0.6667565338726492
+              ],
+              [
+                1.3751679901127593e-08,
+                2.526890240448391e-07,
+                0.6527450215139399
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                7.927832923198482e-07,
+                4.121318316774785e-06,
+                0.6469305045261499
+              ],
+              [
+                1.4062551608382044e-08,
+                7.893008683120323e-08,
+                0.6632496586807526
+              ],
+              [
+                6.533502928601047e-09,
+                9.832634761478955e-08,
+                0.6667565338726492
+              ],
+              [
+                1.3751679901127593e-08,
+                2.526890240448391e-07,
+                0.6527450215139399
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_short_face180_00",
+        "split": "test",
+        "family": "short",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/knife_short_blade_v02.usda",
+        "rest_roll_deg": 180,
+        "dx": 0.017713628357163544,
+        "dy": -0.03685826013608593,
+        "yaw_deg": 5.060471938639356,
+        "board_margin_m": 0.05245704702992038,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                7.902740876218761e-07,
+                3.913378708828028e-06,
+                0.6632763876041042
+              ],
+              [
+                1.3134279388347778e-08,
+                6.713839857802364e-08,
+                0.6792106943483012
+              ],
+              [
+                5.924711272230097e-09,
+                8.518320541781702e-08,
+                0.6826376299650552
+              ],
+              [
+                1.3001497397890676e-08,
+                2.272506120190495e-07,
+                0.6689514422458233
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                7.902740876218761e-07,
+                3.913378708828028e-06,
+                0.6632763876041042
+              ],
+              [
+                1.3134279388347778e-08,
+                6.713839857802364e-08,
+                0.6792106943483012
+              ],
+              [
+                5.924711272230097e-09,
+                8.518320541781702e-08,
+                0.6826376299650552
+              ],
+              [
+                1.3001497397890676e-08,
+                2.272506120190495e-07,
+                0.6689514422458233
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_short_face180_01",
+        "split": "test",
+        "family": "short",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/knife_short_blade_v02.usda",
+        "rest_roll_deg": 180,
+        "dx": 0.028030968712138712,
+        "dy": -0.04494325884313526,
+        "yaw_deg": -8.464414354596698,
+        "board_margin_m": 0.06136580895299237,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                7.920090869315562e-07,
+                4.395034758302854e-06,
+                0.6332897930932259
+              ],
+              [
+                1.5076326609837712e-08,
+                9.711597497554383e-08,
+                0.6499476177182075
+              ],
+              [
+                7.2119622011042595e-09,
+                1.1464346349656502e-07,
+                0.6535247170227576
+              ],
+              [
+                1.4634779906422354e-08,
+                2.8455955009386847e-07,
+                0.6392270779126685
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                7.920090869315562e-07,
+                4.395034758302854e-06,
+                0.6332897930932259
+              ],
+              [
+                1.5076326609837712e-08,
+                9.711597497554383e-08,
+                0.6499476177182075
+              ],
+              [
+                7.2119622011042595e-09,
+                1.1464346349656502e-07,
+                0.6535247170227576
+              ],
+              [
+                1.4634779906422354e-08,
+                2.8455955009386847e-07,
+                0.6392270779126685
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_wide_face0_00",
+        "split": "test",
+        "family": "wide",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/compact_wide_handle_v01.usda",
+        "rest_roll_deg": 0,
+        "dx": 0.04705355778626297,
+        "dy": -0.03638859611391056,
+        "yaw_deg": 13.507991852902627,
+        "board_margin_m": 0.0470929192025062,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "wide_support",
+            "errors": [
+              [
+                8.641984101401564e-08,
+                3.6358434928663254e-07,
+                1.1584685476108751
+              ],
+              [
+                9.77088135037238e-09,
+                1.201281049088037e-07,
+                1.1736601444476857
+              ],
+              [
+                6.71563475845922e-09,
+                1.0636385234561442e-07,
+                1.1798664075422127
+              ],
+              [
+                2.490572701900233e-08,
+                4.7133966708867444e-07,
+                1.1564827474962969
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "wide_support",
+            "errors": [
+              [
+                8.705089415045782e-08,
+                3.552303743848642e-07,
+                1.1603636452148034
+              ],
+              [
+                9.563947791774475e-09,
+                1.2100571706730981e-07,
+                1.1747231631063204
+              ],
+              [
+                6.644250043947749e-09,
+                1.0780291467898837e-07,
+                1.1802739737033685
+              ],
+              [
+                2.5288257771472053e-08,
+                4.765873852875784e-07,
+                1.1544182737175543
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_wide_face0_01",
+        "split": "test",
+        "family": "wide",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/compact_wide_handle_v01.usda",
+        "rest_roll_deg": 0,
+        "dx": -0.03536945837139413,
+        "dy": -0.012105521554489046,
+        "yaw_deg": 6.813008071030939,
+        "board_margin_m": 0.028623447427745252,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "wide_support",
+            "errors": [
+              [
+                3.8302142640151615e-07,
+                1.6318255849080084e-06,
+                0.5035493933745226
+              ],
+              [
+                2.8641550921444714e-08,
+                1.0425894048358942e-08,
+                0.5345951137849683
+              ],
+              [
+                1.1916363105164767e-08,
+                5.0196251730641567e-08,
+                0.5468079417056498
+              ],
+              [
+                4.8979410618358996e-08,
+                6.043041990665978e-07,
+                0.4993454376985262
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "wide_support",
+            "errors": [
+              [
+                3.758348615848505e-07,
+                1.6264127142048447e-06,
+                0.5075215376551846
+              ],
+              [
+                2.6911858547804613e-08,
+                1.659147569695325e-08,
+                0.5367051272608808
+              ],
+              [
+                1.0879443613226373e-08,
+                5.549717621354672e-08,
+                0.5476011902266091
+              ],
+              [
+                5.41347905592418e-08,
+                6.352625898285454e-07,
+                0.4949481217688627
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_wide_face180_00",
+        "split": "test",
+        "family": "wide",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/compact_wide_handle_v01.usda",
+        "rest_roll_deg": 180,
+        "dx": 0.051642709105379325,
+        "dy": -0.03999660891052476,
+        "yaw_deg": -4.406070943612779,
+        "board_margin_m": 0.05590646531352106,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "wide_support",
+            "errors": [
+              [
+                9.287596796231923e-07,
+                9.17182587085107e-06,
+                1.0512019276293538
+              ],
+              [
+                2.5506268552271553e-07,
+                2.6184012941731043e-06,
+                1.067369590224391
+              ],
+              [
+                9.934582401407558e-08,
+                1.0091971804720019e-06,
+                1.0739614834003888
+              ],
+              [
+                2.9384007066864277e-08,
+                5.601266481024507e-07,
+                1.0490877800433143
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "wide_support",
+            "errors": [
+              [
+                9.338160177699676e-07,
+                9.243358922568674e-06,
+                1.0532210549589087
+              ],
+              [
+                2.3444545512481058e-07,
+                2.405523699083965e-06,
+                1.0684991641348816
+              ],
+              [
+                9.135146668239642e-08,
+                9.262835098060957e-07,
+                1.0743941101934398
+              ],
+              [
+                2.910378789722188e-08,
+                5.622689517148919e-07,
+                1.0468865087641313
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_wide_face180_01",
+        "split": "test",
+        "family": "wide",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/compact_wide_handle_v01.usda",
+        "rest_roll_deg": 180,
+        "dx": 0.0434886884614854,
+        "dy": -0.035449424846001366,
+        "yaw_deg": 21.21541558979419,
+        "board_margin_m": 0.044674576260562926,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "wide_support",
+            "errors": [
+              [
+                7.116251204678506e-08,
+                5.540190988326252e-07,
+                1.1605091470195774
+              ],
+              [
+                9.294971888857077e-09,
+                1.0847675422617882e-07,
+                1.175684733126191
+              ],
+              [
+                6.421829000018071e-09,
+                1.0007886309622859e-07,
+                1.1818847650675068
+              ],
+              [
+                2.4014757283160122e-08,
+                4.492567524503168e-07,
+                1.1585252151375325
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "wide_support",
+            "errors": [
+              [
+                7.176835163718087e-08,
+                5.47831422136503e-07,
+                1.1624022378940178
+              ],
+              [
+                9.10087242164954e-09,
+                1.0969132895324999e-07,
+                1.1767466758057334
+              ],
+              [
+                6.343453405604979e-09,
+                1.013639599307071e-07,
+                1.18229192553672
+              ],
+              [
+                2.433011860314442e-08,
+                4.5292768539258017e-07,
+                1.1564629499417625
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_medium_face0_00",
+        "split": "test",
+        "family": "medium",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/medium_original_handle_v01.usda",
+        "rest_roll_deg": 0,
+        "dx": 0.037765968598545765,
+        "dy": -0.08939654114248675,
+        "yaw_deg": 0.9785849622120146,
+        "board_margin_m": 0.019175813140981823,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                4.377367807455652e-07,
+                2.2300148190598813e-06,
+                0.5697116909684643
+              ],
+              [
+                1.93717196540366e-08,
+                5.00588767256491e-08,
+                0.5900052079621585
+              ],
+              [
+                8.031850314241655e-09,
+                8.238016164974376e-08,
+                0.5953551408195706
+              ],
+              [
+                1.3176361663814678e-08,
+                2.4143889700543773e-07,
+                0.5821345079458152
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                4.378631283958088e-07,
+                2.229053970165054e-06,
+                0.5724553142434581
+              ],
+              [
+                1.818437910731759e-08,
+                5.569832230410181e-08,
+                0.5911894201205865
+              ],
+              [
+                7.411310027002137e-09,
+                8.714219289949912e-08,
+                0.5953665619635029
+              ],
+              [
+                1.433204878702016e-08,
+                2.514952211025975e-07,
+                0.580059474990036
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_medium_face0_01",
+        "split": "test",
+        "family": "medium",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/medium_original_handle_v01.usda",
+        "rest_roll_deg": 0,
+        "dx": 0.03825899494873311,
+        "dy": -0.07374258333035508,
+        "yaw_deg": -6.497954787848791,
+        "board_margin_m": 0.03672367524140541,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                4.716958922434039e-07,
+                2.3866411153415973e-06,
+                0.5989113635296704
+              ],
+              [
+                1.906825969745279e-08,
+                8.108812430472964e-08,
+                0.6182253048137941
+              ],
+              [
+                8.730856701387393e-09,
+                1.0200603171987485e-07,
+                0.6233291612777749
+              ],
+              [
+                1.291792672656146e-08,
+                2.6384133382197663e-07,
+                0.6107257324839374
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                4.7176013764103184e-07,
+                2.384527096436415e-06,
+                0.6015179426573025
+              ],
+              [
+                1.8027965338488497e-08,
+                8.609564865627426e-08,
+                0.619354622443152
+              ],
+              [
+                8.185949542741051e-09,
+                1.0619213657345932e-07,
+                0.6233400608836539
+              ],
+              [
+                1.373174000266423e-08,
+                2.7264170884105585e-07,
+                0.6087504205906886
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_medium_face180_00",
+        "split": "test",
+        "family": "medium",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/medium_original_handle_v01.usda",
+        "rest_roll_deg": 180,
+        "dx": 0.015217996350325627,
+        "dy": -0.06993550140536407,
+        "yaw_deg": 24.5329752297867,
+        "board_margin_m": 0.031714309899095086,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                2.9703818827650047e-07,
+                1.512263251137326e-06,
+                0.49124061586771794
+              ],
+              [
+                2.3237678008556726e-08,
+                6.338844185865552e-08,
+                0.5148275534177232
+              ],
+              [
+                7.737365697461642e-09,
+                5.5668104946246286e-08,
+                0.520991442047062
+              ],
+              [
+                1.6269512555956715e-08,
+                2.3206055613545384e-07,
+                0.5057192979391605
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                2.9798636800603595e-07,
+                1.5137450839376174e-06,
+                0.4944505690691478
+              ],
+              [
+                2.1528792596608636e-08,
+                5.7601260341890077e-08,
+                0.5161937992530571
+              ],
+              [
+                6.8070088533344855e-09,
+                6.111630100207843e-08,
+                0.5210045877855516
+              ],
+              [
+                1.8368572683975326e-08,
+                2.4719026888736564e-07,
+                0.5033095590575242
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reachable_test_medium_face180_01",
+        "split": "test",
+        "family": "medium",
+        "scene": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_safe_tripod_20261115_v46/medium_original_handle_v01.usda",
+        "rest_roll_deg": 180,
+        "dx": 0.04971033031367629,
+        "dy": -0.024589585567137626,
+        "yaw_deg": 17.353669392032934,
+        "board_margin_m": 0.02721116086669853,
+        "ik_checks": [
+          {
+            "height_offset_m": 0.0,
+            "variant": "tripod09",
+            "errors": [
+              [
+                3.908514364780764e-07,
+                2.02923609976651e-06,
+                0.9996718621020361
+              ],
+              [
+                9.02923933854654e-09,
+                9.52769908500539e-08,
+                1.0119913777857008
+              ],
+              [
+                5.695527260283256e-09,
+                8.700026297474362e-08,
+                1.015294372416402
+              ],
+              [
+                9.884865527890885e-09,
+                1.8083531512478256e-07,
+                1.0071731708621037
+              ]
+            ]
+          },
+          {
+            "height_offset_m": 0.0025,
+            "variant": "tripod09",
+            "errors": [
+              [
+                3.9101118057247156e-07,
+                2.029875244502393e-06,
+                1.0013179008547848
+              ],
+              [
+                8.755397452337278e-09,
+                9.658434182370522e-08,
+                1.012720553266174
+              ],
+              [
+                5.587244687249475e-09,
+                8.836766034627874e-08,
+                1.0153014395326814
+              ],
+              [
+                1.0083701105784676e-08,
+                1.838379307806257e-07,
+                1.0059112587142462
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "scope": "Three trained models;two flat faces;actual-grasp reachable subset of requested board rectangle. Not full rectangle/whole-board qualification. Previous v44broad-rectangle gate remains failed.",
+    "partition": "Fresh prospective placements; native actor frozen before execution; no native outcomes or test images used in geometric selection.",
+    "geometric_screen": "Prospective actual-grasp workspace:8mmwhole-tool board margin;actual v03short tripod09/10 with positive elbow/clearance correction;original medium tripod09/10 and wide pinch. Contact/pregrasp/lift IK checked for0/2.5mmheight range. Elbow at least0.10rad from straight reference0.0686;shoulder joint2<=1.9rad. No native outcomes used for selection;all rejection counts retained. Original v44rectangle gate remains failed. Preliminary v47v01manifest was never executed and is preserved.",
+    "screened": 22,
+    "geometrically_excluded": 10,
+    "screen_exclusions": {
+      "near_previous_placement": 1,
+      "actual_grasp_kinematics": 8,
+      "whole_tool_board_margin": 1
+    },
+    "sampled_ranges": {
+      "dx": [
+        -0.03536945837139413,
+        0.051642709105379325
+      ],
+      "dy": [
+        -0.08939654114248675,
+        -0.012105521554489046
+      ],
+      "yaw_deg": [
+        -8.464414354596698,
+        24.5329752297867
+      ]
+    }
+  }
+}

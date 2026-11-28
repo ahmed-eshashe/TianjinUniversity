@@ -1,0 +1,4 @@
+from recruitment_screen import *
+from fast_full_geometry import GeometryCache
+from lowercurl_full_path_force_check import check
+c=json.loads((P/'lowercurl_midpath_repair_v2.json').read_text())[2];f=check(c)[0];g=GeometryCache();a=g.check(np.array(c['arm_q']),np.array(c['joint_rad']),np.array(c['cutting_pose']));loaded=g.check(np.array(c['arm_q']),np.array(f['command']),np.array(c['cutting_pose'])) if f['feasible'] else None;r=dict(candidate=c,force=f,geometry=a,loaded=loaded,passed=bool(f['feasible'] and f['opposition']<-.5 and a['passed'] and loaded and loaded['board_gap_m']>.003 and loaded['blade_gap_m']>.002 and not loaded['self_intersections'] and not loaded['knife_nonhand_intersections']));(P/'lowercurl_midpath_repair_v2_audit.json').write_text(json.dumps(r,indent=2));print(r['passed'],f['opposition'],a,loaded)

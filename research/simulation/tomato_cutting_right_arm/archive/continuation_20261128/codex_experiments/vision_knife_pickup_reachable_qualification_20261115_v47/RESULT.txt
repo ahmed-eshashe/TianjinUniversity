@@ -1,0 +1,32 @@
+Three-trained-model knife pickup qualification — 2026-11-15
+
+Result: NOT PASSED. 2/3attempted succeeded;12planned;9unattempted.
+The user approved prioritizing the three trained knife models on2026-11-15. The earlier failed four-family/unseen-shape gate remains failed; it is not rescored.
+
+Frozen v46 corrected grasp actor, learned head RGB-D target/style models, geometry, masses, friction, motor caps and physical limits. Real finger contact, no attachment, no knife command after one reset. Motion is an engineered controller in Isaac Sim/PhysX, not an RL joint-motion policy. One native robot environment at a time.
+
+Twelve new random placements were generated with seed2026111517 before native evaluation, two per short/wide/medium knife and flat face. Actual-grasp IK screen within original proposal ranges;this is a narrower reachable subset than v44nominal-pinch screening. Excluded proposals and reasons are retained in the workspace-screen audit;no native outcomes used for placement selection. Original v44gate remains failed. Predeclared gate:at least11/12passes,every family/face represented,zero blade/contact-load/joint-state violations. Every counted pass meets the unchanged lift/clearance/opposed-contact/drift requirements and a3-second stationary unsupported hold.
+
+Original setup preserved;971source/configuration hashes and5baseline hashes verified. No retraining or controller modification in this evaluation.
+
+reachable_test_medium_face180_00: PASS
+reachable_test_medium_face0_00: PASS
+reachable_test_wide_face180_00: FAIL — ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7', 171.32374572753906), ('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5', 171.32374572753906)])
+
+Limits:
+Small finite test sample;not a universal reliability guarantee
+Unseen/narrower knives,arbitrary3Drests,clutter and whole-board reach not qualified
+Real-robot transfer and experimental friction calibration pending
+Large-scaleRLthroughput and learned joint-motion policy not qualified
+
+{
+  "handle_rise_mm": [
+    76.35549343314592,
+    79.26701559418257
+  ],
+  "max_contact_N": 31.252726554870605,
+  "minimum_hold_s": 3.000520833333203,
+  "maximum_support_N": 0.0,
+  "max_transfer_slip_mm": 0.7142347315189158,
+  "max_transfer_rotation_deg": 2.2435873962910566
+}

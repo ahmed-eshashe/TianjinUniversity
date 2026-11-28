@@ -1,0 +1,103 @@
+{
+  "tag": "thumb_yielding_seating_24",
+  "arm_rad": [
+    1.5625389284867826,
+    1.3922290388290097,
+    0.4012783636511975,
+    1.0408034262919392,
+    3.053432031727166,
+    0.5794333420549862,
+    -0.9042447659698784
+  ],
+  "joint_rad": [
+    0.8543685669398166,
+    0.27516670813936844,
+    0.7331502927226531,
+    0.8598354618234584,
+    0.8825135031767812,
+    0.8859816399725035
+  ],
+  "knife_pose_xyzw": [
+    -0.05189914256334305,
+    -0.6441386938095093,
+    0.16957485854625703,
+    -0.022842208505870678,
+    -0.030127239924844444,
+    0.7636669419477734,
+    0.6445024318815418
+  ],
+  "hand_command": [
+    0.8753670999835224,
+    0.3651653713916788,
+    0.8167879734465125,
+    0.8682581307757359,
+    0.8977346013534185,
+    0.9005470385873721
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 30.0,
+  "control": "fixed_wrench",
+  "scope": "Initialized cage, reduced thumb preload with slower curling fingers and angular-speed-dependent motion slowdown. Diagnostic only; no pickup/training.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.3,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 3,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "supported_wrap_v2",
+    "opposition_rule": "A loaded finger must oppose either the loaded thumb or loaded palm (dot < -0.5). Palm and thumb each >0.3 N; at least three fingers each >0.3 N; all other original limits unchanged.",
+    "rationale": "Palm can cradle the handle while thumb opposes fingers. Requiring palm itself to oppose fingers excludes this valid contact topology. Old results remain unchanged; future tests use this declared contract."
+  },
+  "initial_contact_penetration_bound_m": 2.5e-05,
+  "initial_contact_note": "Thumb/index material witnesses come from measured loaded baseline contacts; permits only their baseline-scale microscopic contact penetration. Other contacts separated.",
+  "closure_goal": [
+    0.8753670999835224,
+    0.58,
+    1.58,
+    1.58,
+    1.58,
+    1.58
+  ],
+  "acquisition_limits": {
+    "displacement_m": 0.06,
+    "rotation_rad": 0.785398,
+    "knife_speed_m_s": 0.2,
+    "knife_angular_speed_rad_s": 1.0,
+    "soft_thumb_force_N": 8.0,
+    "soft_finger_force_N": 4.0
+  },
+  "startup_contract": {
+    "duration_s": 3.5,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "rationale": "Use the previously validated cage-hold retention contract during initialization; closure velocity envelope begins only when closure begins. Original observe guards remain active throughout."
+  },
+  "thumb_yaw_goal_rad": 0.51,
+  "thumb_yaw_increment_rad": 0.00125,
+  "closure_increment_rad": [
+    0.000625,
+    0.00125,
+    0.00125,
+    0.00375,
+    0.005
+  ],
+  "soft_contact_caps_N": [
+    8.0,
+    3.5,
+    3.5,
+    3.0,
+    3.0
+  ],
+  "rationale": "The validated seated geometry uses a more open thumb pitch. Prior thumb loading opposed seating. Lower thumb contact preload while fingers support the knife; slow motion as measured angular speed rises. Original 50 N and 1 rad/s acquisition guards unchanged.",
+  "motion_scale": 0.35,
+  "angular_slowdown_rad_s": 0.4,
+  "thumb_force_target_N": 3.5,
+  "thumb_force_gain_rad_N": 0.0005
+}

@@ -1,0 +1,76 @@
+{
+  "training": false,
+  "demonstration_collection": false,
+  "measurements": {
+    "balanced_before_lift.json": {
+      "current": {
+        "palm_gap_m": 0.03481805411346593,
+        "blade_gap_m": 0.003030215992686831,
+        "instantaneous_loads_N": {
+          "thumb": 1.822754979133606,
+          "index": 1.384168267250061,
+          "middle": 1.5268347263336182,
+          "ring": 0.0,
+          "pinky": 0.0
+        },
+        "palm_instantaneous_force_N": 0,
+        "retention_displacement_m": null,
+        "retention_rotation_rad": null,
+        "hand_q": [
+          0.9430670142173767,
+          0.28618916869163513,
+          0.7117897868156433,
+          0.7950412034988403,
+          1.4992499351501465,
+          1.5690720081329346
+        ]
+      },
+      "baseline": {
+        "palm_gap_m": 0.03872310491033677,
+        "blade_gap_m": 0.002323308825242545,
+        "instantaneous_loads_N": {
+          "thumb": 3.662259817123413,
+          "index": 2.558922290802002,
+          "middle": 1.3277993202209473,
+          "ring": 0.0,
+          "pinky": 0.0
+        },
+        "palm_instantaneous_force_N": 0,
+        "retention_displacement_m": null,
+        "retention_rotation_rad": null,
+        "hand_q": [
+          0.9418606162071228,
+          0.2591305077075958,
+          0.7579860687255859,
+          0.8394981026649475,
+          1.499228835105896,
+          1.569059133529663
+        ]
+      }
+    }
+  },
+  "preservation": [
+    {
+      "manifest": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/pickup-placement-2026-11-22/frozen_hashes.json",
+      "checked": 217,
+      "changed": []
+    },
+    {
+      "manifest": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/pickup-to-palm-connection-2026-11-21/final_artifact_hashes.json",
+      "checked": 294,
+      "changed": []
+    },
+    {
+      "manifest": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-first-transfer-2026-11-21/final_artifact_hashes.json",
+      "checked": 102,
+      "changed": []
+    }
+  ],
+  "all_original_actor_functions_unchanged": true,
+  "original_sequence_unchanged": true,
+  "pickup_success": false,
+  "failure": "Traceback (most recent call last):\n  File \"/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py\", line 313, in <module>\n    capture('final')\n  File \"/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/sequence_tripod_preflight_v01.py\", line 48, in <module>\n    if balanced_ready_s<.5:raise ValueError(('Balanced thumb/finger support not sustained before lift',balanced_ready_s))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: ('Balanced thumb/finger support not sustained before lift', 0.0)\n",
+  "baseline_argument_changes": {
+    "output": "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/pickup-placement-2026-11-22/pickup_placement_49"
+  }
+}

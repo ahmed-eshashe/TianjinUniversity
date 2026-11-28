@@ -1,0 +1,71 @@
+{
+  "preservation_manifest_entries": 576,
+  "preservation_mismatches": [],
+  "argument_changes": {
+    "dy": [
+      -0.0694266728918456,
+      0.004456882709862664
+    ],
+    "output": [
+      "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/ring-support-stability-2026-11-22/closer_ring_repeat_54",
+      "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/native_pre_lift_start_01"
+    ],
+    "dx": [
+      0.06148635113409895,
+      0.006609486391572883
+    ]
+  },
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "original_actor_functions_unchanged": true,
+  "original_pre_lift_sequence_unchanged": true,
+  "native_start_probe": {
+    "passed": true,
+    "stable_hold_s": 3.0,
+    "minimum_board_support_N": 1.028088642284274,
+    "hold_loads_N": {
+      "palm": {
+        "minimum": 0.0,
+        "mean": 0.0,
+        "maximum": 0.0
+      },
+      "thumb": {
+        "minimum": 2.345867246389389,
+        "mean": 2.378302878555324,
+        "maximum": 2.418518436451753
+      },
+      "index": {
+        "minimum": 1.40705360720555,
+        "mean": 1.5154870787014565,
+        "maximum": 1.5996939552326996
+      },
+      "middle": {
+        "minimum": 1.0962446946650743,
+        "mean": 1.1894250822667447,
+        "maximum": 1.50105594471097
+      },
+      "ring": {
+        "minimum": 0.628491225031515,
+        "mean": 1.1339659411408423,
+        "maximum": 1.6732056389252346
+      }
+    },
+    "probe_maximum_fixed_window_load_N": 2.905358910560608,
+    "exit_code": 1,
+    "exit_explanation": "Original full-pickup success flag remains false because probe stops before retention/lift; actor closes app with exit code 1. Custom pre-lift result passed; no failure.txt."
+  },
+  "dense_route": {
+    "complete": false,
+    "passing_samples": 106,
+    "tested_samples": 107,
+    "failure_segment": 26,
+    "failure_fraction": 0.75,
+    "palm_gap_m": 0.002562655147368113,
+    "reason": "Strict hand-only gravity wrench infeasible. Tested positive thumb-yaw recoveries encounter board intersection."
+  },
+  "training_started": false,
+  "demonstrations_collected": false,
+  "palm_route_executed": false
+}

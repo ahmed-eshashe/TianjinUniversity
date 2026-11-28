@@ -1,0 +1,9 @@
+from contact_control import *
+from measured_contact_projection import project
+from clearance_cache import ClearanceCache
+n=P/'native_ring_loading_entry_15';rows=[json.loads(x) for x in (n/'palm_progress.jsonl').read_text().splitlines()];r=next(x for x in rows if x['state']=='motion');trajectory=json.loads((n/'trajectory.json').read_text());state=min(trajectory,key=lambda x:abs(x['sim_s']-r['sim_s']));ids=json.loads((n/'joint_names.json').read_text())['actor_indices'];projection=project(state,ids);assert projection['passed'];base=np.array(r['target_q'])[ids[7:]];ff=np.array(r['feedforward_rad']);nominal=np.array(json.loads((n/'palm_live_route.json').read_text())['samples'][0]['candidate']['joint_rad']);cap=limits[:,1].copy();cap[1]=.315;cap[2:4]=np.minimum(1.45,nominal[2:4]+.1);checks=[];checker=ClearanceCache()
+for j,part in enumerate(['thumb','index','middle','ring'],1):
+ for direction in [-1,1]:
+  cmd=base.copy();cmd[j]+=direction*.0002;bias=cmd-ff;valid=bool(np.all(cmd>=limits[:,0]) and np.all(cmd<=cap) and np.all(bias[1:4]>=0) and np.all(bias[1:4]<=.1) and -.028<=bias[4]<=0 and cmd[4]<=state['q'][ids[11]]+1e-8);loaded=checker.check(projection['candidate'],cmd) if valid else None;checks.append(dict(part=part,hand_index=j,delta_rad=direction*.0002,command_rad=cmd.tolist(),within_original_command_bounds=valid,loaded=loaded,accepted=bool(valid and loaded and loaded['passed'])))
+report=dict(samples=checks,source_sim_s=state['sim_s'],source_command=base.tolist(),scope='Offline tiny-pulse command preflight on completed trial15 stationary-hold state. This is not live diagnostic authorization or proof; each pulse requires fresh live checks and unchanged runtime stops. No native pulse executed.')
+(P/'force_response_pulse_preflight.json').write_text(json.dumps(report,indent=2));print([(x['part'],x['delta_rad'],x['accepted']) for x in checks])

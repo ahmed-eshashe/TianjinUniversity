@@ -1,0 +1,13 @@
+# Open ring/little approach test — 24 November 2026
+
+The early curl comes from the fixed preshape in placement_hook_51.py, not contact sensing or newly learned behavior. The preset commands ring1.49923rad (~85.9°) and little1.56906rad (~89.9°); the approach sequence interpolates to this pose during the four-second arm reach, settles above the board, then descends. The compliant closure controller also directly assigns these two fingers their stored grasp targets. Delaying closure therefore requires changing the isolated preshape, not just the later pressure controller.
+
+The baseline remains unchanged. In the separate native_open_reach_02 experiment, only the ring/little preshape coordinates changed to the existing neutral0.1rad (~5.7°). The original arm path and controller functions, command slew limits, motor parameters, physics and camera readiness check remained intact. The test stopped before closing, then held at the handle for one second. No lift, training or demonstrations.
+
+Results:63/63 discrete full-robot cooked-geometry approach samples passed. Native reach completed;228recorded20Hz check windows retained open commands. Maximum actual deviation from0.1rad was0.000659rad; minimum measured ring/little board gap0.729mm. Final hand position error3.07µm, rotation error0.00001074rad relative to the selected arrival target. No reported right-hand nonknife contacts over the0.5N reporting threshold; ring/little knife loads0N. These are open-reach results, not grip qualification.
+
+Closure remains blocked: at the recorded original descent endpoint, curling through0.3–0.7rad brings these fingers through the board; at0.5rad the predicted ring penetration is about7.04mm and little6.77mm. Endpoint clearance alone does not make the sweep safe. No such closure was executed. A coordinated wrist/closing path must clear the board and reach the handle while preserving the original constraints before native closure testing.
+
+Attempt01 stopped at the unchanged head-camera readiness gate before approach; attempt02 passed after the previous replay was fully closed. The role of GPU contention is not proven. Both attempts are preserved separately. Validation confirms baseline hashes, original actor functions (after removal of the preexisting documented override), runtime material/solver snapshots and launch arguments (only output differs). Each native output folder has a SHA256 manifest.
+
+The new recorded-motion viewer is view_open_reach.py. It displays saved body poses in an anonymous USD session layer, without physics stepping or scene saves. The open-at-handle view is paused for inspection. Use Restart to watch the approach, or Play/Pause and the slider. Native physics test has finished; only the viewer remains open.

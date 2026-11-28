@@ -1,0 +1,71 @@
+{
+  "tag": "near_supported_hold_42",
+  "arm_rad": [
+    1.1384299436216836,
+    1.1285677139986379,
+    0.26170641439777764,
+    1.3555025358837562,
+    2.422562994865251,
+    0.3591560064277354,
+    0.8486883101852734
+  ],
+  "joint_rad": [
+    0.6087263990173204,
+    0.10995200166212342,
+    1.0390175714269962,
+    1.2760553754713522,
+    1.58499994900944,
+    1.574801199336788
+  ],
+  "knife_pose_xyzw": [
+    -0.0015865243040024957,
+    -0.643996621966362,
+    0.23235383979976176,
+    0.5,
+    0.4999999999999999,
+    0.5,
+    0.5000000000000001
+  ],
+  "hand_command": [
+    0.6133516074024802,
+    0.1378314572924657,
+    1.0563942914685398,
+    1.2882376382237892,
+    1.5849999490106785,
+    1.584801199336788
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 12.0,
+  "control": "fixed_wrench",
+  "scope": "Initialized near-wrap with 2.241 mm planned palm gap, thumb/index/middle/pinky contacts. Twelve-second fixed-target hold to validate support before any local palm approach. Initial fixture elevated 80 mm for conservative environment clearance. Not full pickup or transfer. Pinky target uses +0.010 rad preload relative to initial joint pose, guided by recorded native contact Jacobian (normal motion -0.027 m/rad). Trial 41 is retained as failed: its offline-normal direction was wrong after native settling.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.3,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 3,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "supported_wrap_v2",
+    "opposition_rule": "A loaded finger must oppose either the loaded thumb or loaded palm (dot < -0.5). Palm and thumb each >0.3 N; at least three fingers each >0.3 N; all other original limits unchanged.",
+    "rationale": "Palm can cradle the handle while thumb opposes fingers. Requiring palm itself to oppose fingers excludes this valid contact topology. Old results remain unchanged; future tests use this declared contract."
+  },
+  "initial_contact_penetration_bound_m": 2.5e-05,
+  "initial_contact_note": "Thumb/index material witnesses come from measured loaded baseline contacts; permits only their baseline-scale microscopic contact penetration. Other contacts separated.",
+  "gravity_geometry_index": 1,
+  "preload_adjustment_note": "Middle-finger position target +0.005 rad only in isolated experiment; native 27 measured middle contact near 0.27 N. Baseline actuator limits and physics unchanged.",
+  "closure_goal": [
+    1.0151971100835548,
+    0.29955845606752346,
+    0.7541608921574016,
+    0.8665735969902804,
+    0.8966809435568182,
+    0.9015427832150846
+  ],
+  "required_support_fingers": 3
+}

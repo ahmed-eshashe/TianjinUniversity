@@ -1,0 +1,60 @@
+{
+  "tag": "gravity_assisted_cage_hold_25",
+  "arm_rad": [
+    2.3660837148512854,
+    1.8345161313472005,
+    -1.122030967272588,
+    1.4702090587973602,
+    2.2230607103352273,
+    -0.8139814466154622,
+    -0.7111471648341183
+  ],
+  "joint_rad": [
+    0.8543685669398166,
+    0.27516670813936844,
+    0.7331502927226531,
+    0.8598354618234584,
+    0.8825135031767812,
+    0.8859816399725035
+  ],
+  "knife_pose_xyzw": [
+    -0.04245058667099812,
+    -0.7856911441081628,
+    0.3073637589210712,
+    0.6427032971125692,
+    -0.6073648549911904,
+    0.32233813231085195,
+    -0.3378439480892243
+  ],
+  "hand_command": [
+    0.8704969617602828,
+    0.3041508349921314,
+    0.7840313347620409,
+    0.8646991424721789,
+    0.892603321514355,
+    0.8965223779760447
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 8.0,
+  "control": "fixed_wrench",
+  "scope": "Initialized cage in a gravity-assisted palm-up orientation. Four-finger hold validation only; not pickup or seating.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.0,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 4,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "four_finger_cage_v1",
+    "scope": "Intermediate contact support only; does not certify the requested natural palm-supported grip."
+  },
+  "initial_contact_penetration_bound_m": 2.5e-05,
+  "initial_contact_note": "Thumb/index material witnesses come from measured loaded baseline contacts; permits only their baseline-scale microscopic contact penetration. Other contacts separated.",
+  "gravity_geometry_index": 1
+}

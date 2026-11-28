@@ -1,0 +1,35 @@
+{
+  "preservation_manifest_entries": 2475,
+  "preservation_mismatches": [],
+  "baseline_actor_functions_match_after_removing_documented_override": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "isolated_tick_override": "  if update_command and globals().get('coordinated_finger_targets') is not None:\n   for joint_index,command_value in coordinated_finger_targets.items():target[0,hids[joint_index]]=float(command_value)\n",
+  "interruption": {
+    "completed": false,
+    "qualification_passed": false,
+    "reason": "Interrupted after >5s unchanged path with high-ring wrist pause and measured ring command ceiling active. SIGINT produced KeyboardInterrupt in geometry checking; process exited143. No successful checkpoint.",
+    "windows": 770,
+    "supported_windows": 770,
+    "last_elapsed_s": 38.5,
+    "last_path_fraction": 0.10998914232646977,
+    "last_five_seconds_ring_range_N": [
+      1.688219215720892,
+      1.7824441691239674
+    ],
+    "final_actual_inward_mm": 0.25628017379036167,
+    "final_actual_gap_mm": 36.03697695170241,
+    "maximum_ring_force_N": 1.9077171944081783,
+    "maximum_board_force_N": 1.5727189692358177,
+    "training_started": false
+  },
+  "current_trial_files_preserved": 2016
+}

@@ -1,0 +1,40 @@
+--- frozen_v50
++++ candidate_v52
+@@ -226,7 +226,7 @@
+   (out/'motion_preflight.json').write_text(json.dumps(report,indent=2))
+   if not report['accepted']:raise ValueError(('Motion preflight rejected before approach',report['reason'],report['failed']))
+  def route(Tstart,Tend,seconds,pressure=False,hand_goal=None):
+-  global last_ik
++  global last_ik,last_command
+   duration=round(seconds/dt);hand_start=target[0,hids].clone();knots=[];seed=last_ik.copy();orientations=Slerp([0,1],Rotation.from_matrix([Tstart[:3,:3],Tend[:3,:3]]))
+   for u in np.linspace(0,1,81):
+    b=u*u*u*(10-15*u+6*u*u);P=Tstart[:3,3]*(1-b)+Tend[:3,3]*b;orientation=orientations(b).as_matrix();seed,pe,re=kin.solve(P+orientation@PALM_OFFSET,orientation,seed)
+@@ -237,8 +237,8 @@
+    if hand_goal is not None:
+     v=(k+1)/duration;b=v*v*v*(10-15*v+6*v*v);target[0,hids]=hand_start*(1-b)+torch.tensor(hand_goal,dtype=torch.float32)*b
+    tick(q,pressure)
+-   if phase=='descend' and grasp_profile=='tripod_guarded' and max(last['loads'][f] for f in ['thumb','index','middle'])>.05:
+-    last_ik=r.data.joint_pos.torch[0,right].numpy().copy();stopped=matrix(last['hand_pose'])
++   if phase=='descend' and (grasp_profile=='tripod_guarded' or image_selected_profile=='legacy') and max(last['loads'][f] for f in ['thumb','index','middle'])>.05:
++    last_ik=r.data.joint_pos.torch[0,right].numpy().copy();stopped=matrix(last['hand_pose']);target[0,right]=torch.tensor(last_ik,dtype=torch.float32);last_command=target.clone()
+     (out/'guarded_descent.json').write_text(json.dumps(dict(stopped_on_contact=True,sim_s=step*dt,loads=last['loads'],planned=Tend.tolist(),selected=stopped.tolist()),indent=2));return stopped
+   last_ik=q.copy()
+   return Tend.copy()
+@@ -284,6 +284,9 @@
+    contact_T=np.array(prediction['base_hand_target_world'])@np.array(json.loads((W/'reachable_tripod_calibration_v01.json').read_text())['base_hand_to_alternative_hand']);prediction['hand_target_world']=contact_T.tolist();grasp_variant='reachable_tripod_v10'
+    (out/'alternative_visual_target.json').write_text(json.dumps(dict(original_position_residual_m=rpe,original_rotation_residual_rad=rre,requested=requested.tolist(),selected=contact_T.tolist(),uses_object_truth=False,scope='Alternative wrist and finger configuration calibrated only on development contact data; no reach tolerances or physical limits relaxed.'),indent=2))
+  if image_selected_profile=='legacy':
++  if grasp_variant=='tripod_medium':
++   pre_hand=pre_hand.copy();pre_hand[2]=min(pre_hand[2],.72);row=dict(row);row['pre_hand_joint_rad']=pre_hand.tolist()
++   (out/'index_preshape_clearance.json').write_text(json.dumps(dict(index_pre_rad=float(pre_hand[2]),closed_grip_unchanged=True,physics_unchanged=True,scope='Image-selected short grasp;open index to avoid sweeping over handle during descent'),indent=2))
+   desired=np.array(prediction['hand_target_world']);minimum_board_height=float(c['board_world_bounds'][1][2]);links=hand_model.transforms(pre_hand)
+   gaps={name:float((v@(desired@links[name])[:3,:3].T+(desired@links[name])[:3,3])[:,2].min()-minimum_board_height) for name,(v,eq) in hand_model.meshes.items()}
+   height_adjustment=max(0.,.0015-min(gaps.values()))
+@@ -303,6 +306,7 @@
+   contact_T=np.array(prediction['base_hand_target_world'])
+   controller_name={'legacy':'controller_legacy_v17.py','wide_support':'controller_wide_v18.py'}[grasp_profile];controller_source=(W/controller_name).read_text();exec(compile(controller_source,str(W/controller_name),'exec'),globals());(out/'selected_controller.py').write_text(controller_source)
+  sequence_name={'legacy':'sequence_legacy_v02.py','wide_support':'sequence_wide_preflight_v01.py','tripod_medium':'sequence_tripod_preflight_v01.py','tripod_guarded':'sequence_guarded_v01.py'}[grasp_profile]
++ if image_selected_profile=='legacy':sequence_name='sequence_tripod_guarded_v02.py'
+  (out/'selected_execution_configuration.json').write_text(json.dumps(dict(profile=grasp_profile,args={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},hand_configuration=row,sequence=sequence_name,selector=profile_selection,original_physics_limits_unchanged=True),indent=2))
+  sequence_source=(W/sequence_name).read_text();(out/'selected_sequence.py').write_text(sequence_source)
+  exec(compile(sequence_source,str(W/sequence_name),'exec'),globals())

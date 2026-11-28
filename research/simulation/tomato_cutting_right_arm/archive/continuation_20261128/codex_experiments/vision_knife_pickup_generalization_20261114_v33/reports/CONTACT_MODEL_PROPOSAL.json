@@ -1,0 +1,43 @@
+{
+  "status": "proposed_not_implemented",
+  "purpose": "Determine whether compliant fingertip contacts improve native grasp stability without changing the original setup. This is a physical-model change, not a controller-only correction.",
+  "preserve": [
+    "Original v32 and cutting/DiSECt scenes",
+    "Robot and knife geometry/mass/inertia",
+    "Friction0.8static/0.6dynamic and restitution0",
+    "Motor/joint/load/blade limits",
+    "No attachment and no object commands after reset",
+    "All previous results and14unseen independent tests"
+  ],
+  "candidate": {
+    "scope": "Only right-hand distal-finger physics material in a new isolated version; no original asset writes",
+    "force_spring": true,
+    "nominal_stiffness_N_per_m": 20000,
+    "nominal_damping_N_s_per_m": 10,
+    "unmeasured_material_assumption": true,
+    "bench_stiffness_sensitivity_N_per_m": [
+      10000,
+      20000,
+      40000
+    ],
+    "maximum_measured_compression_m": 0.0005
+  },
+  "gates": [
+    "Check analytic force/compression and force-free separation in a small material fixture. Reject attraction/force-sign or contact-count inconsistency.",
+    "Check that friction and collision/motor stops remain active. No-squeeze control must not retain an unsupported knife.",
+    "Run one fresh predeclared difficult teacher case, retaining all failed outcomes. No parameter fishing after an outcome.",
+    "If successful, repeat with doubled physics frequency and compare lift/hold/contact outcome.",
+    "Only then run six camera-driven family/rest-face validations plus liveblank; freeze candidate and settings before14unseen tests."
+  ],
+  "pilot_bound_minutes": 30,
+  "claims_not_allowed": [
+    "Hardware-realistic or measured fingertip properties",
+    "Any-knife/any-pose pickup",
+    "Learned full motion or RL policy",
+    "Current rigid model qualified by a compliant candidate pass"
+  ],
+  "references": [
+    "https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/RigidBodyDynamics.html",
+    "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/rigid_bodies_articulations/rigid_bodies.html"
+  ]
+}

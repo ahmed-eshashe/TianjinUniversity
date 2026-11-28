@@ -1,0 +1,235 @@
+Warning: in _ReportErrors at line 3309 of /builds/omniverse/usd-ci/USD/pxr/usd/usd/stage.cpp -- Could not load sublayer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/SubUSDs/textures/UnitsAdjust-238947e75d6c04db8e8a7b24e401cb90.metricsAssembler@ of layer @/home/omen/Aperdata-SimReady-Kitchen-01/0_Kitchen_Indoor/Indoor.usd@; skipping. (instantiating stage on stage @/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/medium_original_handle_v01.usda@ <0x590c1f14cd20>)
+{
+  "preservation_manifest_entries": 2475,
+  "preservation_mismatches": [],
+  "baseline_actor_functions_match_after_removing_documented_override": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "isolated_tick_override": "  if update_command and globals().get('coordinated_finger_targets') is not None:\n   for joint_index,command_value in coordinated_finger_targets.items():target[0,hids[joint_index]]=float(command_value)\n",
+  "pre_lift_probe_result.json": {
+    "passed": true,
+    "reason": null,
+    "samples": 223,
+    "minimum_board_support_N": 0.28681668390830356,
+    "minimum_load_N": {
+      "thumb": 0.7344030986229578,
+      "index": 0.3698526242127021,
+      "middle": 0.5245878919959068,
+      "ring": 0.0
+    }
+  },
+  "orientation_result.json": {
+    "passed": true,
+    "reason": null,
+    "samples": 279,
+    "minimum_board_support_N": 0.9483256527843574,
+    "minimum_load_N": {
+      "thumb": 2.351811400304238,
+      "index": 1.2827441015591223,
+      "middle": 1.0934354991962512,
+      "ring": 0.47366294094050926
+    }
+  },
+  "palm_result.json": {
+    "passed": false,
+    "reason": "Supported prefix and endpoint hold not completed within bounded trial",
+    "samples": 756,
+    "minimum_board_support_N": 0.9975267251332601,
+    "minimum_load_N": {
+      "thumb": 1.723669271916151,
+      "index": 1.082768376916647,
+      "middle": 0.647279936199387,
+      "ring": 0.5435566545153657
+    },
+    "last_sample": {
+      "sim_s": 79.5,
+      "elapsed_s": 37.8,
+      "state": "motion",
+      "path_s": 0.8799131386117581,
+      "path_fraction": 0.10998914232646977,
+      "checkpoint_hold_s": 0.0,
+      "loads_N": {
+        "palm": 0.0,
+        "thumb": 1.7280189928909142,
+        "index": 1.182105530674259,
+        "middle": 0.6688057497764627,
+        "ring": 1.7315971131126087,
+        "pinky": 0.0
+      },
+      "board_support_N": 1.3525748352209728,
+      "four_contact_support": true,
+      "knife_position_error_m": 0.0002712739557423427,
+      "knife_rotation_error_rad": 0.0023083618537078033,
+      "rotation_correction_rad": [
+        -0.0031373565950833875,
+        0.004622939118648159,
+        0.0004648793424371882
+      ],
+      "translation_correction_m": [
+        0.00010389613307305279,
+        3.1160292684751326e-05,
+        -0.000362313014264131
+      ],
+      "pressure_goal_N": [
+        0.0,
+        1.911757287283739,
+        1.249102040650062,
+        0.731907665450126,
+        0.5206166321101289,
+        0.0
+      ],
+      "pressure_target_N": [
+        0.0,
+        1.911757287283739,
+        1.249102040650062,
+        0.731907665450126,
+        0.8282829750594201,
+        0.0
+      ],
+      "pressure_ready_s": 3.0,
+      "pressure_transition_supported": true,
+      "board_target_min_N": 0.75,
+      "ring_force_goal_N": 0.8,
+      "wrist_pause_threshold_N": 1.2,
+      "wrist_motion_paused_for_ring_high": true,
+      "ring_feedforward_opening_paused": false,
+      "ring_opening_slew_limited": false,
+      "minimum_finger_forces_N": [
+        1.911757287283739,
+        1.2072947883605958,
+        0.731907665450126
+      ],
+      "ring_measured_ceiling_rad": 1.2281020879745483,
+      "ring_ceiling_active": true,
+      "pressure_paused_for_ring": false,
+      "ring_opening_blocked": false,
+      "ring_applied_command_rad": 1.2281020879745483,
+      "bias_rad": [
+        0.0026494264602661133,
+        0.03204147021299493,
+        0.03440603135502154,
+        0.021979803990621445,
+        -0.0022811487051410673,
+        0.0007364749908447266
+      ],
+      "feedforward_rad": [
+        0.9392111897468567,
+        0.27644240154125804,
+        0.7268121486349401,
+        0.8101731262702647,
+        1.2303832366796894,
+        1.5690793991088867
+      ],
+      "feedforward_lag_rad": 0.0,
+      "knife_pose": [
+        -0.10331203788518906,
+        -0.5698486566543579,
+        0.012566979974508286,
+        0.08139006048440933,
+        0.069874607026577,
+        0.7517966032028198,
+        0.6506114602088928
+      ],
+      "hand_pose": [
+        -0.054572176188230515,
+        -0.6786880493164062,
+        0.12353915721178055,
+        0.8854703903198242,
+        0.09521213173866272,
+        -0.44003212451934814,
+        0.1151028573513031
+      ],
+      "q": [
+        0.3737477660179138,
+        1.3024280071258545,
+        0.7217984795570374,
+        1.319429874420166,
+        -0.04787430167198181,
+        0.3006589412689209,
+        1.5563260316848755,
+        1.0349911451339722,
+        -0.1413259655237198,
+        2.9045560359954834,
+        -0.6499966382980347,
+        0.6021631956100464,
+        0.42828673124313354,
+        -0.6222280263900757,
+        0.8600005507469177,
+        0.38344213366508484,
+        0.38344132900238037,
+        0.38344207406044006,
+        0.3834434151649475,
+        0.9423522353172302,
+        0.7274048328399658,
+        0.8107513189315796,
+        1.228103518486023,
+        1.5691120624542236,
+        0.140941321849823,
+        0.3412635028362274,
+        0.3412627875804901,
+        0.34126344323158264,
+        0.34126463532447815,
+        0.27687332034111023,
+        0.6473903059959412,
+        0.7215687036514282,
+        1.0930124521255493,
+        1.3965097665786743,
+        0.3227556347846985,
+        0.5149851441383362
+      ],
+      "target_q": [
+        0.37374937534332275,
+        1.302489995956421,
+        0.7218016386032104,
+        1.3193126916885376,
+        -0.047874487936496735,
+        0.30070826411247253,
+        1.5563195943832397,
+        1.0349787473678589,
+        -0.14132513105869293,
+        2.904571294784546,
+        -0.6499999761581421,
+        0.602206289768219,
+        0.42828840017318726,
+        -0.6222556233406067,
+        0.8600000143051147,
+        0.3839724361896515,
+        0.3839724361896515,
+        0.3839724361896515,
+        0.3839724361896515,
+        0.9405379891395569,
+        0.7612181901931763,
+        0.8321529030799866,
+        1.2281020879745483,
+        1.5698477029800415,
+        0.14000000059604645,
+        0.34173548221588135,
+        0.34173548221588135,
+        0.34173548221588135,
+        0.34173548221588135,
+        0.30848386883735657,
+        0.08900000154972076,
+        0.08900000154972076,
+        0.08900000154972076,
+        0.08900000154972076,
+        0.2603999972343445,
+        0.027899999171495438
+      ]
+    }
+  },
+  "final_palm_gap_m": 0.036037073811944195,
+  "palm_contact_load_N": 0,
+  "start_palm_gap_m": 0.03629325712549277,
+  "actual_inward_m": 0.0002561833135485761,
+  "inward_pilot_qualified": false,
+  "online_goal_checks": 159,
+  "online_goal_checks_passed": 159
+}

@@ -1,0 +1,10 @@
+from contact_control import *
+from applied_wrist_correction import reconstruct
+from recovery_gap_target import tracked_target
+run=P/'native_opposition_entry_22';ids=json.loads((run/'joint_names.json').read_text())['actor_indices'];path=json.loads((run/'palm_live_route.json').read_text())['samples'];initial=json.loads((run/'palm_measured_start.json').read_text());bias=np.array(initial['target_q'])[ids[:7]]-path[0]['audit']['arm_q'];rows=[json.loads(x) for x in (run/'palm_progress.jsonl').read_text().splitlines()];eligible=[i for i,r in enumerate(rows) if r['state']=='motion' and r['wrist_motion_paused_for_ring_high']];indices=[eligible[i] for i in np.linspace(0,len(eligible)-1,8).astype(int)];checks=[]
+for i in indices:
+ r=rows[i];u=r['path_s']/.5;k=min(int(u),len(path)-2);c=interpolated(path[k]['candidate'],path[k+1]['candidate'],u-k);arm=np.array(r['target_q'])[ids[:7]];rec=reconstruct(c,matrix(r['knife_pose']),arm,bias);item=dict(source_index=i,sim_s=r['sim_s'],reconstruction=rec,passed=False)
+ if rec['within_existing_caps']:
+  retarget=tracked_target(c,matrix(r['knife_pose']),matrix(r['hand_pose']),rec['ik_seed'],rec['rotation_correction_rad'],rec['translation_correction_m'],advance=False,translation_advance=False,translation_recovery=False);new=np.array(retarget['audit']['arm_q'])+bias;item.update(target_validation_passed=retarget['passed'],maximum_arm_command_difference_rad=float(np.max(abs(new-arm))),passed=bool(retarget['passed'] and np.max(abs(new-arm))<1e-6));item['retarget']=retarget
+ checks.append(item);print(i,item['passed'],rec['translation_norm_m'],item.get('maximum_arm_command_difference_rad'),flush=True)
+report=dict(samples=checks,passed=all(r['passed'] for r in checks),scope='Offline applied-command representation and retarget round trip only. Original knife reference, geometry and correction caps retained. Not used in active24; no native handover or force-response claim.');(P/'applied_wrist_correction_audit.json').write_text(json.dumps(report,indent=2))

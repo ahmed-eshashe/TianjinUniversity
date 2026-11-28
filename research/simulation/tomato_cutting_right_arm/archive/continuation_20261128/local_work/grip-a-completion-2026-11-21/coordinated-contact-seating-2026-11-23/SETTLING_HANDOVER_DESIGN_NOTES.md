@@ -1,0 +1,17 @@
+# Contingent settling handover design — not implemented
+
+Wait for the matched no-wrist-pulse control25 before selecting this approach. If holding commands fixed provides useful supported settling, test that mechanism directly before adding wrist movement. No result yet establishes a firm grip.
+
+A future isolated candidate could briefly hold the applied arm and hand commands when high ring load blocks progression, while retaining every original guard and the original absolute segment deadline. The diagnostic's five-second observation delay need not become a controller delay, but any earlier trigger is a new experiment and needs its own recorded-state preflight. Never extend the45-second segment timeout to accommodate a hold.
+
+During a fixed-command hold, internally align finger feedforward with the measured contact projection using the existing0.0001rad/update increments and opposite bias compensation. The applied command must remain exactly unchanged, with original bias, joint, command-ceiling and slew bounds enforced. Preserve the original thumb-yaw and little-finger parameterization; only the existing four feedback coordinates should be rebased. The bounded initial ring-closing step in24/25 is part of those experiments; do not silently omit or increase it in a comparison.
+
+Similarly, reconstruct the applied arm command using applied_wrist_correction.py while retaining the original planned knife reference. Align internal correction states gradually within the original correction increment/rate and total bounds while the arm command is held. Before returning to motion, verify that regenerated targets reproduce the applied command. No internal reparameterization may become a physical command jump.
+
+Carry support/tracking counters and the original deadline through any helper; do not reset safety timers on mode changes. Record all held windows so continuous-support validation includes them. Refresh measured geometry and actual board-contact data before resuming force allocation. Diagnostic24 did not save post-probe board-manifold points, so old entry points must not be reused as if they were current. A fresh allocation rejection must stop the candidate, not use a fallback with relaxed bounds.
+
+The returned24 pose exceeds the original0.005rad progression gate. Any candidate must correct that under the existing tracking/correction limits before further path advancement. The original0.02rad tracking stop is not a substitute for the stricter progression gate. Native support, orientation recovery and handover must all be validated; the offline representation checks alone do not establish them.
+
+Offline replay preparation now passes on all260 diagnostic24 records: held_command_rebase_audit.json preserves actual float32 finger commands with feedforward and compensating bias increments no larger than0.0001rad. held_wrist_rebase_audit.json aligns correction states using at most existing translation/rotation rates; four sampled round trips return exactly the recorded arm commands. These checks are not native integration or support qualification.
+
+Earlier-trigger scan on22: a continuous one-second pause-at-ceiling with support and board>=0.65N first occurs at33.8s entry elapsed (five-second diagnostic trigger37.8s). Shorter pauses occur earlier but fluctuate, so they cannot be assumed equivalent to the later settled condition. Any trigger change requires a separate isolated native validation and must preserve the original segment deadline.

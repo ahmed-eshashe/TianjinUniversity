@@ -1,0 +1,7 @@
+from recruitment_screen import *
+from project_live_contacts_v2 import project
+from fast_full_geometry import GeometryCache
+N=P/'checkpoint_combined_entry_01';samples=json.loads((N/'onboard_roll_result.json').read_text())['samples'];plan=json.loads((N/'live_roll_plan.json').read_text());g=GeometryCache();rows=[]
+for idx in sorted(set(np.linspace(0,len(samples)-1,13,dtype=int))):
+ s=samples[idx];u=s['commanded_roll_deg']/plan['samples'][-1]['degrees']*40;i=min(int(u),39);f=u-i;nominal=(1-f)*np.array(plan['samples'][i]['contact_q'])+f*np.array(plan['samples'][i+1]['contact_q']);r=project(s,ids,nominal);q=np.array(r['joint_rad']);q[0]=nominal[0];command=q+np.array(s['bias_rad']);geo=g.check(np.array(s['target_q'])[ids[:7]],command,mat(s['knife_pose']));ok=bool(r['passed'] and all(x['closing_sign']==1 for x in r['records']) and np.all(command>=0) and np.all(command<=caps) and not geo['self_intersections'] and not geo['knife_nonhand_intersections'] and geo['board_gap_m']>.003 and geo['blade_gap_m']>.002);rows.append(dict(index=idx,passed=ok,projection=r,reference_delta_rad=(q-nominal).tolist(),loaded_geometry=geo,command=command.tolist()));print('LIVE_CONTACT_PROJECTION',idx,ok,(q-nominal).tolist(),flush=True)
+(P/'combined_live_contact_projection_audit.json').write_text(json.dumps(dict(passed=all(x['passed'] for x in rows),samples=rows,scope='Measured-geometry contact roots within unchanged acquisition caps. Offline loaded-command screen only; native effectiveness unproven'),indent=2))

@@ -1,0 +1,9 @@
+from recruitment_screen import *
+from fast_full_geometry import GeometryCache
+from scipy.spatial.transform import Slerp
+source=json.loads((P/'checkpoint_subset_entry_05/roll_load_result.json').read_text());plan=json.loads((P/'subset_sticking_roll_v1_preflight.json').read_text());nodes=plan['samples'];command=np.array(source['last']['target_q'])[ids[7:]];initial_arm_bias=np.array(source['last']['target_q'])[ids[:7]]-np.array(nodes[0]['candidate']['arm_q']);g=GeometryCache();rows=[]
+for i,u in enumerate(np.linspace(0,1,81)):
+ v=u*40;j=min(int(v),39);f=v-j;A=nodes[j];B=nodes[j+1];H=(1-f)*np.array(A['hand_world'])+f*np.array(B['hand_world']);H[:3,:3]=Slerp([0,1],Rotation.from_matrix([np.array(A['hand_world'])[:3,:3],np.array(B['hand_world'])[:3,:3]]))(f).as_matrix();K=(1-f)*np.array(A['candidate']['cutting_pose'])+f*np.array(B['candidate']['cutting_pose']);K[:3,:3]=Slerp([0,1],Rotation.from_matrix([np.array(A['candidate']['cutting_pose'])[:3,:3],np.array(B['candidate']['cutting_pose'])[:3,:3]]))(f).as_matrix();arm,pe,re=m.hand.kin.solve(H[:3,3]+H[:3,:3]@np.array([0,0,.065]),H[:3,:3],np.array(A['candidate']['arm_q']))
+ for mix in [0.,1.]:
+  q=arm+mix*initial_arm_bias;a=g.check(q,command,K);ok=bool(pe<.0003 and re<.003 and abs(q[5])<=.9 and q[1]<=1.9 and np.all(command>=0) and np.all(command<=caps) and not a['self_intersections'] and not a['knife_nonhand_intersections'] and a['board_gap_m']>.003 and a['blade_gap_m']>.002);rows.append(dict(index=i,arm_bias_fraction=mix,passed=ok,geometry=a))
+r=dict(passed=all(x['passed'] for x in rows),checks=rows,qualified_finger_command=command.tolist(),scope='Fixed qualified hand command geometry across rigid-relative roll; same actuator gains/physics/force caps. Native force/support/velocity/tracking guards remain mandatory.');(P/'fixed_hand_roll_v1_audit.json').write_text(json.dumps(r,indent=2));print('FIXED_HAND_ROLL',r['passed'])

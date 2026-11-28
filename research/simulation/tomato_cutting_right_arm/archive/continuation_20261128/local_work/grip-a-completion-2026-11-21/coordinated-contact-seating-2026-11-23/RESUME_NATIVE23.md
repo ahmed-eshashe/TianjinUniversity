@@ -1,0 +1,17 @@
+# Active wrist response diagnostic23
+
+Current run: native_wrist_release_probe_23, runner run_wrist_probe.py, exec session87849. Started2026-11-24~00:17UTC. Replays fresh22-equivalent grip; no training, no baseline/physics/safety changes. Original1.2N experimental wrist pause,4N ring cap,.65N board gate, measuredringceiling, all28entry assertions retained. Do not edit imported running modules or hook/sequence while run active.
+
+Entry hook wrist_probe_entry_hook.py matches strongerthumb/index80%-stable,middle60%22, with one additional diagnostic handover: five seconds of constantpath, highringwristpause and ringceiling, allsupport. Writes wrist_probe_start.json. Main palm_result remains false (no checkpoint/firmgrip). Then wrist_unloading_probe_sequence.py executes fixedhand response: ringcommand closes<=.0002rad to create ceilingheadroom; allotherhandcommands fixed.3s supportedbaseline,10micrometre outwardringnormal wrist ramp2s,hold3s,return2s,recovery3s. Original cumulative.5mm/.1mm/s wrist limits,IK/corridor/clearance,handcommand/preload/ringceiling/force/support/tracking/velocity/boardlimits allchecked.23diagnostic assertions. Native effect unknown. Offline6positions(.25–10micrometre) at22stalledstate passedgeometry andfloat32IKresolution; no forceproof.
+
+Monitor log and palm_progress.jsonl until handover, then wrist_probe_progress.jsonl and wrist_probe_result.json. No manual interruption unless real plateau/missingtrigger/safetyproblem; diagnostic has own13s completion within14sloop and originalentry45s segmenttimeout. Return is part of test; do not stop just becauseforcefirstchanges.
+
+After exit: run validate.py <run> for originalpreservation/physics and entryresult; run validate_wrist_probe.py <run> for diagnostic commandedfixedfingers/translation/ceiling/force/board/velocity checks. analyze_wrist_probe.py <run> computes baseline/outward/return forcechanges,noise,hysteresis (one-state diagnostic, NOTqualifiedgrip). audit_wrist_pause_result.py and audit_ring_coordination_result.py inspectentry. replay_observed_board_model.py replaysentryallocations. Freeze files ONLYafterprocess exit. Consider actualforce response beforedesigning any unloadingcontroller. No training/demonstrations.
+
+Completed22:770/770supportwindows,38.5s; pathfraction.109989, actualinward.256280mm, palmgap36.036977mm. Stalled>5s atring1.688–1.782N withhighpause/ceiling. Maxring1.90772N/maxboard1.57272N.276pausedwindows exactarmhold,111opening slew caps; allcommandchecks passed.162allocations replayexactlymatch. Baseline/physics/priorpreservationvalid. SIGINTKeyboardInterrupt,process exit143.105filesfrozen native_opposition_entry_22_hashes.json. No checkpoint,palmcontact,liftqualified.
+
+Completed21:790/790support,39.5s, actualinward-.193250mm, gap36.486507mm, maxring1.50667N/maxboard3.22701N.104filesfrozen, validationpassed. See RESUME_NATIVE22.md foroldercontext;itsactive statusobsolete.
+
+Read-only verticalfinding21: modeled handforce+1.188N upward,board.75N, whileactualboard3.17199N vsweight1.93808N implieshand-1.23390N down. Loggednormal+friction agrees vertically within.001N. FullhorizontalbalanceNOTverified (reportedboardfrictionzero); do notclaimfullwrenchaccounting. native21_vertical_force_balance.json. Modelnormaltargets donotensuretangentialforces realized.
+
+Bestolderactualinward remains14=.537608mm, stillnoqualifiedcheckpoint orpalmgrip. Fullpath remainsnotexecutable; endpointstatics only. FIRM_GRIP_ACCEPTANCE.md unchanged.

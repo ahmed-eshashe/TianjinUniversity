@@ -1,0 +1,14 @@
+"""Refit fingers between first sparse nodes; does not execute or qualify a complete path."""
+import json,numpy as np
+from scipy.optimize import least_squares
+from scipy.spatial.transform import Rotation,Slerp
+from cooked_model import Model,R,convex_distance,overlap_radius
+m=Model();nodes=json.loads((R/'route_family_315_endpoint_1_buffered.json').read_text())['nodes'];a,b=[x['candidate'] for x in nodes[:2]];rs=Slerp([0,1],Rotation.from_matrix([a['hand_rotation_in_knife'],b['hand_rotation_in_knife']]));ks=Slerp([0,1],Rotation.from_matrix([np.array(a['cutting_pose'])[:3,:3],np.array(b['cutting_pose'])[:3,:3]]));names=['right_rh_'+f+'_distal' for f in ['thumb','index','middle','ring']];jn=['right_rh_thumb_cmc_yaw','right_rh_thumb_cmc_pitch']+['right_rh_'+f+'_mcp_pitch' for f in ['index','middle','ring','pinky']];limits=np.array([m.hand.kin.limits[n] for n in jn]);kv=np.concatenate(m.handle+m.blade);rows=[]
+def signed(vs):
+ d,v,h=min([(convex_distance(v,h)['distance_m'],v,h) for v in vs for h in m.handle],key=lambda a:a[0]);return d-2*overlap_radius(v,h) if d<1e-8 else d
+for f in [.25,.5,.75]:
+ r=rs(f).as_matrix();t=(1-f)*np.array(a['hand_root_in_knife_m'])+f*np.array(b['hand_root_in_knife_m']);q0=(1-f)*np.array(a['joint_rad'])+f*np.array(b['joint_rad']);K=(1-f)*np.array(a['cutting_pose'])+f*np.array(b['cutting_pose']);K[:3,:3]=ks(f).as_matrix();K[2,3]=-min((kv@K[:3,:3].T)[:,2])
+ def fun(q):
+  w=m.world(r,t,q);res=[1000*(signed(w[n])-.00005) for n in names];res.extend(1000*min(0,signed(vs)-.00002) for n,vs in w.items() if n not in names);return np.r_[res,.0001*(q-q0)]
+ sol=least_squares(fun,q0,bounds=(limits[:,0]+1e-5,limits[:,1]-1e-5),diff_step=1e-4,max_nfev=50,ftol=1e-10,xtol=1e-10,gtol=1e-10);q=sol.x;audit=m.audit(r,t,q);w=m.world(r,t,q);gaps={n:audit[n]['handle']['distance_m'] for n in names};ov=max(x['handle_overlap_radius_m'] for x in audit.values());blade=min(x['blade_gap_m'] for x in audit.values());board=min((v@K[:3,:3].T+K[:3,3])[:,2].min() for vs in w.values() for v in vs);passed=bool(all(.00001<x<.0001 for x in gaps.values()) and ov<1e-6 and blade>.002 and board>.001);rows.append(dict(segment_fraction=f,contact_gaps_m=gaps,max_handle_overlap_m=ov,blade_gap_m=blade,hand_board_gap_m=float(board),max_joint_refit_rad=float(max(abs(q-q0))),hand_geometry_passed=passed,candidate=dict(hand_rotation_in_knife=r.tolist(),hand_root_in_knife_m=t.tolist(),joint_rad=q.tolist(),cutting_pose=K.tolist())));print(f,passed,rows[-1]['max_joint_refit_rad'],flush=True)
+(R/'first_segment_refit.json').write_text(json.dumps(dict(scope='Three refitted interior samples only; no force, full-body, inter-sample continuity or native qualification.',samples=rows,all_sample_hand_geometry_passed=all(x['hand_geometry_passed'] for x in rows),complete_path_validated=False),indent=2))

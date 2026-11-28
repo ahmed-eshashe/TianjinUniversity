@@ -1,0 +1,19 @@
+from pathlib import Path
+import sys,json,ast,hashlib,os,shutil
+P=Path(__file__).resolve().parent;O=P.parent/'open-finger-approach-2026-11-24';B=P.parent/'grip-a-completion-2026-11-21';N=B/'coordinated-contact-seating-2026-11-23/native_release_orientation_27';W=Path('/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52');out=P/sys.argv[1];assert not out.exists();assert shutil.disk_usage(P).free>1024**3
+assert json.loads((O/'open_route_screen.json').read_text())['passed']
+for mf in [O/'baseline_hashes.json',B/'coordinated-contact-seating-2026-11-23/native_release_orientation_27_hashes.json']:
+ for f,h in json.loads(mf.read_text()).items():assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==h,f
+s=(N/'executed_source.py').read_text();marker=" (out/'selected_execution_configuration.json').write_text";assert s.count(marker)==1;s=s.replace(marker," exec(compile(Path("+repr(str(O/'open_hook.py'))+").read_text(),"+repr(str(O/'open_hook.py'))+",'exec'),globals())\n"+marker)
+s=s.replace("pre_lift_sequence=sequence_source.split(marker)[0]", "pre_lift_sequence=sequence_source.split(marker)[0].split(\" phase='close';close_start_s=step*dt\")[0]")
+a=s.index(" exec(compile(Path(",s.index(" exec(compile(pre_lift_sequence"));b=s.index(" capture('final')",a)
+s=s[:a]+""" phase='open_at_handle';open_arrival=dict(sim_s=step*dt,hand_pose=last['hand_pose'],knife_pose=last['knife_pose'],q=last['q'],target_q=last['target_q']);capture('open_at_handle')
+ for _ in range(round(1./dt)):tick(last_ik)
+ (out/'open_reach_result.json').write_text(json.dumps(dict(reach_completed=True,closure_executed=False,reason='Closing sweep blocked by board in offline geometry screen; no closure or lift attempted',arrival=open_arrival,last=last,checks=open_checks,firm_grip_qualified=False,training_started=False),indent=2));print('OPEN_REACH_COMPLETE',step*dt,flush=True)
+"""+s[b:]
+assert json.loads((P/'path_preflight.json').read_text())['passed'];marker=" capture('final')";assert s.count(marker)==1;s=s.replace(marker," exec(compile(Path("+repr(str(P/'closure_hook.py'))+").read_text(),"+repr(str(P/'closure_hook.py'))+",'exec'),globals())\n"+marker);ast.parse(s);args=json.loads((N/'launch_args.json').read_text());args['output']=str(out);out.mkdir();[(out/('executed_'+fn)).write_text((P/fn).read_text()) for fn in ['closure_hook.py','plan_path.py','full_geometry.py','screen.py']];(out/'executed_source.py').write_text(s);(out/'open_hook.py').write_text((O/'open_hook.py').read_text());(out/'launch_args.json').write_text(json.dumps(args,indent=2));(out/'isolated_tick_injection.txt').write_text((N/'isolated_tick_injection.txt').read_text());sys.argv=[str(W/'actor_guarded_approach_v02.py')]
+for k,v in args.items():
+ if isinstance(v,bool):
+  if v:sys.argv.append('--'+k.replace('_','-'))
+ elif v is not None:sys.argv.extend(['--'+k.replace('_','-'),str(v)])
+sys.path.insert(0,str(W));os.chdir(W);exec(compile(s,str(W/'actor_guarded_approach_v02.py'),'exec'),{'__name__':'__main__','__file__':str(W/'actor_guarded_approach_v02.py')})

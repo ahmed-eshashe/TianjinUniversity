@@ -1,0 +1,21 @@
+Knife pickup resumption result — 2026-11-15
+
+Fresh frozen v42 independent evaluation: 3 successful pickups / 4 attempted / 14 planned. 10 not attempted.
+Bounded gate: NOT PASSED. Required at least 12/14, at least one success per family/face, zero blade/contact-load violations.
+
+Changes: retained finger closing targets resist opening under load; learned RGB-D crop-based selector chooses grasp style; a separately validated arm/finger placement makes previously unreachable tripod grasps reachable. The learned selector uses middle-finger support for wider knives, the original grip for short knives and a tripod for medium knives. The unchanged drift limits now also protect holding. PhysX solveArticulationContactLast is enabled at the same1920Hz. Material, friction, geometry, motor caps and safety/hold limits unchanged. No fixed attachment.
+
+Validation: six live development family/face combinations passed with the documented solver-order adjustment. One reused v40 failure also passed as a numerical diagnostic, excluded from independent counts. The new v42 test placements were generated with seed 2026111510 before evaluation. Earlier v35/v36/v38/v40 test failures, the rejected v37/v39 controls and failed v41 smaller-timestep diagnostic remain saved. Earlier outcomes informed the diagnosis; this campaign uses new placements. No test images were used for training or grasp fitting.
+
+Learned head RGB-D grasp landmarks and style selection; engineered approach, finger contact and lift/hold control. No RL motion policy.
+Four related knife geometries, two flat resting faces, bounded board positions/angles; no arbitrary shape, clutter or 3D resting-pose guarantee.
+The original simulation remains unchanged. Experimental physical validation and large-scale robot RL throughput remain unqualified.
+
+Successful test handle-rise range: 119.75–120.00 mm.
+Maximum recorded fixed-window contact load among successful tests: 44.25 N; stop remains 50 N averaged over 1/960 s. This is not a calibrated instantaneous-force measurement.
+Each counted success includes a three-second stationary unsupported hold, opposed thumb/finger contact, and unchanged drift limits.
+
+order_test_wide_face180_00: PASS
+order_test_wide_face180_01: PASS
+order_test_novel_face0_00: PASS
+order_test_novel_face180_00: FAIL — ValueError: ('Retention stop during lift', 0.010007489683782653, 0.2033375305670676)

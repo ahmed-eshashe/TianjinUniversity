@@ -1,0 +1,69 @@
+{
+  "tag": "stationary_cage_control_38",
+  "arm_rad": [
+    1.7666903101688385,
+    1.223009198524676,
+    -0.5529583789917827,
+    1.5161984311057888,
+    1.325844973060783,
+    0.456706081028872,
+    -0.829999993195045
+  ],
+  "joint_rad": [
+    0.99,
+    0.24408365161522086,
+    0.7331502927226531,
+    0.8598354618234584,
+    0.8825135031767812,
+    0.8859816399725035
+  ],
+  "knife_pose_xyzw": [
+    0.00929572294410842,
+    -0.6860349997465472,
+    0.3611816001520213,
+    0.9056251795427048,
+    -0.02588201218125404,
+    0.3941598966129899,
+    0.15430855947007707
+  ],
+  "hand_command": [
+    1.0151971100835548,
+    0.29955845606752346,
+    0.7541608921574016,
+    0.8665735969902804,
+    0.8966809435568182,
+    0.9015427832150846
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 12.0,
+  "control": "fixed_wrench",
+  "scope": "Matched initial cage held with fixed arm and hand position targets for 12 s. No palm approach, no attachments, no pickup. Existing safety stops retained; static retention enforced throughout.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.0,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 4,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "four_finger_cage_v1",
+    "scope": "Intermediate contact support only; does not certify the requested natural palm-supported grip."
+  },
+  "initial_contact_penetration_bound_m": 2.5e-05,
+  "initial_contact_note": "Thumb/index material witnesses come from measured loaded baseline contacts; permits only their baseline-scale microscopic contact penetration. Other contacts separated.",
+  "gravity_geometry_index": 1,
+  "preload_adjustment_note": "Middle-finger position target +0.005 rad only in isolated experiment; native 27 measured middle contact near 0.27 N. Baseline actuator limits and physics unchanged.",
+  "closure_goal": [
+    1.0151971100835548,
+    0.29955845606752346,
+    0.7541608921574016,
+    0.8665735969902804,
+    0.8966809435568182,
+    0.9015427832150846
+  ]
+}

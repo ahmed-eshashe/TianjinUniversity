@@ -1,0 +1,18 @@
+Three-trained-model knife pickup qualification — 2026-11-15
+
+Result: NOT PASSED. 0/1attempted succeeded;12planned;11unattempted.
+The user approved prioritizing the three trained knife models on2026-11-15. The earlier failed four-family/unseen-shape gate remains failed; it is not rescored.
+
+Frozen v48 grasp actor with complete-path preflight, learned head RGB-D target/style models, geometry, masses, friction, motor caps and physical limits. Real finger contact, no attachment, no knife command after one reset. Motion is an engineered controller in Isaac Sim/PhysX, not an RL joint-motion policy. One native robot environment at a time.
+
+Twelve new random placements were generated with seed2026111518 before native evaluation, two per short/wide/medium knife and flat face. Full-path commanded-joint corridor within original proposal ranges;this is a narrower reachable subset than earlier campaigns. Excluded proposals and reasons are retained in the workspace-screen audit;no native outcomes used for placement selection. Original v44andv47gates remain failed. Predeclared gate:at least11/12passes,every family/face represented,zero blade/contact-load/joint-state violations. Every counted pass meets the unchanged lift/clearance/opposed-contact/drift requirements and a3-second stationary unsupported hold.
+
+Original setup preserved;1223source/configuration hashes and5baseline hashes verified. No retraining or controller modification in this evaluation.
+
+corridor_test_medium_face180_00: FAIL — ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', '/dual_ar5_o6/MountedKnife', 53.639801025390625), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_thumb_metacarpals_base2/right_rh_thumb_metacarpals/right_rh_thumb_distal', 53.639801025390625)])
+
+Limits:
+Small finite test sample;not a universal reliability guarantee
+Unseen/narrower knives,arbitrary3Drests,clutter and whole-board reach not qualified
+Real-robot transfer and experimental friction calibration pending
+Large-scaleRLthroughput and learned joint-motion policy not qualified

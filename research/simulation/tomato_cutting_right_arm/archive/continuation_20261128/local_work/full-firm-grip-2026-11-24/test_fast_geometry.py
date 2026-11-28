@@ -1,0 +1,5 @@
+from fast_full_geometry import *
+g=GeometryCache();rng=np.random.default_rng(20261124);path=json.loads((P/'staged_palm_preflight_v2.json').read_text());rows=[]
+for i in range(24):
+ node=path['samples'][int(rng.integers(len(path['samples'])))];c=node['candidate'];arm=np.array(c['arm_q'])+rng.uniform(-.015,.015,7);hand=np.array(c['joint_rad'])+rng.uniform(-.08,.08,6);K=np.array(c['cutting_pose']);a=original.full_check(arm,hand,K);b=g.check(arm,hand,K);err=max(abs(a[k]-b[k]) for k in ['board_gap_m','blade_gap_m','handle_overlap_m']);ok=err<1e-10 and all(a[k]==b[k] for k in ['passed','self_intersections','knife_nonhand_intersections']);rows.append(dict(index=i,passed=ok,maximum_difference=err,geometry_passed=a['passed'],self_intersections=len(a['self_intersections']),board_gap_m=a['board_gap_m'],blade_gap_m=a['blade_gap_m'],handle_overlap_m=a['handle_overlap_m']));print(rows[-1],flush=True)
+report=dict(passed=all(r['passed'] for r in rows),samples=rows);(P/'fast_geometry_perturbation_equivalence.json').write_text(json.dumps(report,indent=2));assert report['passed']

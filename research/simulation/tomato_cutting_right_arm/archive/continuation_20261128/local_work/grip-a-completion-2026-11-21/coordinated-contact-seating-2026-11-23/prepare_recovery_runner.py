@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,ast
+p=Path(__file__).resolve().parent
+probe=(p/'wrist_unloading_probe_sequence.py').read_text()+"\nif json.loads((out/'wrist_probe_result.json').read_text())['passed']:\n exec(compile(Path("+repr(str(p/'release_orientation_sequence.py'))+").read_text(),"+repr(str(p/'release_orientation_sequence.py'))+",'exec'),globals())\n"
+ast.parse(probe);(p/'combined_release_recovery_sequence.py').write_text(probe)
+s=(p/'run_wrist_probe_resume.py').read_text().replace("for mf in [", "for mf in [P/'native_fixed_wrist_control_25_hashes.json',P/'native_wrist_release_probe_24_hashes.json',",1).replace("probe=str(P/'wrist_unloading_probe_sequence.py')", "probe=str(P/'combined_release_recovery_sequence.py')").replace("P/'WRIST_PROBE_CONTRACT.json'","P/'RELEASE_ORIENTATION_CONTRACT.json'").replace("assert json.loads((P/'wrist_probe_native22_preflight.json')", "assert json.loads((P/'quarter_release_orientation_preflight.json').read_text())['passed'];assert json.loads((P/'held_wrist_rebase_audit.json').read_text())['passed'];assert json.loads((P/'wrist_probe_native22_preflight.json')")
+s=s.replace("['observed_board_force_targets.py'", "['release_orientation_sequence.py','release_orientation_target.py','applied_wrist_correction.py','observed_board_force_targets.py'")
+ast.parse(s);(p/'run_release_orientation.py').write_text(s)
+c=json.loads((p/'WRIST_PROBE_CONTRACT.json').read_text());c['additional_diagnostic']={'name':'Post-release orientation recovery','held_fingers':True,'initial_correction_alignment_s':3,'recovery_s':3,'orientation_gain_fraction':.25,'original_segment_deadline_retained':True,'no_grip_qualification':True,'unchanged_physics_baseline_safety_limits':True,'training':False};(p/'RELEASE_ORIENTATION_CONTRACT.json').write_text(json.dumps(c,indent=2))

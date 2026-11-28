@@ -1,0 +1,7 @@
+import json,numpy as np
+from scipy.spatial.transform import Rotation
+from cooked_model import Model,R,PALM_OFFSET
+m=Model();p=json.loads((R/'cooked_candidate.json').read_text());w=json.loads((R/'cooked_wrench_check.json').read_text())['rows'][0];old=json.loads((R/'endpoint.json').read_text());K=np.array(p['cutting_pose']);r=np.array(p['hand_rotation_in_knife']);t=np.array(p['hand_root_in_knife_m']);wr=K[:3,:3]@r;wt=K[:3,:3]@t+K[:3,3];arm,pe,re=m.hand.kin.solve(wt+wr@PALM_OFFSET,wr,old['arm_rad']);q=np.array(p['joint_rad']);a=m.audit(r,t,q)
+assert w['feasible'] and pe<.0002 and re<.002 and max(c['handle_overlap_radius_m'] for c in a.values())<1e-6 and min(c['blade_gap_m'] for c in a.values())>.002
+spec={'tag':'cooked_wrench_hold_01','arm_rad':arm.tolist(),'joint_rad':q.tolist(),'knife_pose_xyzw':np.r_[K[:3,3],Rotation.from_matrix(K[:3,:3]).as_quat()].tolist(),'hand_command':w['command_targets'],'geometry_gate_pass':True,'max_s':8.,'control':'fixed_wrench','scope':'Cooked-shape equilibrium endpoint diagnostic. Not a pickup or regrasp.','natural_hold_contract':{'mean_window_s':.05,'palm_min_N':.3,'thumb_min_N':.3,'required_loaded_fingers':3,'finger_min_N':.3,'opposition_dot_max':-.5,'consecutive_hold_s':3.,'fixed_window_load_limit_N':50.,'max_grip_center_drift_m':.01,'max_rotation_rad':.261799,'unsupported_min_height_m':.003,'max_board_support_N':.05}}
+(R/'cooked_wrench_hold_01.json').write_text(json.dumps(spec,indent=2));print('endpoint ready')

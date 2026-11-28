@@ -1,0 +1,29 @@
+"""Offline endpoint search including arm clearance and opposed fingertip normals."""
+from recruitment_screen import *
+from scipy.optimize import least_squares
+inventory=json.loads((B/'pickup-placement-2026-11-22/full_cooked_geometry_audit/cooked_shapes.json').read_text());armshapes=[]
+for item in inventory:
+ if 'right_AR5_' not in item['body']:continue
+ X=np.array(item['mesh_to_body'])
+ for cv in item['convexes']:v=np.array(cv['vertices']);armshapes.append((item['body_path'],v@X[:3,:3].T+X[:3,3]))
+parts=['thumb','index','middle','ring','pinky'];names=['right_rh_'+x+'_distal' for x in parts]
+def signed(vs):
+ d,v,h=min([(convex_distance(v,h)['distance_m'],v,h) for v in vs for h in m.handle],key=lambda z:z[0]);return d-2*overlap_radius(v,h) if d<1e-8 else d
+lo=np.r_[m.hand.kin.lower,np.zeros(6)+1e-6];hi=np.r_[m.hand.kin.upper,caps-1e-6];lo[5]=max(lo[5],-.9);hi[5]=min(hi[5],.9);hi[1]=min(hi[1],1.9)
+prior=json.loads((P/'arm_aware_endpoint.json').read_text())[0];base=np.r_[prior['arm_q'],prior['joint_rad']];rng=np.random.default_rng(24);seeds=[base]+[base+rng.normal(0,np.r_[np.full(7,.12),np.full(6,.05)]) for _ in range(7)];results=[]
+for idx,seed in enumerate(seeds):
+ def unpack(x):
+  poses=m.hand.kin.transforms(x[:7]);H=poses[m.hand.kin.hand_path];rel=np.linalg.inv(K)@H;return poses,rel,m.world(rel[:3,:3],rel[:3,3],x[7:])
+ def fun(x):
+  poses,rel,w=unpack(x);res=[1000*(signed(w[n])-.00005) for n in names];res.append(1000*(signed(w['right_rh_hand_base_link'])-.00005))
+  for n,vs in w.items():
+   bg=min(float((v@K[:3,:3].T+K[:3,3])[:,2].min()-board) for v in vs);res.append(1000*min(0.,bg-.0035));bl=min(convex_distance(v,b)['distance_m'] for v in vs for b in m.blade);res.append(1000*min(0.,bl-.0025))
+   if n not in names+['right_rh_hand_base_link']:res.append(1000*min(0.,signed(vs)-.00002))
+  for body,v in armshapes:
+   if body not in poses:continue
+   T=poses[body];res.append(1000*min(0.,float((v@T[:3,:3].T+T[:3,3])[:,2].min()-board)-.0035))
+  normals=[]
+  for n in names[:2]:
+   d=min((convex_distance(v,h) for v in w[n] for h in m.handle),key=lambda d:d['distance_m']);v=np.array(d['a_m'])-d['b_m'];normals.append(v/max(np.linalg.norm(v),1e-10))
+  res.append(10*max(0.,float(normals[0]@normals[1])+.6));return np.r_[res,.0001*(x-seed)]
+ fit=least_squares(fun,np.clip(seed,lo+1e-6,hi-1e-6),bounds=(lo,hi),diff_step=1e-4,max_nfev=160);poses,rel,w=unpack(fit.x);res=fun(fit.x);row=dict(seed=idx,arm_q=fit.x[:7].tolist(),joint_rad=fit.x[7:].tolist(),hand_rotation_in_knife=rel[:3,:3].tolist(),hand_root_in_knife_m=rel[:3,3].tolist(),cutting_pose=K.tolist(),contact_errors_mm=res[:6].tolist(),residual_max=float(max(abs(res[:-13]))),partial_fit=bool(max(abs(res[:-13]))<.1),native_qualified=False);results.append(row);(P/'arm_aware_multistart.json').write_text(json.dumps(results,indent=2));print(idx,row['partial_fit'],row['contact_errors_mm'],row['residual_max'],flush=True)

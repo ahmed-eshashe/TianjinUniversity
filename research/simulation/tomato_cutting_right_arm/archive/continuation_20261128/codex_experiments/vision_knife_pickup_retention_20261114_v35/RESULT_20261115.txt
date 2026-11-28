@@ -1,0 +1,24 @@
+RETENTION CORRECTION — VERIFIED RESULTS, 2026-11-15
+
+The original robot/kitchen/knife setup was not modified. This isolated candidate uses real rigid finger contact and friction; no attachment or post-reset knife commands.
+
+What changed: finger readiness before descent; thumb/index/middle placement for the medium knife; holding-position floors after balanced contact so loaded fingers do not keep opening. All original physical limits retained.
+
+Six known-shape/rest-face live camera validations passed with one combined controller. Heights below are rise from the settled starting handle height, not absolute height above the board.
+
+validation_short_face180_00: PASS; rise 116.81 mm; whole-tool clearance 115.16 mm; 3 s stationary unsupported hold; maximum sampled hold slip 0.144 mm, rotation 0.079 degrees.
+validation_wide_face180_00: PASS; rise 111.36 mm; whole-tool clearance 96.34 mm; 3 s stationary unsupported hold; maximum sampled hold slip 0.015 mm, rotation 0.007 degrees.
+validation_medium_face0_01: PASS; rise 76.08 mm; whole-tool clearance 76.91 mm; 3 s stationary unsupported hold; maximum sampled hold slip 0.507 mm, rotation 0.199 degrees.
+validation_medium_face180_00: PASS; rise 79.06 mm; whole-tool clearance 78.04 mm; 3 s stationary unsupported hold; maximum sampled hold slip 0.304 mm, rotation 0.131 degrees.
+validation_short_face0_00: PASS; rise 119.43 mm; whole-tool clearance 118.87 mm; 3 s stationary unsupported hold; maximum sampled hold slip 0.002 mm, rotation 0.001 degrees.
+validation_wide_face0_00: PASS; rise 118.47 mm; whole-tool clearance 117.33 mm; 3 s stationary unsupported hold; maximum sampled hold slip 0.002 mm, rotation 0.001 degrees.
+
+Blank input: expected refusal before approach; only settle phase recorded.
+
+Independent generalization gate NOT PASSED. Four of fourteen reserved cases were attempted: one pickup passed; two were rejected for uncertain image-based grasp style; one was rejected because the selected target was outside the bounded reachable adjustment. Ten cases were not attempted because the >=12/14 gate had become impossible. No contact-force/blade stop occurred in these four independent tests.
+
+This establishes secure retention on the validated cases, not pickup anywhere on the board or arbitrary knives/resting poses. Simulation-only, uncalibrated friction; no physical transfer qualification.
+
+The frozen v35 candidate and all results remain preserved. V36 separately revises the image selector using existing train/validation data; fresh independent placements are reserved.
+
+Engine: PhysX through Isaac Sim/Isaac Lab; PyTorch visual models. One simulation environment at a time. This is learned visual grasp estimation/selection plus an engineered contact controller, not an RL motion policy.

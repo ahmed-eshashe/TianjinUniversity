@@ -1,0 +1,69 @@
+{
+  "tag": "transverse_stationary_39",
+  "arm_rad": [
+    2.30776067271003,
+    1.240576747880104,
+    -0.7947079506553051,
+    1.2589572407744158,
+    0.5353140828081057,
+    -0.00841457231233357,
+    0.7172082813910634
+  ],
+  "joint_rad": [
+    0.99,
+    0.24408365161522086,
+    0.7331502927226531,
+    0.8598354618234584,
+    0.8825135031767812,
+    0.8859816399725035
+  ],
+  "knife_pose_xyzw": [
+    0.022913784915990727,
+    -0.7456363353288915,
+    0.307422569746601,
+    -0.681413683797303,
+    0.18887930414364887,
+    -0.18887930414364873,
+    0.6814136837973032
+  ],
+  "hand_command": [
+    1.0064585231841052,
+    0.27704070096710054,
+    0.7773718833713648,
+    0.8657313300941084,
+    0.8966392488537935,
+    0.900421261195308
+  ],
+  "geometry_gate_pass": true,
+  "max_s": 12.0,
+  "control": "fixed_wrench",
+  "scope": "12-second initialized cage hold with gravity transverse to knife long axis, produced by changing wrist/object starting orientation only. Original world gravity, physics and safety guards unchanged. No seating motion or pickup.",
+  "natural_hold_contract": {
+    "mean_window_s": 0.05,
+    "palm_min_N": 0.0,
+    "thumb_min_N": 0.3,
+    "required_loaded_fingers": 4,
+    "finger_min_N": 0.3,
+    "opposition_dot_max": -0.5,
+    "consecutive_hold_s": 3.0,
+    "fixed_window_load_limit_N": 50.0,
+    "max_grip_center_drift_m": 0.01,
+    "max_rotation_rad": 0.261799,
+    "unsupported_min_height_m": 0.003,
+    "max_board_support_N": 0.05,
+    "version": "four_finger_cage_v1",
+    "scope": "Intermediate contact support only; does not certify the requested natural palm-supported grip."
+  },
+  "initial_contact_penetration_bound_m": 2.5e-05,
+  "initial_contact_note": "Thumb/index material witnesses come from measured loaded baseline contacts; permits only their baseline-scale microscopic contact penetration. Other contacts separated.",
+  "gravity_geometry_index": 1,
+  "preload_adjustment_note": "Middle-finger position target +0.005 rad only in isolated experiment; native 27 measured middle contact near 0.27 N. Baseline actuator limits and physics unchanged.",
+  "closure_goal": [
+    1.0151971100835548,
+    0.29955845606752346,
+    0.7541608921574016,
+    0.8665735969902804,
+    0.8966809435568182,
+    0.9015427832150846
+  ]
+}

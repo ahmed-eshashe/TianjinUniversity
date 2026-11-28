@@ -1,0 +1,4 @@
+from recruitment_screen import *
+from lowercurl_full_path_force_check import check
+from fast_full_geometry import GeometryCache
+r=json.loads((P/'lowercurl_full_path_preflight_v7.json').read_text());c=r['samples'][-1]['candidate'];force=check(c)[1];g=GeometryCache();a=g.check(np.array(c['arm_q']),np.array(force['command']),np.array(c['cutting_pose'])) if force['feasible'] else None;ok=bool(force['feasible'] and force['opposition']<-.5 and a and a['board_gap_m']>.003 and a['blade_gap_m']>.002 and not a['self_intersections'] and not a['knife_nonhand_intersections']);(P/'lowercurl_path_air_endpoint_audit.json').write_text(json.dumps(dict(passed=ok,force=force,loaded=a,candidate=c,scope='Static air-force allocation at endpoint only; no lift trajectory or native proof'),indent=2));print('ENDPOINT_AIR',ok,force.get('loads_N'))

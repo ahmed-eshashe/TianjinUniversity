@@ -1,0 +1,30 @@
+--- frozen_v42
++++ conditional_short_v03
+@@ -264,14 +264,26 @@
+  with torch.no_grad():
+   crop=focused_input(rgb[None],depth[None],np.array(prediction['pixels'])[None],'cpu');style_scores=selector(crop).softmax(-1)[0].numpy()
+  style=int(style_scores.argmax());grasp_profile=selector_saved['classes'][style]
++ image_selected_profile=grasp_profile
++ if grasp_profile=='legacy':
++  grasp_profile='tripod_medium';kin.lower[3]=max(kin.lower[3],.04)
+  grasp_variant=grasp_profile
+  if grasp_profile=='tripod_medium':
++  if image_selected_profile=='legacy':row=dict(row);row['q']=initialq.tolist()
+   requested=np.array(prediction['hand_target_world']);rq,rpe,rre=kin.solve(requested[:3,3]+requested[:3,:3]@PALM_OFFSET,requested[:3,:3],row['q'])
+   if rpe>.001 or rre>.006:
+    row=json.loads((W/'grasp_candidate_v10.json').read_text());grasp_hand=np.array(row['hand_joint_rad']);pre_hand=np.array(row['pre_hand_joint_rad'])
++   if image_selected_profile=='legacy':row['q']=initialq.tolist()
+    contact_T=np.array(prediction['base_hand_target_world'])@np.array(json.loads((W/'reachable_tripod_calibration_v01.json').read_text())['base_hand_to_alternative_hand']);prediction['hand_target_world']=contact_T.tolist();grasp_variant='reachable_tripod_v10'
+    (out/'alternative_visual_target.json').write_text(json.dumps(dict(original_position_residual_m=rpe,original_rotation_residual_rad=rre,requested=requested.tolist(),selected=contact_T.tolist(),uses_object_truth=False,scope='Alternative wrist and finger configuration calibrated only on development contact data; no reach tolerances or physical limits relaxed.'),indent=2))
+- profile_selection=dict(profile=grasp_profile,grasp_variant=grasp_variant,confidence=float(style_scores[style]),style_probabilities=style_scores.tolist(),source='Current head RGB-D crop aligned by image-predicted grasp landmarks',external_family_or_rest_pose_input=False,checkpoint=str(selector_path.resolve()),checkpoint_sha256=hashlib.sha256(selector_path.read_bytes()).hexdigest())
++ if image_selected_profile=='legacy':
++  desired=np.array(prediction['hand_target_world']);minimum_board_height=float(c['board_world_bounds'][1][2]);links=hand_model.transforms(pre_hand)
++  gaps={name:float((v@(desired@links[name])[:3,:3].T+(desired@links[name])[:3,3])[:,2].min()-minimum_board_height) for name,(v,eq) in hand_model.meshes.items()}
++  height_adjustment=max(0.,.0015-min(gaps.values()))
++  if height_adjustment>.004:raise ValueError(('Image grasp needs excessive board-clearance correction',height_adjustment))
++  desired[2,3]+=height_adjustment;prediction['hand_target_world']=desired.tolist()
++  (out/'board_clearance_adjustment.json').write_text(json.dumps(dict(minimum_pregrasp_gap_before_m=min(gaps.values()),height_adjustment_m=height_adjustment,required_pregrasp_gap_m=.0015,maximum_adjustment_m=.004,source='Image predicted target and known robot/board geometry only',uses_object_truth=False),indent=2))
++ profile_selection=dict(image_selected_profile=image_selected_profile,shared_handle_grip_mapping=(image_selected_profile=='legacy'),profile=grasp_profile,grasp_variant=grasp_variant,confidence=float(style_scores[style]),style_probabilities=style_scores.tolist(),source='Current head RGB-D crop aligned by image-predicted grasp landmarks',external_family_or_rest_pose_input=False,checkpoint=str(selector_path.resolve()),checkpoint_sha256=hashlib.sha256(selector_path.read_bytes()).hexdigest())
+  (out/'grasp_profile_selection.json').write_text(json.dumps(profile_selection,indent=2));(out/'focused_grasp_selector_v02.py').write_bytes((W/'focused_grasp_selector_v02.py').read_bytes())
+  Image.fromarray((crop[0,:3].permute(1,2,0).numpy().clip(0,1)*255).astype(np.uint8)).save(out/'selector_input.png')
+  if style_scores[style]<.95:raise ValueError(('Visual grasp profile uncertain before approach',style_scores.tolist()))

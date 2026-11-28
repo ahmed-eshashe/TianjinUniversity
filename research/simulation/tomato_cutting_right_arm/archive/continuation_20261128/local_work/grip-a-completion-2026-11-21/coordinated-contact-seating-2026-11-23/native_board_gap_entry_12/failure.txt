@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 323, in <module>
+    np.savez_compressed(out/'demonstration.partial.npz',**{k:np.stack([x[k] for x in demo]) for k in demo[0]});(out/'demonstration.partial.npz').replace(out/'demonstration.npz')
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/board_gap_entry_hook.py", line 101, in <module>
+    test_coordinated_seating()
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/board_gap_entry_hook.py", line 30, in test_coordinated_seating
+    assert checked['passed'],'Measured contact target rejected';contact_checked=project_measured_contacts(last,list(right)+list(hids));assert contact_checked['passed'],'Measured wrist contact projection rejected';allocation=allocate_seating_force(contact_checked['candidate'],pressure_target.tolist() if pressure_initialized else [0.,.6,.6,.6,.55,0.],minimum_finger_forces,board_min=.75);assert allocation['feasible'],'Supported lower-pressure allocation rejected';pressure_target=np.array(allocation['part_normal_N']);pressure_initialized=True;checked['seating_force_allocation']=allocation;rotation_correction=np.array(checked['rotation_correction_world_rad']);translation_correction=np.array(checked['translation_correction_world_m']);desired=np.array(contact_checked['candidate']['joint_rad']);assert [x['closing_sign'] for x in closing_signs(contact_checked['candidate'])]==[1,1,1,-1],'Contact closing direction changed';arm_from=qgoal.copy();arm_to=np.array(checked['audit']['arm_q'])+arm_bias;arm_transition=step
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/measured_contact_projection.py", line 4, in project
+    K=matrix(state['knife_pose']);H=matrix(state['hand_pose']);grounding=-min((np.concatenate(m.handle+m.blade)@K[:3,:3].T+K[:3,3])[:,2]);assert abs(grounding)<.0002;K[2,3]+=grounding;rel=np.linalg.inv(K)@H;c=dict(cutting_pose=K.tolist(),hand_rotation_in_knife=rel[:3,:3].tolist(),hand_root_in_knife_m=rel[:3,3].tolist(),joint_rad=np.array(state['q'])[ids[7:]].tolist());r=fast_checked(c,np.array(state['q'])[ids[:7]]);r['grounding_m']=float(grounding);return r
+                                                                                                                                                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/fast_extended_contact_target.py", line 6, in fast_checked
+    fitted,records=polish(c);r=validate(fitted,seed);r['refit_method']='independent contact roots';r['contact_root_records']=records
+                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-force-clearance-2026-11-22/search.py", line 23, in validate
+    a=check_pose(c,seed,check_force=False);h=b=None
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/palm-seating-transition-2026-11-22/transition_checks.py", line 35, in check_pose
+    if overlap_radius(a,b)>1e-6:selfhits.append([pa,pb])
+       ^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/teamwork_projects/tomato_cutting_right_arm/rl/offline_grasp_audit.py", line 151, in overlap_radius
+    fit = linprog([0, 0, 0, -1], A_ub=np.c_[eq[:, :3], np.ones(len(eq))],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/scipy/optimize/_linprog_highs.py", line 310, in _linprog_highs
+    lhs_ub = -np.ones_like(b_ub)*np.inf  # LHS of UB constraints is -inf
+              ^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 250, in <module>
+    sim.render()
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/checkpoint_hold_hook.py", line 33, in <module>
+    qualify_reconstructed_grip()
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/checkpoint_hold_hook.py", line 32, in qualify_reconstructed_grip
+    (out/'checkpoint_hold_result.json').write_text(json.dumps(dict(passed=passed,reason=reason,last=last,samples=samples,knife_reference=ref.tolist(),end_to_end_pickup_qualified=False,firm_grip_qualified=False,scope='Native requalification of reconstructed recorded grip; zero initial joint velocity and cold contact solver. Diagnostic only.'),indent=2));capture('reconstructed_hold');print('RECONSTRUCTED_HOLD_RESULT',passed,reason,flush=True);assert passed,'Reconstructed grip failed qualification'
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^^^^^
+AssertionError: Reconstructed grip failed qualification

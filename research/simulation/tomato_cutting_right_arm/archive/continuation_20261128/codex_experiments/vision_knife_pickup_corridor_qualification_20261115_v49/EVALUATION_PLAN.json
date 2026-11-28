@@ -1,0 +1,71 @@
+{
+  "parent_candidate": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_collision_planning_20261115_v48/FROZEN_CANDIDATE.json",
+  "user_scope_decision": "Finish qualifying the three trained knife models across new placements first",
+  "scope_date": "2026-11-15",
+  "cases": 12,
+  "minimum_passes": 11,
+  "required_groups": [
+    {
+      "family": "short",
+      "face": 0
+    },
+    {
+      "family": "short",
+      "face": 180
+    },
+    {
+      "family": "wide",
+      "face": 0
+    },
+    {
+      "family": "wide",
+      "face": 180
+    },
+    {
+      "family": "medium",
+      "face": 0
+    },
+    {
+      "family": "medium",
+      "face": 180
+    }
+  ],
+  "zero_safety_violation_tokens": [
+    "Contact stop",
+    "Blade/",
+    "Joint state stop",
+    "Knife dropped off support",
+    "Contact buffer full"
+  ],
+  "unchanged_per_episode_requirements": [
+    "Real contact, no attachment; object pose/velocity written only once at reset",
+    "Image-only grasp location/style; no teacher or family/face label inputs to actor",
+    "At least50mmhandle rise, whole-tool clearance>3mm, board/counter support<0.05N",
+    "Three-second stationary unsupported hold with opposing contacts",
+    "Translation drift<=10mm, rotation drift<=15degrees",
+    "Unchanged50N fixed-window contact stop,10Nhand-board and5Nother-robot-board stops",
+    "Unchanged3rad/s joint speed stop and native joint limits"
+  ],
+  "placement_seed": 2026111518,
+  "placement_ranges": {
+    "dx_m": [
+      -0.065,
+      0.065
+    ],
+    "dy_m": [
+      -0.09,
+      0.0
+    ],
+    "yaw_deg": [
+      -25,
+      25
+    ]
+  },
+  "geometric_screen": "Actual grasp and complete planned-path corridor. Full-tool board margin8mm;original grasp-based IK;wrist planned abs<=0.88rad(nominal margin inside actor0.9rad),shoulderjoint2<=1.85rad(margin inside actor1.9rad);both0/2.5mmheightoffsets. Exclusions predeclared and recorded. Does not establish general mesh collision avoidance or full-board coverage.",
+  "prior_four_family_gate": "FAILED and preserved:3/4attempted passed,10unattempted; unseen narrow opposite-face retention failure",
+  "changes_to_actor_or_physics": "v48adds preflight only;grip/controller/physics same as frozenv46v03. Nativejointlimits and all physicalstops unchanged.",
+  "training": false,
+  "early_stop": "After second failure, any exhausted group has no pass, or a physical safety violation; preserve every attempted outcome",
+  "prior_known_model_gate": "v44FAILED2/4attempted,8unattempted;v47FAILED2/3attempted,9unattempted,wristselfcontact. Bothunchanged.",
+  "scope": "Three trained models,two flat faces,new placements inside conservative commanded-joint corridor. Broader workspace not qualified."
+}

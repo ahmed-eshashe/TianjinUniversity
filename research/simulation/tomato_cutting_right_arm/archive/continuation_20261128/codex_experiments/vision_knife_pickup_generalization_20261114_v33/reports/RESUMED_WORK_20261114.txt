@@ -1,0 +1,42 @@
+Resumed pickup-generalization work — development record
+
+All changes remain in isolated experiment v33. The five frozen v32 baseline
+files retain their original hashes. Original cutting/DiSECt setup unchanged.
+
+New completed component work
+- Raw head-camera readiness now checks image contrast and valid depth before
+  inference. 252 saved valid frames accepted, known gray startup frame rejected;
+  invalid-to-valid and persistent-invalid transition checks passed. One live
+  medium-knife recovery supplied a valid image; that pickup later slipped.
+- A separate image-only grasp-style selector preserves the more accurate
+  expanded handle locator and learns the alternate heavy/opposite-face grasp.
+  12/12 offline validation images accepted; max target error1.368mm and yaw0.897deg;
+  blank images rejected. Six-class shape/face recognition is11/12; the mistaken
+  classes share exactly the same action. Only action-relevant style confidence
+  is used, summed over identical offsets. This is not arbitrary knife recognition.
+- Qualification tooling now records/verifies exact controller source, model
+  weights, image report, underlying locator and numerical settings before tests.
+
+Physical outcomes retained
+- Prior camera validation: short face0, wide face0 and wide face180 passed;
+  short face180 hit51.16N; medium face0 initially rejected invalid sensor output.
+- Medium face0 camera-ready retry slipped and hit51.98N on the board.
+- 3840Hz/16-iteration PGS force-feedback teacher kept opposed contact near4N
+  but initially failed a raw2N readiness dwell. Using the existing40ms filtered
+  readiness with instantaneous contact checks allowed lift, then hit4675.62N.
+- Same finer settings with TGS stopped during closure at531.16N. Solver changes
+  therefore do not establish a remedy, and no safety limit has been relaxed.
+- Transfer of a measured successful opposite-face wrist orientation did not
+  yield a reachable contact-preserving target at this placement. Offline
+  reports supported_pinch_v02.json supersede v01's contact-error reporting bug.
+
+Current hypothesis and trial
+The controller previously insisted on index-finger support and opened the
+remaining fingers, although the user requires thumb plus any actual finger
+contact. Native v40 tests load sharing among the contacting fingers with4N
+aggregate finger target and4N thumb target. Actual force/attachment/clearance,
+motor limits and the3s unsupported hold remain unchanged. This is a development
+teacher using object truth; it must not be called a learned pickup.
+
+No v33 independent tests consumed. No candidate frozen. Broader positions,
+geometries and resting-pose pickup qualification remains incomplete.

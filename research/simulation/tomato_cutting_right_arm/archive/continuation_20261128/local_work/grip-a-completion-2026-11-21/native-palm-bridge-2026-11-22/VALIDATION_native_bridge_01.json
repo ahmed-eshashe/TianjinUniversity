@@ -1,0 +1,46 @@
+{
+  "preservation_manifest_entries": 756,
+  "preservation_mismatches": [],
+  "original_actor_functions_unchanged": true,
+  "runtime_physics_matches": {
+    "runtime_knife_materials.json": true,
+    "solver_order_audit.json": true
+  },
+  "launch_argument_changes": [
+    "output"
+  ],
+  "original_pre_lift_sequence_unchanged": true,
+  "training_started": false,
+  "demonstrations_collected": false,
+  "pre_lift_probe_result.json": {
+    "scope": "Native validation of starting finger support on board only. No seating route, load transfer, lift, training or demonstrations.",
+    "passed": true,
+    "reason": null,
+    "maximum_probe_load_N": 2.893847346305847,
+    "start_sim_s": 16.646875,
+    "end_sim_s": 27.8,
+    "sample_count": 224,
+    "minimum_board_support_N": 0.06407965968052547,
+    "minimum_load_N": {
+      "thumb": 0.15598886211713156,
+      "index": 0.07478138183554013,
+      "middle": 0.10476812720298767,
+      "ring": 0.0
+    }
+  },
+  "native_bridge_result.json": {
+    "passed": false,
+    "reason": "AssertionError('Four-finger support lost for >0.2 s')",
+    "plan_nodes": 25,
+    "scope": "Connection to repaired path start only; no palm seating, lift, training or demonstrations.",
+    "sample_count": 16,
+    "minimum_board_support_N": 1.6507656363149483,
+    "minimum_load_N": {
+      "thumb": 2.440377276390791,
+      "index": 1.4419691152870655,
+      "middle": 1.1656346724679072,
+      "ring": 0.03428894452129801
+    }
+  },
+  "offline_bridge_complete": true
+}

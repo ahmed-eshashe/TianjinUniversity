@@ -1,0 +1,15 @@
+# Latest resume: native21
+
+Read CURRENT_STATUS.json, WORKING_STATUS.md, and RESUME_NATIVE20.md for prior context. Active run is now `native_motion_force_window_entry_21`, runner `run_motion_force_window_entry.py`, exec session8043, PID330193. Started2026-11-23~23:12:13UTC (log startup). Do not edit running imported modules. Current baseline/physics/safety limits remain preserved; no training, no demonstrations, no firm grip/palm/lift qualification.
+
+Native20 completed by deliberate interruption at42.2s after>5s unchanged path with experimental0.85N upper wrist-pause gate and measured ring command ceiling both active. Ring settled0.8876–0.9083N and could not command further opening.844/844windows supported, maxring1.114N/maxboard2.844N. Net inward-0.376092mm, gap36.781938mm.347paused windows held actual arm command exactly;44combined ring-opening slew caps triggered; all recorded ring arithmetic checks passed. Baseline/physics/preservation validation passed,108runfiles frozen in native_force_window_wrist_entry_20_hashes.json.
+
+Native21 keeps ring goal0.8N and original4N force safety cap, measured ring command ceiling, all28existing assertions, board0.65N advance/hold gate, original tracking/speed/correction/timeout bounds. It changes the added experimental wrist-pause threshold to1.2N and activates it only during inward motion; stationary pressure behavior restored to run19. This is a controller pause threshold adjustment, not an increase in original safety force limits.27sampled high-force held-command checks passed before launch. Do not silently alter other limits.
+
+Files: motion_force_window_entry_hook.py, run_motion_force_window_entry.py, MOTION_FORCE_WINDOW_ENTRY_CONTRACT.json, motion_force_window_source_audit.json, motion_force_window_preflight.json. Outputs separated.
+
+After native21 completes: validate.py if palm_result exists, validate_interrupted_trial.py only with explicit interruption record if intentionally interrupted. audit_wrist_pause_result.py checks actual arm command holding and path pause; audit_ring_coordination_result.py checks ring feedback/feedforward corrections. replay_observed_board_model.py replays force allocations. Freeze only after process exit.
+
+Offline contingency currently running: diagnose_ring_unloading_geometry.py, exec session24616. Uses20stalled state and reported ring normal to check whether tiny wrist translations outward would reduce ring geometric loading with held finger commands; output ring_unloading_geometry_diagnosis.json/log. This is not a force-response measurement, not controller code, and NOT used in21. If21also deadlocks at its new pause/ceiling, a bounded wrist unloading response may be needed rather than changing the original opening ceiling or force safety cap; must validate actual support first.
+
+Additional offline handle-axis shifts±1/2/4/8mm failed early anchors35/65/85. Only lateranchor500+8mm passed; no executable route. See handle_axis_translation_search.json. No source assets or placement changed.

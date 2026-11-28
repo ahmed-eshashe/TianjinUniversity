@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 253, in <module>
+    from visual_tripod_v03 import VisualGrasp
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/onboard_roll_hook_v4.py", line 45, in <module>
+    test_onboard_roll()
+  File "/home/omen/Documents/ChatGPT/shahod work/full-firm-grip-2026-11-24/onboard_roll_hook_v4.py", line 28, in test_onboard_roll
+    assert abs(arm[5])<=.9 and arm[1]<=1.9 and np.all(arm>=kin.lower) and np.all(arm<=kin.upper);original_tick(arm,False);K=matrix(last['knife_pose']);position=float(np.linalg.norm(K[:3,3]-expected[:3,3]));assert position<.001,'Conservative original1mm soft tracking envelope';assert last['force_max_N']<=criteria['maximum_contact_load_N'];v=np.array(last['knife_velocity']);assert np.linalg.norm(v[:3])<=.2 and np.linalg.norm(v[3:])<=1.;assert last['minimum_tool_height_m']<=.003,'Unexpected knife lift';board_sum+=last['support_N']
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 201, in tick
+    if translation>.01 or rotation>.261799:
+        ^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 137, in observe
+    if force>.05 and ((onblade and not onhandle) or not(onblade or onhandle)):raise ValueError(('Blade/unknown knife contact',part,force,local.tolist()))
+                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 3164, in max
+    return _wrapreduction(a, np.maximum, 'max', axis, None, out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/miniconda3/envs/isaaclab_6/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 86, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

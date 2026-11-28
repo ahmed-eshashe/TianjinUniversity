@@ -1,0 +1,3 @@
+from contact_control import *
+from clearance_cache import ClearanceCache
+node=json.loads((P/'margin_route_v4_nodes.json').read_text())['samples'][-1];a=json.loads((P/'air_force_only_audit.json').read_text())['samples'][-1];assert a['feasible'];c=node['candidate'];q=np.array(c['joint_rad']);cmd=q+a['preload_rad'];l=ClearanceCache().check(c,cmd);r=dict(allocation=a,loaded=l,passed=l['passed'],scope='Offline terminal palm-grip command clearance with air-gravity allocation and existing force/command limits. No native contact, handover or lift qualification. Original board-level clearances retained for this check.');(P/'terminal_air_command_audit.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

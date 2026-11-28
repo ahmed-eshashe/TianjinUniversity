@@ -1,0 +1,11 @@
+# Active diagnostic restart, trial 24
+
+User asked on 24 November to check the simulation and resume toward a firm grip, preserving baseline, physics and safety limits, saving separately, with no training. No Isaac Sim process remained. Trial23 ended at26.8s with536/536supported entry windows, before the wrist probe; no final result. Termination cause unknown. Its partial files and interruption record were validated (baseline actor, runtime materials/solver, prior manifests), then105files frozen in native_wrist_release_probe_23_hashes.json.
+
+Active: native_wrist_release_probe_24, runner run_wrist_probe_resume.py, exec session95616. Started about11:40Asia/Shanghai (03:40UTC). Same diagnostic sources as23, plus23-preservation hash check, separate output. GPU available and28GBfree at launch. Fresh acquisition is necessary because telemetry is not a serialized physics/contact checkpoint. No changes to baseline/physics/limits/training.
+
+Read RESUME_NATIVE23.md for diagnostic behavior and validation commands. It remains the same: fresh22-controller entry,5s supported high-ring/ceiling stall, then fixed-hand10micrometre wrist release over2s,3s hold,2s return,3s recovery, after3s stationary qualification. Ring closing preload<=.0002rad for ceiling headroom. All original bounds retained. Do NOT modify active hook/sequence/imported modules. Monitor through its own result and validate before deciding further controller work.
+
+New offline preparation only (NOT used in24): applied_wrist_correction.py and audit_applied_wrist_correction.py. Reconstructs the actually applied arm command as existing rotation/translation correction states, keeping the original planned knife reference. Eight paused22states pass correction caps, full target validation, and exact command round trip (maxarmdifference0). Stored versus applied translation correction differs28–133micrometres; rotation correction differs.008–.057degrees. This can avoid resuming from an unexecuted correction target after a bounded release, but is not native-validated or a proven fix. Evidence applied_wrist_correction_audit.json. Do not claim force success from this geometry check.
+
+Current24prelift acquisition underway at last check. No firm grip qualified. Continue monitoring; do not claim ongoing process without checking after another interruption.

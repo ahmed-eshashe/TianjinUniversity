@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 327, in <module>
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/sequence_tripod_guarded_v02.py", line 23, in <module>
+    u=(k+1)/duration;b=u*u*u*(10-15*u+6*u*u);target[0,hids]=hand_begin*(1-b)+torch.tensor(pre_hand,dtype=torch.float32)*b;tick(arm_begin*(1-b)+q*b)
+                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 210, in tick
+    ready=last['opposed'] and last['handle_height_m']>=initial_height+.05 and last['minimum_tool_height_m']>.003 and last['support_N']<.05
+                                              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 123, in save_demo_observation
+    def observe():
+                   
+AttributeError: 'SimulationContext' object has no attribute 'current_time'

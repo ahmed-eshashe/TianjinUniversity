@@ -1,0 +1,13 @@
+PROPOSED NEXT SCOPE — NOT IMPLEMENTED
+
+Test slightly compressible fingertip contacts in a separate copy. This changes the hand contact model; it does not merely tune the controller. The original cutting scene, robot, knife, grip evidence, v32baseline and14independent tests remain untouched.
+
+Candidate: PhysX force-based compliant contact on right-hand distal finger colliders only, initially20,000N/m stiffness and10Ns/m damping. These are provisional numerical/material assumptions, not measured robot-pad data. Keep existing friction, mass, geometry, motor limits,50Nload stop, blade-contact rejection and3second unsupported hold. Add0.5mm maximum measured compression. No fixed attachment or post-reset knife pose commands.
+
+First validate force/compression, force-free release, unchanged friction and a no-squeeze failure control in a small fixture. Check10,000/20,000/40,000N/m sensitivity there. Then at most one predeclared fresh hard-case pickup and a doubled-frequency repeat if it succeeds. Bound this pilot to30minutes. Reject any candidate that needs a weakened safety/retention condition.
+
+If the physical pilot passes, run six actual camera-driven validations, a blank-image control, freeze the exact model/controller/settings, then use the14untouched tests. A compliant candidate pass would not validate the old rigid model or establish hardware transfer.
+
+Why consider it: several controller and numerical variants still slipped or produced contact-force stops. This does not prove rigid contact is the sole cause. NVIDIA describes compliant spring/damper contacts as useful for easily unstable contact configurations, with limitations when contact points change.
+https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/RigidBodyDynamics.html
+https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/rigid_bodies_articulations/rigid_bodies.html

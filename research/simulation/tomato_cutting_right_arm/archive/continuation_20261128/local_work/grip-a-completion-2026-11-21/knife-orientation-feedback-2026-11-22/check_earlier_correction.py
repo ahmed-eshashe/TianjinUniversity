@@ -1,0 +1,2 @@
+from planner import *
+s=json.loads((BRIDGE.parent/'palm-seating-transition-2026-11-22/native_pre_lift_start_01/pre_lift_probe_result.json').read_text())['last'];ids=json.loads((BRIDGE/'native_bridge_02/joint_names.json').read_text())['actor_indices'];d=plan(s,ids);(P/'offline_prebridge_correction_plan.json').write_text(json.dumps(d,indent=2));print(d['passed'],len(d['samples']),d['start_rotation_error_rad'])

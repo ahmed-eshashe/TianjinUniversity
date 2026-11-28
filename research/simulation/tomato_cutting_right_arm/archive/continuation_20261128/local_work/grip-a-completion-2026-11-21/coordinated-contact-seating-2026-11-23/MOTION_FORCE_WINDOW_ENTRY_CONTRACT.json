@@ -1,0 +1,89 @@
+{
+  "scope": "Prepared motion-only high-ring wrist/path pause; stationary pressure control restored to run19 behavior. All safety limits unchanged.",
+  "ring_control_target_band_N": [
+    0.75,
+    0.85
+  ],
+  "ring_closing_step_rad": 0.0002,
+  "ring_opening_step_rad": 0.0002,
+  "ring_high_force_opening_step_rad": 0.001,
+  "ring_bias_bounds_rad": [
+    -0.028,
+    0
+  ],
+  "pressure_pause": "Below max(0.60N, ramped ring goal minus0.05N), pause thumb/index/middle target ramp, force feedback, and feedforward; pause positive ring feedforward while retaining closing feedback.",
+  "safety_support_min_N": 0.3,
+  "safety_loss_timeout_s": 0.2,
+  "phase_timeout_s": 45,
+  "training_started": false,
+  "ring_additional_ceiling": "Measured actual ring position during pressure reduction and motion; no positive opening spring displacement",
+  "new_ceiling_slew_stop_rad": 0.0003,
+  "minimum_thumb_index_middle_target": "max(0.6N,60% of last stable orientation-hold load)",
+  "allocation": "Actual controller command caps, ring minimum0.75N and target cap0.85N; original physical friction and motor caps",
+  "board_target_min_N": 0.75,
+  "board_advance_and_hold_min_N": 0.65,
+  "board_original_safety_stop_N": 0.05,
+  "palm_gap_feedback": {
+    "scope": "Early entry only, gaps greater than 5mm",
+    "translation_cap_m": 0.0005,
+    "translation_rate_m_s": 0.0001,
+    "gain_s_inv": 0.5,
+    "enabled_only_in_motion": true
+  },
+  "board_target_feedback": {
+    "enabled": false,
+    "fixed_model_objective_N": 0.75
+  },
+  "measured_board_max_N": 4.0,
+  "ring_advance_min_N": "max(0.60, ramped ring goal minus0.05); final0.75",
+  "pressure_pause_also_during_motion": true,
+  "nominal_extra_flex_caps_explicit_in_allocation": true,
+  "recovery_correction": {
+    "path_advance_gate_N": 0.65,
+    "recovery_board_min_N": 0.3,
+    "ring_min_N": "max(0.60, ramped ring goal minus0.05); final0.75",
+    "requires_four_contacts": true,
+    "position_error_max_m": 0.001,
+    "rotation_error_max_rad": 0.005,
+    "feedforward_lag_max_rad": 0.001,
+    "translation_cap_m": 0.0005,
+    "translation_rate_m_s": 0.0001,
+    "additional_rotation": false,
+    "rationale": "Separate bounded tracking correction from progression along path, retaining original 0.30 N motion support floor and stricter 0.65 N path gate."
+  },
+  "ring_force_target_ramp": {
+    "initial_N": 0.6,
+    "final_N": 0.8,
+    "rate_N_per_s": 0.1,
+    "half_band_N": 0.05
+  },
+  "ring_safety_cap_N": 4.0,
+  "ring_command_coordination": {
+    "pause_positive_feedforward_when_below_ring_target_band": true,
+    "maximum_combined_opening_step_rad": 0.0002,
+    "original_force_feedback_step_rad": 0.0002,
+    "existing_feedforward_step_bound_rad": 0.0001,
+    "closing_step_bound_not_increased": true
+  },
+  "board_model": {
+    "source": "Fresh native loaded board/counter contact points at every existing5Hz allocation update",
+    "hand_contact_model": "unchanged geometric model",
+    "friction_coefficient": 0.6,
+    "additional_mapping_guards": {
+      "max_surface_distance_m": 0.0001,
+      "max_absolute_contact_separation_m": 0.0001,
+      "minimum_up_normal_z": 0.99
+    },
+    "fallback": "none; allocation or mapping rejection stops trial",
+    "recording": "Every model input recorded before allocation, including any failing sample"
+  },
+  "high_ring_wrist_gate": {
+    "threshold": "1.2N experimental motion-pause threshold, above0.8N control target and below unchanged4N safety cap",
+    "action": "Freeze last applied arm command at existing20Hz control boundary; pause new rotation/translation correction and path advance; retain finger-force feedback",
+    "release": "ring force<=1.2N, with original lower support/board/tracking gates still required",
+    "safety_force_cap_N": 4.0,
+    "changes_to_existing_limits": false,
+    "active_phase": "motion only; pressure adjustment retains run19 behavior",
+    "rationale": "Run20 stalled at~0.9N passive force with unchanged measured ring command ceiling; target-band0.85N pause was too restrictive. Existing4N safety stop is not changed."
+  }
+}

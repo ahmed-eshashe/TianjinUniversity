@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,numpy as np,time
+out=Path(__file__).resolve().parent/'reports/fixture01'
+rows=json.loads((out/'measurements.json').read_text());ks=[0.,10000.,20000.,40000.];dt=1/1920;start=time.monotonic()-json.loads((out/'progress.json').read_text())['wall_s']
+result={'wall_s':time.monotonic()-start,'dt':dt,'mass_kg':.2,'friction':[.8,.6],'damping_N_s_m':10,'force_based':True,'blocks':[]}
+for i,k in enumerate(ks):
+ static=[r['blocks'][i] for r in rows if r['phase']=='settle' and r['t']>.8];release=[r['blocks'][i] for r in rows if r['phase']=='release' and r['blocks'][i]['pose'][2]>.008];s0=[r['blocks'][i] for r in rows if r['phase']=='settle_stick'][-1];s1=[r['blocks'][i] for r in rows if r['phase']=='subthreshold_slide'][-1];t0=[r['blocks'][i] for r in rows if r['phase']=='settle_slip'][-1];t1=[r['blocks'][i] for r in rows if r['phase']=='superthreshold_slide'][-1]
+ f=float(np.mean([np.linalg.norm(r['force']) for r in static]));geom=float(np.mean([.005-r['pose'][2] for r in static]));pred=float(np.mean([k*sum(max(0,-v) for v in r['separations']) for r in static]));rf=max([np.linalg.norm(r['force']) for r in release],default=float('inf'));stick=abs(s1['pose'][0]-s0['pose'][0]);slip=abs(t1['pose'][0]-t0['pose'][0]);count=np.mean([r['count'] for r in static]);compression=max([max([max(0,-s) for s in r['separations']],default=0.) for r in static]);spring_error=abs(pred-f)/f if k else None
+ checks={'weight_force_error_under_5pct':abs(f-1.962)/1.962<.05,'compression_under_0_5mm':compression<=.0005,'separated_contact_force_under_0_01N':rf<.01,'subthreshold_drift_under_0_1mm':stick<.0001,'superthreshold_slide_over_1mm':slip>.001,'spring_point_sum_error_under_5pct':spring_error is None or spring_error<.05}
+ result['blocks'].append(dict(k=k,normal_force_N=f,geometric_compression_m=geom,reported_max_compression_m=compression,contact_count=count,spring_predicted_force_N=pred,spring_relative_error=spring_error,separated_max_force_N=float(rf),stick_drift_m=stick,slip_displacement_m=slip,checks=checks,pass_all=all(checks.values())))
+result['pass_all']=all(x['pass_all'] for x in result['blocks']);(out/'result.json').write_text(json.dumps(result,indent=2,default=lambda x:x.item()));print(json.dumps(result,default=lambda x:x.item()),flush=True)

@@ -1,0 +1,41 @@
+{
+  "updated": "2026-11-15T22:48:29.821439+08:00",
+  "status": "qualification_not_passed",
+  "active_simulation": false,
+  "original_setup_unchanged": true,
+  "active_run": "/home/omen/Documents/Codex/experiments/vision_knife_pickup_open_thumb_qualification_20261115_v51/datasets/open_thumb_independent01",
+  "current": null,
+  "passed": 4,
+  "attempted": 6,
+  "planned": 12,
+  "minimum_passes": 11,
+  "unattempted": 6,
+  "qualified": false,
+  "failures": [
+    {
+      "id": "open_thumb_test_medium_face180_00",
+      "family": "medium",
+      "face": 180,
+      "split": "test",
+      "success": false,
+      "teacher": false,
+      "wall_s": 267.2192311229992,
+      "failure": "ValueError: ('Opposed handle support not sustained before lift', 0.0)",
+      "metrics": {}
+    },
+    {
+      "id": "open_thumb_test_short_face0_00",
+      "family": "short",
+      "face": 0,
+      "split": "test",
+      "success": false,
+      "teacher": false,
+      "wall_s": 144.4379588390002,
+      "failure": "ValueError: ('Contact stop', [('/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', '/dual_ar5_o6/MountedKnife', 92.70804595947266), ('/dual_ar5_o6/MountedKnife', '/dual_ar5_o6/Geometry/world/torso_base_link/right_AR5_5_07R_W4C4A2_base/right_AR5_5_07R_W4C4A2_link1/right_AR5_5_07R_W4C4A2_link2/right_AR5_5_07R_W4C4A2_link3/right_AR5_5_07R_W4C4A2_link4/right_AR5_5_07R_W4C4A2_link5/right_AR5_5_07R_W4C4A2_link6/right_AR5_5_07R_W4C4A2_link7/right_AR5_5_07R_W4C4A2_tcp/right_rh_rk_adapter/right_rh_hand_base_link/right_rh_index_proximal/right_rh_index_distal', 92.70804595947266), ('/dual_ar5_o6/MountedKnife', '/Indoor/RZ/SM_kitchen_Board', 140.35430799424648)])",
+      "metrics": {}
+    }
+  ],
+  "prior_four_family_gate": "FAILED and unchanged",
+  "scope": "Three trained knife models,two flat faces,new bounded board placements",
+  "training": false
+}

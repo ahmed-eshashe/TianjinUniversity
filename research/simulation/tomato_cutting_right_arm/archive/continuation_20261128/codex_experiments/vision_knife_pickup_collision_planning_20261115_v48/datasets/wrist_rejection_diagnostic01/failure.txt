@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_collision_planning_20261115_v48/actor_preflight_v01.py", line 305, in <module>
+    exec(compile(sequence_source,str(W/sequence_name),'exec'),globals())
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_collision_planning_20261115_v48/sequence_wide_preflight_v01.py", line 5, in <module>
+    check_motion_plan(q,pre,contact_T)
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_collision_planning_20261115_v48/actor_preflight_v01.py", line 227, in check_motion_plan
+    if not report['accepted']:raise ValueError(('Motion preflight rejected before approach',report['reason'],report['failed']))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('Motion preflight rejected before approach', 'Full-path IK accuracy', {'segment': 'lift', 'u': 0.6375000000000001, 'q': [1.464954769242288, 1.4228477464495097, 0.3261759527763893, 1.1286321357520213, 2.569157302166891, 1.0452000146206057, -1.0452000146206057], 'position_error_m': 0.0003075343973470435, 'rotation_error_rad': 0.0031085914139773376})

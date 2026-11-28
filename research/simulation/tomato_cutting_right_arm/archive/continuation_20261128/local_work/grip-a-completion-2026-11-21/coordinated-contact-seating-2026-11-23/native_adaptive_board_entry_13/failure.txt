@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 323, in <module>
+    np.savez_compressed(out/'demonstration.partial.npz',**{k:np.stack([x[k] for x in demo]) for k in demo[0]});(out/'demonstration.partial.npz').replace(out/'demonstration.npz')
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/adaptive_board_entry_hook.py", line 108, in <module>
+    test_coordinated_seating()
+  File "/home/omen/Documents/ChatGPT/shahod work/grip-a-completion-2026-11-21/coordinated-contact-seating-2026-11-23/adaptive_board_entry_hook.py", line 73, in test_coordinated_seating
+    tick(qgoal,True);at_endpoint=virtual_s>=times[checkpoints[checkpoint_index]]-1e-9
+    ^^^^^^^^^^^^^^^^
+  File "/home/omen/Documents/Codex/experiments/vision_knife_pickup_guarded_approach_20261115_v52/actor_guarded_approach_v02.py", line 199, in tick
+    if phase in ['load_transfer','lift','hold'] and 'transfer_reference' in globals():
+                                                                                       
+  File "/home/omen/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 819, in step
+    self.physics_manager.step()
+  File "/home/omen/IsaacLab/source/isaaclab_physx/isaaclab_physx/physics/physx_manager.py", line 527, in step
+    physx_sim.fetch_results()
+KeyboardInterrupt

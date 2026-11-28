@@ -1,0 +1,10 @@
+from contact_control import *
+from measured_contact_projection import project
+from held_command_rebase import step as rebase
+run=P/'native_wrist_release_probe_24';ids=json.loads((run/'joint_names.json').read_text())['actor_indices'];rows=[json.loads(x) for x in (run/'wrist_probe_progress.jsonl').read_text().splitlines()];qualification=json.loads((run/'wrist_probe_start.json').read_text());contract=json.loads((run/'wrist_probe_contract_actual.json').read_text());ff=np.array(qualification['feedforward_rad']);fixed=np.array(contract['fixed_hand_command_rad']);bias=fixed-ff;records=[]
+for i,s in enumerate(rows):
+ if i%4==0:
+  projection=project(s,ids);assert projection['passed'],'Recorded measured contact projection rejected';desired=np.array(projection['candidate']['joint_rad'])
+ oldff=ff.copy();oldbias=bias.copy();ff,bias=rebase(ff,bias,fixed,desired);records.append(dict(index=i,maximum_feedforward_step_rad=float(np.max(abs(ff[1:5]-oldff[1:5]))),maximum_bias_step_rad=float(np.max(abs(bias[1:5]-oldbias[1:5]))),feedforward_lag_rad=float(np.max(abs(desired[1:5]-ff[1:5]))),float32_command_unchanged=bool(np.array_equal((ff[1:5]+bias[1:5]).astype(np.float32),fixed[1:5].astype(np.float32)))))
+ if i%20==0:print(i,records[-1]['feedforward_lag_rad'],flush=True)
+report=dict(windows=len(records),all_commands_unchanged=all(r['float32_command_unchanged'] for r in records),maximum_feedforward_step_rad=max(r['maximum_feedforward_step_rad'] for r in records),maximum_bias_step_rad=max(r['maximum_bias_step_rad'] for r in records),final_lag_rad=records[-1]['feedforward_lag_rad'],passed=bool(len(records)==260 and all(r['float32_command_unchanged'] for r in records) and records[-1]['feedforward_lag_rad']<.001),samples=records,scope='Offline replay of bounded FF/bias compensation for four feedback coordinates; actual commands unchanged. No native integration; other coordinates retain their original parameterization.');(P/'held_command_rebase_audit.json').write_text(json.dumps(report,indent=2));print({k:v for k,v in report.items() if k!='samples'})

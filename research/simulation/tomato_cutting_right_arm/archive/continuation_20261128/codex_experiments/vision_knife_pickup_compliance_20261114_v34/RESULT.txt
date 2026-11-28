@@ -1,0 +1,35 @@
+COMPLIANT FINGERTIP PILOT — COMPLETED, NOT ADOPTED
+Updated: 2026-11-14T17:21:47.387963+08:00
+Elapsed pilot time: 14.4 minutes (approved bound: 30 minutes).
+
+Result: material behavior checks passed, but the difficult real-contact pickup failed. The knife remained on the board after losing the grip. This is a failed physical teacher trial, not a learned-camera pickup result.
+
+What changed in the isolated v34 candidate:
+Only the five right-hand distal collider physics materials gained a force-based spring (20,000 N/m) and damper (10 N s/m). Existing friction 0.8/0.6, restitution zero, robot/knife geometry and mass, motor limits, 50 N fixed-window load limit, no-blade-contact rule, slip/hold criteria, and no-attachment requirement stayed unchanged. An additional 0.5 mm compression stop was active for all distal contacts. No knife pose command occurred after reset.
+
+Verified results:
+1. Separate block fixture at 10,000 / 20,000 / 40,000 N/m: all force/compression, friction, and release checks passed. Four-point contact force matched the summed spring law to within 0.002 percent at rest. At nominal stiffness, the 0.2 kg block compressed approximately 0.0245 mm at rest. The contact forces became zero after separation. Sampled dynamic compression remained below 0.5 mm. These material parameters are provisional and uncalibrated.
+2. Open-hand robot control completed approach, lift, and hold. No finger/knife contact occurred, and knife displacement from the settled state was below 0.00001 mm. It correctly failed pickup, with approximately 1.94 N board support. Initial gravity settling is excluded from this displacement comparison.
+3. One predeclared hard teacher case (medium knife, opposite flat face) completed without a safety-stop exception but failed pickup. Before lift, thumb and pinky each supplied approximately 3.7–4.0 N; the other three fingers supplied zero measured knife-contact force. Sampled compression peaked at 0.214 mm, below the 0.5 mm limit.
+4. Opposition first disappeared approximately 0.84 s into lift, after only 1.48 mm of hand rise. The tool moved 12.9 mm and rotated 13.1 degrees relative to the hand from its pre-lift pose. The required 50 mm pickup and 3 second unsupported hold were never achieved. The preserved rigid reference also failed retention under the same controller and placement.
+
+Interpretation:
+Soft contact passes the small material fixture but does not solve this grip. The contact-readiness dwell does not establish that the grip can carry the knife. The saved trajectories do not identify a unique geometry, friction, or controller root cause, and no such claim is made. Merely training the camera further would not demonstrate physical retention.
+
+Decision and gate consequences:
+Do not adopt this candidate. Do not repeat at doubled frequency or consume camera/generalization tests: their successful-physical-pickup prerequisite failed. All 14 independent tests remain untouched. No additional stiffness tuning or diagnostic branches were launched. Original v32 and the cutting/DiSECt setup remain unchanged; preservation hashes passed.
+
+Recommended next work:
+Use the retained failed trajectories to plan a grasp that supports the handle throughout load transfer. Screen candidate contact geometry against fingertip reach, thumb opposition, joint limits and blade/board clearance before another native run. Use an initial few-millimeter load-transfer check to reject slipping grasps quickly; require diminishing board support and maintained handle contact before spending time on the full lift. Keep the established 50 mm / 3 second qualification and all physical limits. This is a recommended next controller/grasp investigation, not a completed fix.
+
+Evidence:
+reports/fixture01/result.json and measurements.json
+reports/fixture01/transient_audit.json
+reports/negative_control_audit.json
+datasets/negative_control01/train_medium_face180_00/
+datasets/difficult_teacher01/train_medium_face180_00/
+reports/native_comparison.json
+reports/retention_loss_audit.json
+reports/preservation_final_audit.json
+
+Reporting note: the fixture physics run completed and saved its raw measurements, then encountered a NumPy boolean JSON serialization error. The summary was recovered from those saved measurements; the physics was not rerun or silently substituted.
