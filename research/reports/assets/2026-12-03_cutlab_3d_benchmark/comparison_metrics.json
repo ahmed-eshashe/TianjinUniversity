@@ -1,0 +1,192 @@
+{
+  "scope": "offline graphical comparison of three closed local records",
+  "published_reference": {
+    "doi": "10.1016/j.cma.2019.112783",
+    "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/350907422/292716078_oa.pdf#page=20",
+    "pdf_sha256": "749841cf7a28f4300286cc8364586fec7364e5e1108a70e67699e78f40761641",
+    "figure": "11(b), accepted manuscript p. 20",
+    "extraction": "Vector path centerlines converted with Poppler pdftocairo -f 20 -l 20 -svg. Identify by legend color, use time tick centers 0/0.25 s and displacement tick centers 0/-2.5 m; clip to visible domain. Data are figure estimates, not solver exports.",
+    "original_svg_plot_coordinates": {
+      "time_0s_and_0.25s": [
+        68.963148,
+        403.558507
+      ],
+      "displacement_0m_and_minus_2.5m": [
+        400.366389,
+        50.601774
+      ]
+    },
+    "curves": {
+      "fem": {
+        "svg_stroke_color": "rgb(12.156677%, 46.665955%, 70.587158%)",
+        "vertices_in_extracted_series": 111,
+        "trough_time_s": 0.0883564541610991,
+        "trough_displacement_m": -1.7145595903119017,
+        "rebound_time_s": 0.18517446397097218,
+        "rebound_displacement_m": 0.040792419782086684,
+        "last_time_s": 0.24991649764634064,
+        "last_displacement_m": -1.3901906500747654
+      },
+      "tlmpm_linear_beta0": {
+        "svg_stroke_color": "rgb(100%, 49.803162%, 5.490112%)",
+        "vertices_in_extracted_series": 103,
+        "trough_time_s": 0.09073348354482107,
+        "trough_displacement_m": -1.5719458928113696,
+        "rebound_time_s": 0.18278073381764984,
+        "rebound_displacement_m": -0.17392693511892313,
+        "last_time_s": 0.25,
+        "last_displacement_m": -1.147951906415924
+      },
+      "tlmpm_linear_beta0.99": {
+        "svg_stroke_color": "rgb(58.03833%, 40.391541%, 74.116516%)",
+        "vertices_in_extracted_series": 112,
+        "trough_time_s": 0.08766616963148015,
+        "trough_displacement_m": -1.7506124154383083,
+        "rebound_time_s": 0.18550847263843845,
+        "rebound_displacement_m": 0.03195228882715864,
+        "last_time_s": 0.25,
+        "last_displacement_m": -1.3641113167084404
+      }
+    }
+  },
+  "comparison": "Interpolate as piecewise linear on 2,501 equally spaced physical times in the shared domain, including endpoints. RMS is the square root of the average squared signed gap. Extremes in the table use recorded local samples and the extracted published vertices.",
+  "acceptance": "Descriptive differences, with comparison of the same physical probe, independently justified tolerances, and numerical refinement still open.",
+  "driver_sha256_at_analysis": "c0706286e2d015f19fccf2c02813d598f21ef73032e4510ac07e51911ba52b38",
+  "closure_path": "research/reports/assets/2026-12-03_cutlab_3d_benchmark/closed_runs.json",
+  "saved_runs": {
+    "n30_beta0": {
+      "path": "research/reports/assets/2026-12-03_cutlab_3d_benchmark/runs/vibrating_bar_n30_beta0.0_safety0.2_T0.25.csv",
+      "sha256": "d26e9fd45eec8fe3672e807cce521abc7473fd9025b75b8983529fc5fe3d591e",
+      "cells_per_axis": 30,
+      "particle_count": 27000,
+      "beta": 0.0,
+      "probe_reference_xyz_m": [
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666
+      ],
+      "steps": 1652,
+      "trough_time_s": 0.09071058759790464,
+      "trough_displacement_m": -1.511609567180503,
+      "rebound_time_s": 0.18411306878490097,
+      "rebound_displacement_m": -0.25282874137279804,
+      "last_time_s": 0.25,
+      "last_displacement_m": -1.0588929947027834,
+      "min_stored_J": 0.9048719819708214,
+      "max_stored_J": 1.700440919600313,
+      "dt_range_without_final_step_s": [
+        0.0001427825942935473,
+        0.00018618986725025256
+      ],
+      "versus_published_linear_same_beta": {
+        "sample_count": 2501,
+        "end_time_s": 0.25,
+        "rms_m": 0.04482503660353285,
+        "largest_absolute_m": 0.08905891171314062,
+        "signed_difference_at_max_m": 0.08905891171314062,
+        "time_at_max_s": 0.25,
+        "last_difference_m": 0.08905891171314062
+      },
+      "versus_published_fem": {
+        "sample_count": 2501,
+        "end_time_s": 0.24991649764634064,
+        "rms_m": 0.13810690809460757,
+        "largest_absolute_m": 0.3323460893679593,
+        "signed_difference_at_max_m": 0.3323460893679593,
+        "time_at_max_s": 0.24991649764634064,
+        "last_difference_m": 0.3323460893679593
+      },
+      "original_workspace_path": "outputs/CutLab/benchmarks/results/vibrating_bar_n30_beta0.0_safety0.2_T0.25.csv"
+    },
+    "n30_beta0.99": {
+      "path": "research/reports/assets/2026-12-03_cutlab_3d_benchmark/runs/vibrating_bar_n30_beta0.99_safety0.2_T0.25.csv",
+      "sha256": "a80fb7aeed55888936832148a332e075ea19834f8da0ccec86b7366a8be64813",
+      "cells_per_axis": 30,
+      "particle_count": 27000,
+      "beta": 0.99,
+      "probe_reference_xyz_m": [
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666
+      ],
+      "steps": 1630,
+      "trough_time_s": 0.08859527168504347,
+      "trough_displacement_m": -1.7471268510285993,
+      "rebound_time_s": 0.1853098273519301,
+      "rebound_displacement_m": 0.023014965170226328,
+      "last_time_s": 0.25,
+      "last_displacement_m": -1.3573649355563158,
+      "min_stored_J": 0.8798047049711936,
+      "max_stored_J": 1.8939645455252552,
+      "dt_range_without_final_step_s": [
+        0.00013529137786801,
+        0.00018618986725025256
+      ],
+      "versus_published_linear_same_beta": {
+        "sample_count": 2501,
+        "end_time_s": 0.25,
+        "rms_m": 0.007494567567084757,
+        "largest_absolute_m": 0.020232591910395725,
+        "signed_difference_at_max_m": 0.020232591910395725,
+        "time_at_max_s": 0.21480000000000002,
+        "last_difference_m": 0.00674638115212467
+      },
+      "versus_published_fem": {
+        "sample_count": 2501,
+        "end_time_s": 0.24991649764634064,
+        "rms_m": 0.01996784987451758,
+        "largest_absolute_m": 0.03956171050910262,
+        "signed_difference_at_max_m": -0.03956171050910262,
+        "time_at_max_s": 0.23182254321674559,
+        "last_difference_m": 0.035627522777383014
+      },
+      "original_workspace_path": "outputs/CutLab/benchmarks/results/vibrating_bar_n30_beta0.99_safety0.2_T0.25.csv"
+    },
+    "n8_beta0.99": {
+      "path": "research/reports/assets/2026-12-03_cutlab_3d_benchmark/runs/vibrating_bar_n8_beta0.99_safety0.2_T0.25.csv",
+      "sha256": "0b915be0ce34585be3bab0dede84bb8e3014ec291e582c3c70c25128d530c5be",
+      "cells_per_axis": 8,
+      "particle_count": 512,
+      "beta": 0.99,
+      "probe_reference_xyz_m": [
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "steps": 432,
+      "trough_time_s": 0.09261184953746858,
+      "trough_displacement_m": -1.6969682771600019,
+      "rebound_time_s": 0.18362822013649086,
+      "rebound_displacement_m": -0.027245507781603277,
+      "last_time_s": 0.25,
+      "last_displacement_m": -1.3358784584024606,
+      "min_stored_J": 0.9109601586411548,
+      "max_stored_J": 1.737340873484761,
+      "dt_range_without_final_step_s": [
+        0.0005297180741125823,
+        0.0006982120021884472
+      ],
+      "versus_published_linear_same_beta": {
+        "sample_count": 2501,
+        "end_time_s": 0.25,
+        "rms_m": 0.04235637697203724,
+        "largest_absolute_m": 0.11186420193538871,
+        "signed_difference_at_max_m": 0.11186420193538871,
+        "time_at_max_s": 0.21680000000000002,
+        "last_difference_m": 0.02823285830597988
+      },
+      "versus_published_fem": {
+        "sample_count": 2501,
+        "end_time_s": 0.24991649764634064,
+        "rms_m": 0.043917127821176995,
+        "largest_absolute_m": 0.11029335816305019,
+        "signed_difference_at_max_m": 0.11029335816305019,
+        "time_at_max_s": 0.2126289561975066,
+        "last_difference_m": 0.056218744503018
+      },
+      "original_workspace_path": "outputs/CutLab/benchmarks/results/vibrating_bar_n8_beta0.99_safety0.2_T0.25.csv"
+    }
+  },
+  "source_workspace_driver_path": "outputs/CutLab/benchmarks/vibrating_bar.py",
+  "original_closure_path": "derived/tomatomodel_docs_reconciliation_20261203/concurrent_benchmark_closed.json"
+}

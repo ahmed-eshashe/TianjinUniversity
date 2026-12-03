@@ -2,6 +2,12 @@
 
 This directory serves as the structured knowledge base for Master's research in Control Science and Engineering at DEX-ROB Lab (Tianjin University).
 
+## CutLab benchmark and cutting roadmap
+
+- [3D benchmark comparison](reports/2026-12-03_cutlab_3d_benchmark_comparison.md) shows the three saved runs against published Figure 11 and explains the remaining solver checks.
+- [CutLab roadmap](planning/cutlab_roadmap.md) records the current M1 checkpoint, preset separation fixtures, and requirements for moving-blade tests.
+- [Saved evidence](reports/assets/2026-12-03_cutlab_3d_benchmark/README.md) contains the original run CSVs, extracted reference data, figures and test receipts.
+
 ## Structure Overview
 
 ### 1. Proposals (`research/proposals/`)
