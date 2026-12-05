@@ -1,0 +1,45 @@
+review_date: '2026-12-05'
+timezone: Asia/Shanghai
+project: tomatoModel / CutLab
+current_focus: M3.12K proposed beveled blade comparison and open M1 verification
+report: research/reports/2026-12-05_tomatomodel_cutlab_progress.md
+evidence: research/reports/assets/2026-12-05_tomatomodel_cutlab/evidence.json
+component_tests:
+  passed: 195
+  failed: 0
+  receipt: research/reports/assets/2026-12-05_tomatomodel_cutlab/component_tests.json
+milestones:
+  M0:
+    status: scoped_foundation_check_complete
+  M1:
+    status: verification_open
+    evidence: research/reports/2026-12-03_cutlab_3d_benchmark_comparison.md
+    next: Matched corner and particle probes, time and space refinement, shape, momentum, and energy diagnostics.
+  M2:
+    status: scoped_prescribed_separation_checks_complete
+    saved_cases: 26
+    full_separation_controls: 6
+    evidence: research/reports/assets/2026-12-05_tomatomodel_cutlab/m2_validation.csv
+  M3:
+    status: prototype_finer_resolution_blocked
+    completed_216_point_pairs: 22
+    saved_failure_evidence: research/reports/assets/2026-12-05_tomatomodel_cutlab/m3_failure_summary.csv
+    threshold_modes: [full-step, capped]
+    default_threshold_mode: full-step
+    capped_mode_status: experimental
+    extended_leading_face_release: rejected_probe
+    next: Validate proposed beveled geometry, then repeat the rectangular failure with geometry as the controlled change.
+  M4:
+    status: planned_cut_face_recontact_and_responsive_tool
+  M5:
+    status: planned_repeated_cuts_resets_and_cost
+  M6:
+    status: planned_tomato_geometry_and_calibration
+  M7:
+    status: planned_articulated_robot_coupling
+paper_1:
+  scope: Efficient bimanual cutting environment for RL evaluated in simulation.
+  proposed_compute_case: One RTX 5060 Laptop GPU with 8 GB VRAM.
+  complete_loop_throughput_verified: false
+  rl_ready: false
+  scientific_claim_verified: false
