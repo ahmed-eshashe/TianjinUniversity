@@ -1,0 +1,120 @@
+{
+  "configuration": "A regular",
+  "grid_cells": 9,
+  "particles": 729,
+  "grid_spacing_m": 0.006666666666666666,
+  "dt_s": 5e-05,
+  "beta": 0.99,
+  "E_Pa": 100000.0,
+  "nu": 0.3,
+  "gc_J_m2": 0.5,
+  "sharpness": 0.8,
+  "blade_speed_m_s": 0.2,
+  "travel_m": 0.025,
+  "blade_thickness_m": 0.002,
+  "bevel_height_m": 0.005,
+  "blade_height_m": 0.025,
+  "blade_half_length_m": 0.035,
+  "initial_blade_tip_m": [
+    0.03,
+    0.03,
+    0.065
+  ],
+  "gravity_m_s2": [
+    0,
+    0,
+    0
+  ],
+  "band_m": {
+    "half_width": 0.03,
+    "rear": 0.005,
+    "lead": 0.005
+  },
+  "numpy_version": "2.2.6",
+  "runs": [
+    {
+      "mode": "full-step",
+      "cpu": {
+        "status": "inverted",
+        "steps": 839,
+        "time_ms": 41.95,
+        "terminal_min_J": -0.0972134153644373,
+        "preceding_min_J": 0.0636824208455309,
+        "worst_particle": 485,
+        "reference_position_m": [
+          0.03666666666666667,
+          0.056666666666666664,
+          0.056666666666666664
+        ],
+        "inverted_count": 2,
+        "terminal_blade_Fz_N": 0.0,
+        "terminal_max_speed_m_s": 53.98243592081688,
+        "terminal_max_blade_dv_m_s": 10.13346563156531
+      },
+      "cuda": {
+        "status": "inverted",
+        "steps": 840,
+        "time_ms": 42.0,
+        "terminal_min_J": -0.13194970520402752,
+        "preceding_min_J": 0.012949392884315425,
+        "worst_particle": 458,
+        "reference_position_m": [
+          0.03666666666666667,
+          0.03666666666666667,
+          0.056666666666666664
+        ],
+        "inverted_count": 1,
+        "terminal_blade_Fz_N": 195.61084798934763,
+        "terminal_max_speed_m_s": 61.44420911845823,
+        "terminal_max_blade_dv_m_s": 19.6216736800404
+      },
+      "cuda_checkpoint": "benchmarks/results/gpu_alignment/20261207_192244/A_centered_full-step_failure.npz",
+      "first_min_J_difference_gt_1e_8_step": 833
+    },
+    {
+      "mode": "capped",
+      "cpu": {
+        "status": "inverted",
+        "steps": 840,
+        "time_ms": 42.0,
+        "terminal_min_J": -0.09634085850852243,
+        "preceding_min_J": 0.06426832414381088,
+        "worst_particle": 485,
+        "reference_position_m": [
+          0.03666666666666667,
+          0.056666666666666664,
+          0.056666666666666664
+        ],
+        "inverted_count": 2,
+        "terminal_blade_Fz_N": 0.0,
+        "terminal_max_speed_m_s": 60.614846801016704,
+        "terminal_max_blade_dv_m_s": 0.0
+      },
+      "cuda": {
+        "status": "inverted",
+        "steps": 840,
+        "time_ms": 42.0,
+        "terminal_min_J": -0.060971127850839336,
+        "preceding_min_J": 0.09377676384084478,
+        "worst_particle": 485,
+        "reference_position_m": [
+          0.03666666666666667,
+          0.056666666666666664,
+          0.056666666666666664
+        ],
+        "inverted_count": 2,
+        "terminal_blade_Fz_N": 126.13648088994378,
+        "terminal_max_speed_m_s": 56.181609292950434,
+        "terminal_max_blade_dv_m_s": 22.426855107775438
+      },
+      "cuda_checkpoint": "benchmarks/results/gpu_alignment/20261207_192244/A_centered_capped_failure.npz",
+      "first_min_J_difference_gt_1e_8_step": 835
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/gpu_batch.py": "b02fba4998f1528e65e383e552a01d54e712b599c86cf6f1353ceb6ee7df4f00",
+    "cutlab/topology_musl.py": "cefc00d43b8840fa82d4ff5b452ef581e873011f764f7250f02f69faf9fb9dbd",
+    "cutlab/warp_solver.py": "44e8af26385b94a6ea61667325845a5de774fc2a63f4d5b5310149ff9f8d1bad",
+    "benchmarks/results/a_regular_cpu_comparison/replay.py": "16537e8567d79325d67ec18bd4cb8faace217db8528f76fbdd17282d66c4c519"
+  }
+}

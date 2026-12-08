@@ -1,40 +1,60 @@
-review_date: '2026-12-05'
+review_date: '2026-12-09'
 timezone: Asia/Shanghai
 project: tomatoModel / CutLab
-current_focus: M3.12K proposed beveled blade comparison and open M1 verification
-report: research/reports/2026-12-05_tomatomodel_cutlab_progress.md
-evidence: research/reports/assets/2026-12-05_tomatomodel_cutlab/evidence.json
+current_focus: M6.3 tissue model preparation with M1 and force repeatability checks open
+report: research/reports/2026-12-09_tomatomodel_cutlab_progress.md
+roadmap: research/planning/cutlab_roadmap.md
+evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/manifest.json
+previous_report: research/reports/2026-12-05_tomatomodel_cutlab_progress.md
 component_tests:
-  passed: 195
+  passed: 208
   failed: 0
-  receipt: research/reports/assets/2026-12-05_tomatomodel_cutlab/component_tests.json
+  scope: NumPy components and Warp CPU stencil check with CUDA hidden
+  receipt: research/reports/assets/2026-12-09_tomatomodel_cutlab/component_tests.json
+isolated_cuda_validation:
+  warp_version: '1.16.0'
+  component_tests_passed: 115
+  compared_completed_trajectories: 24
+  archived_trajectories_in_comparison: 18
+  scope: Prescribed single-blade tests with frictionless normal contact
+  evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/separate_cuda_validation.json
 milestones:
   M0:
-    status: scoped_foundation_check_complete
+    status: scoped_foundation_checks_complete
   M1:
     status: verification_open
     evidence: research/reports/2026-12-03_cutlab_3d_benchmark_comparison.md
-    next: Matched corner and particle probes, time and space refinement, shape, momentum, and energy diagnostics.
+    next: Match corner and particle probes and check time, grid, shape, momentum and energy.
   M2:
     status: scoped_prescribed_separation_checks_complete
     saved_cases: 26
     full_separation_controls: 6
     evidence: research/reports/assets/2026-12-05_tomatomodel_cutlab/m2_validation.csv
   M3:
-    status: prototype_finer_resolution_blocked
-    completed_216_point_pairs: 22
-    saved_failure_evidence: research/reports/assets/2026-12-05_tomatomodel_cutlab/m3_failure_summary.csv
-    threshold_modes: [full-step, capped]
-    default_threshold_mode: full-step
-    capped_mode_status: experimental
-    extended_leading_face_release: rejected_probe
-    next: Validate proposed beveled geometry, then repeat the rectangular failure with geometry as the controlled change.
+    status: scoped_prescribed_blade_incision_and_withdrawal_complete
+    reference_rectangular_failure: research/reports/assets/2026-12-05_tomatomodel_cutlab/m3_failure_summary.csv
+    recorded_incision: research/reports/assets/2026-12-09_tomatomodel_cutlab/block_incision.json
+    regular_A_failure: research/reports/assets/2026-12-09_tomatomodel_cutlab/regular_a_replay.json
+    force_converged: false
+    next: Resolve material inversion and establish impulse and force sensitivity through matched refinements.
   M4:
-    status: planned_cut_face_recontact_and_responsive_tool
+    status: scoped_standalone_recontact_and_friction_complete
+    evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/combined_contact.json
+    responsive_tool_qualified: false
   M5:
-    status: planned_repeated_cuts_resets_and_cost
+    status: scoped_repeated_cut_and_recontact_fixtures_complete
+    ordered_cut_count: 4
+    pieces: 5
+    evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/four_cut_validation.json
+    compact_trajectory_repeatability_qualified: false
+    integrated_reset_qualified: false
   M6:
-    status: planned_tomato_geometry_and_calibration
+    status: homogeneous_geometry_and_single_cut_checks_complete
+    smooth_ellipsoid_points: 6640
+    dimpled_ellipsoid_points: 22250
+    evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/saved_state_checks.json
+    tomato_calibrated: false
+    next: Prepare tissue geometry and source-bound material inputs for comparative tests.
   M7:
     status: planned_articulated_robot_coupling
 paper_1:

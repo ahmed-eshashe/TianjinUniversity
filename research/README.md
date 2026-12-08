@@ -4,9 +4,10 @@ This directory serves as the structured knowledge base for Master's research in 
 
 ## CutLab progress, benchmarks and roadmap
 
-- [5 December tomatoModel and CutLab progress](reports/2026-12-05_tomatomodel_cutlab_progress.md) records loaded prescribed-cut checks, moving-blade work and contact, the finer-resolution failure, and the proposed bevel comparison.
-- [CutLab roadmap](planning/cutlab_roadmap.md) and [structured checkpoint](../research_state/cutlab_checkpoint.yaml) track what remains before the robot and RL stages.
-- [Current run evidence](reports/assets/2026-12-05_tomatomodel_cutlab/README.md) includes the saved summaries, failure excerpts and 195-test receipt.
+- [9 December tomatoModel and CutLab progress](reports/2026-12-09_tomatomodel_cutlab_progress.md) covers CUDA checks, blade contact, friction, repeated cuts and the two homogeneous tomato-shaped fixtures.
+- [CutLab roadmap](planning/cutlab_roadmap.md) and [structured checkpoint](../research_state/cutlab_checkpoint.yaml) track the transition to tissue modeling, the open force checks and the robot-integration prerequisites.
+- [Current evidence bundle](reports/assets/2026-12-09_tomatomodel_cutlab/README.md) contains the run summaries, figures and 208-test receipt.
+- [5 December checkpoint](reports/2026-12-05_tomatomodel_cutlab_progress.md) preserves the 26-case prescribed-separation study and the earlier rectangular-blade diagnostics.
 - [3D benchmark comparison](reports/2026-12-03_cutlab_3d_benchmark_comparison.md) shows the saved elastic trajectories against published Figure 11.
 
 ## Structure Overview

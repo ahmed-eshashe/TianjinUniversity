@@ -1,0 +1,53 @@
+{
+  "original_tests_each": 208,
+  "cuda_component_tests": 115,
+  "matched_completed_trajectories": 24,
+  "archive_trajectories": 18,
+  "matched_regular_trajectories": 4,
+  "completed_cuda_jitter_trajectories": 15,
+  "fresh_numpy_jitter_matches": 2,
+  "max_relative_1ms_force_error": 8.67799770747657e-12,
+  "max_position_rms_m": 1.7118081371907595e-14,
+  "regular_A": [
+    {
+      "kind": "failure",
+      "reference_failed": true,
+      "reference_step": 839,
+      "cuda_step": 841,
+      "pre_failure_vertical_force_relative_l2": 0.2682692966699142,
+      "passed": false
+    },
+    {
+      "kind": "failure",
+      "reference_failed": true,
+      "reference_step": 840,
+      "cuda_step": 840,
+      "pre_failure_vertical_force_relative_l2": 3.1548636392635853e-13,
+      "passed": true
+    }
+  ],
+  "matched_case_B_same_cli": {
+    "case": "density_B_seed42",
+    "numpy": "numpy-jitter-B-42",
+    "cuda": "cuda-cli-B-42-warm",
+    "numpy_wall_seconds": 171.31668079700466,
+    "cuda_wall_seconds": 5.901576831005514,
+    "parity": {
+      "kind": "trajectory",
+      "labels_different": 0,
+      "position_rms_m": 5.14694356094234e-15,
+      "velocity_rms_m_s": 5.536501723673201e-14,
+      "max_deformation_difference": 9.214851104388799e-14,
+      "force_1ms_relative_l2": 9.336531877474756e-13,
+      "torque_1ms_relative_l2": 1.3741460264773184e-12,
+      "force_5ms_relative_l2": 4.79757387105116e-13,
+      "normal_impulse_relative_error": 1.669361405108131e-13,
+      "work_relative_error": 1.1300065530086614e-14,
+      "min_J_absolute_error": 6.683542608243442e-14,
+      "completion_count_difference": 0,
+      "passed": true
+    }
+  },
+  "checked_checkout_files": 7602,
+  "checked_original_environment_files": 7171
+}
