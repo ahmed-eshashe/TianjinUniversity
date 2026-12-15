@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "literature": "Hetzroni et al. 2011, Table 2",
+    "doi": "10.1016/j.postharvbio.2010.08.008",
+    "effective_moduli_MPa": {
+      "control": 1.66933,
+      "candidate_B": 3.554313493333334,
+      "candidate_E": 5.091121253333333
+    },
+    "candidate_sources": {
+      "candidate_B": {
+        "skin_E_MPa": 51.95,
+        "skin_thickness_mm": 0.08116,
+        "effective_E_MPa": 3.554313493333334
+      },
+      "candidate_E": {
+        "skin_E_MPa": 172.67,
+        "skin_thickness_mm": 0.03757,
+        "effective_E_MPa": 5.091121253333333
+      }
+    },
+    "dt_us": 25.0,
+    "grid_mm": 6.0,
+    "cut_speed_mm_s": 200.0,
+    "control_session": "benchmarks/results/m6_local_skin_refinement/20261214_194211_242293",
+    "baseline_driver_sha256": "fc8298d71facb676410a941fd7a26f823240a49091baad647be6751aeb0b5575"
+  },
+  "cases": {
+    "control": {
+      "state_path": "benchmarks/results/m6_local_skin_refinement/20261214_194211_242293/control/grid_10_sampling_40/20261214_194213_898078/tomato_state.npz",
+      "particles": 30520,
+      "runtime_s": 44.27020925099987,
+      "steps": 24181,
+      "minimum_J": 0.8511833673850143,
+      "full_blade_work_mJ": 208.78832824377395,
+      "final_assigned": 30520,
+      "remaining_compatible_shared_nodes": 0,
+      "raw_peak_N": 7.87635191164842,
+      "surface_E_MPa": 1.66933,
+      "averaged_peak_N": 6.839930596755835,
+      "peak_depth_mm": 16.75,
+      "early_peak_N": 6.839930596755835,
+      "early_peak_depth_mm": 16.75,
+      "interior_median_N": 4.526066518876149,
+      "early_peak_to_interior": 1.5112306830289874,
+      "drop_next_2mm_N": 2.560086846483472,
+      "relative_force_drop_pct": 37.428550045489,
+      "force_curve_rmse_vs_control_N": 0.0
+    },
+    "candidate_B": {
+      "state_path": "benchmarks/results/m6_skin_stiffness/20261215_000551_034001/candidate_B/grid_10_sampling_40/20261215_000551_475790/tomato_state.npz",
+      "particles": 30520,
+      "runtime_s": 35.033147178000036,
+      "steps": 24181,
+      "minimum_J": 0.8464012616372647,
+      "full_blade_work_mJ": 249.13585280902697,
+      "final_assigned": 30520,
+      "remaining_compatible_shared_nodes": 0,
+      "raw_peak_N": 9.315327082613509,
+      "surface_E_MPa": 3.554313493333334,
+      "averaged_peak_N": 8.071440170792158,
+      "peak_depth_mm": 16.25,
+      "early_peak_N": 8.071440170792158,
+      "early_peak_depth_mm": 16.25,
+      "interior_median_N": 5.261353820165596,
+      "early_peak_to_interior": 1.5340994821249483,
+      "drop_next_2mm_N": 1.5198174762022347,
+      "relative_force_drop_pct": 18.82956999051973,
+      "force_curve_rmse_vs_control_N": 0.9050122699921402
+    },
+    "candidate_E": {
+      "state_path": "benchmarks/results/m6_skin_stiffness/20261215_000551_034001/candidate_E/grid_10_sampling_40/20261215_000633_185231/tomato_state.npz",
+      "particles": 30520,
+      "runtime_s": 35.15957062999996,
+      "steps": 24181,
+      "minimum_J": 0.8361314732362977,
+      "full_blade_work_mJ": 279.1317596831905,
+      "final_assigned": 30520,
+      "remaining_compatible_shared_nodes": 0,
+      "raw_peak_N": 11.148505514201398,
+      "surface_E_MPa": 5.091121253333333,
+      "averaged_peak_N": 9.961423595211812,
+      "peak_depth_mm": 6.25,
+      "early_peak_N": 9.961423595211812,
+      "early_peak_depth_mm": 6.25,
+      "interior_median_N": 5.7673447262025945,
+      "early_peak_to_interior": 1.7272114063087631,
+      "drop_next_2mm_N": 5.34798039509424,
+      "relative_force_drop_pct": 53.686908743293166,
+      "force_curve_rmse_vs_control_N": 1.5230976307110404
+    }
+  },
+  "note": "Early and interior depth windows are diagnostics, not confirmed biological skin-rupture events."
+}

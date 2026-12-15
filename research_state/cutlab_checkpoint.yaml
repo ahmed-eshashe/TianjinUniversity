@@ -1,22 +1,22 @@
-review_date: '2026-12-09'
+review_date: '2026-12-15'
 timezone: Asia/Shanghai
 project: tomatoModel / CutLab
-current_focus: M6.3 tissue model preparation with M1 and force repeatability checks open
-report: research/reports/2026-12-09_tomatomodel_cutlab_progress.md
+current_focus: M6.4-D gel compressibility screen complete in scope; M6.4-E surface cutting-work audit next
+report: research/reports/2026-12-15_tomatomodel_cutlab_progress.md
 roadmap: research/planning/cutlab_roadmap.md
-evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/manifest.json
-previous_report: research/reports/2026-12-05_tomatomodel_cutlab_progress.md
+evidence: research/reports/assets/2026-12-15_tomatomodel_cutlab/manifest.json
+previous_report: research/reports/2026-12-09_tomatomodel_cutlab_progress.md
 component_tests:
   passed: 208
   failed: 0
   scope: NumPy components and Warp CPU stencil check with CUDA hidden
-  receipt: research/reports/assets/2026-12-09_tomatomodel_cutlab/component_tests.json
+  receipt: research/reports/assets/2026-12-15_tomatomodel_cutlab/component_tests.json
 isolated_cuda_validation:
   warp_version: '1.16.0'
   component_tests_passed: 115
   compared_completed_trajectories: 24
   archived_trajectories_in_comparison: 18
-  scope: Prescribed single-blade tests with frictionless normal contact
+  scope: Earlier prescribed single-blade tests with frictionless normal contact
   evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/separate_cuda_validation.json
 milestones:
   M0:
@@ -36,7 +36,6 @@ milestones:
     recorded_incision: research/reports/assets/2026-12-09_tomatomodel_cutlab/block_incision.json
     regular_A_failure: research/reports/assets/2026-12-09_tomatomodel_cutlab/regular_a_replay.json
     force_converged: false
-    next: Resolve material inversion and establish impulse and force sensitivity through matched refinements.
   M4:
     status: scoped_standalone_recontact_and_friction_complete
     evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/combined_contact.json
@@ -49,12 +48,23 @@ milestones:
     compact_trajectory_repeatability_qualified: false
     integrated_reset_qualified: false
   M6:
-    status: homogeneous_geometry_and_single_cut_checks_complete
+    status: heterogeneous_geometry_and_material_screening_in_progress
     smooth_ellipsoid_points: 6640
     dimpled_ellipsoid_points: 22250
-    evidence: research/reports/assets/2026-12-09_tomatomodel_cutlab/saved_state_checks.json
+    anatomy_evidence: research/reports/assets/2026-12-15_tomatomodel_cutlab/anatomy_geometry.json
+    latest_fixture_points: 30520
+    latest_fixture_grid_spacing_m: 0.006
+    latest_fixture_dt_s: 0.000025
+    latest_fixture_prescribed_speed_m_s: 0.2
+    gel_screen_poisson_ratios: [0.30, 0.40, 0.45]
+    gel_screen_fixed_young_modulus_Pa: 86000
+    gel_screen_fixed_surface_band_modulus_Pa: 5091121.253333333
+    gel_screen_evidence: research/reports/assets/2026-12-15_tomatomodel_cutlab/stage_d_gel_compressibility.json
+    saved_state_evidence: research/reports/assets/2026-12-15_tomatomodel_cutlab/saved_state_checks.json
+    experimental_rotation_diagnosis: research/reports/assets/2026-12-15_tomatomodel_cutlab/consistent_mass.json
+    post_cut_motion_qualified: false
     tomato_calibrated: false
-    next: Prepare tissue geometry and source-bound material inputs for comparative tests.
+    next: Audit per-point directional work and threshold activation before an intermediate surface-energy comparison.
   M7:
     status: planned_articulated_robot_coupling
 paper_1:

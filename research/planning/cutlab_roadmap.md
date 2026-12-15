@@ -1,34 +1,49 @@
 # CutLab roadmap and verification checkpoint
 
-Updated 9 December 2026.
+Updated 15 December 2026.
 
-CutLab now supports controlled full cuts, cut-face contact, four ordered cuts of a block, and single cuts of two homogeneous tomato-shaped fixtures. The 22,250-point dimpled sample is the latest verified standalone checkpoint. M6.3 starts with tissue representation and parameter provenance. M1 benchmark verification and force repeatability remain open alongside it. [Progress report](../reports/2026-12-09_tomatomodel_cutlab_progress.md) · [Structured checkpoint](../../research_state/cutlab_checkpoint.yaml)
+The current checkpoint is **M6.4-D**, gel-compressibility screening on the existing lumped-mass GPU solver. Anatomy, heterogeneous elasticity and the first four material screens have saved evidence. The next experiment, **M6.4-E**, starts by checking which surface points approach their cutting-work thresholds. Force convergence and post-cut motion remain open. [Progress report](../reports/2026-12-15_tomatomodel_cutlab_progress.md) · [Structured checkpoint](../../research_state/cutlab_checkpoint.yaml)
 
 | Stage | Current evidence | What remains |
 | --- | --- | --- |
-| M0 · Reference grid and transfer | Foundation checks and 208-test CPU component suite. | Carry the tested mass, momentum and interpolation checks forward. |
-| M1 · Uncut elastic solver | Preliminary Figure 11 overlay from three saved trajectories. | Match physical probes. Separate time-step and grid-spacing effects. Account for shape, support impulse and energy. |
-| M2 · Prescribed separation | 26-case loaded-block study, including six full-split controls. | Quantify intact-bridge response before treating it as predictive. |
-| M3 · Moving blade | Prescribed bevel cuts and post-withdrawal independence in selected fixtures. Earlier rectangular failures and the regular-A NumPy/CUDA failure are preserved. | Diagnose the contact spike and verify force and work across timesteps, grid spacing and sampling. |
-| M4 · Recontact and reaction | Separated block faces recontact and slide. Recorded blade and material friction work in scoped tests, with combined contact and a prescribed blade. | Apply reaction forces and torque to a responsive simulated tool. Check transmission and energy. |
-| M5 · Repeated cuts, resets and cost | Parallel and intersecting cuts, four ordered cuts into five pieces, independent motion and isolated recontact. Compact storage tested. | Explain dense/compact repeat variation and establish tolerances before coupling. Exercise complete reset and profile GPU memory and loop time. |
-| M6 · Tomato geometry and material | M6.1 smooth and M6.2 dimpled homogeneous samples each separate into two pieces. | M6.3 tissue regions, material provenance and calibration. Use separate compression, puncture and cutting cases for validation. |
-| M7 · Simulated robot coupling | Standalone force and torque diagnostics available for a prescribed blade. | Verify pose and velocity exchange, reaction wrench, collisions, clocks, observations, reset and complete-loop cost. Establish readiness before training. |
+| M0 · Reference grid and transfer | Foundation checks and 208-test CPU component suite. | Carry forward mass, momentum and interpolation checks. |
+| M1 · Uncut elastic solver | Preliminary Figure 11 overlay from three saved trajectories. | Match probes and separate time-step and grid effects. Account for shape, support impulse and energy. |
+| M2 · Prescribed separation | 26-case loaded-block study, including six full-split controls. | Quantify intact-bridge response before using it predictively. |
+| M3 · Moving blade | Selected prescribed-bevel cuts preserve separation after withdrawal. Saved rectangular and sparse regular-A cases expose contact failures. | Verify force and work across clocks, grids, sampling and tool placements. |
+| M4 · Recontact and reaction | Cut faces recontact and slide on standalone fixtures. The blade, board and material contact have friction controls. | Apply the measured reaction to a responsive simulated tool and check impulse, torque and energy. |
+| M5 · Repeated cuts, resets and cost | Four ordered cuts into five independently moving pieces, with contact and compact-grid controls. | Explain repeatability and post-cut motion. Verify partial and repeated cuts on the tissue model. Exercise integrated reset and measure memory and cost. |
+| M6 · Tomato geometry and material | M6.1–2 homogeneous shapes, M6.3 anatomy, M6.4 tissue-property screens A–D. | Complete E–H, including independent force evidence and numerical verification. |
+| M7 · Simulated robot coupling | Standalone prescribed-tool reaction diagnostics. | Test two-way force and motion exchange, collision coverage, time alignment, observations, resets and whole-loop cost before training. |
+
+## M6.4 experimental sequence
+
+| Stage | Status | Evidence or next check |
+| --- | --- | --- |
+| A · Local surface refinement | Scoped screen complete | Mixed-size contact controls pass. Increased sampling changed the early peak little and took longer in the matched pair. |
+| B · Thin biological skin | Scoped screen complete | Same 64,532-point geometry in both cases. The explicit 0.21 mm skin and effective band gave similar global curves on the 6 mm grid. |
+| C · Surface-band stiffness | Scoped screen complete | 5.091 MPa moved the early peak forward and increased it in this fixture. This value served as a fixed D input. |
+| D · Gel compressibility | Scoped screen complete | Three 25 µs runs compare Poisson ratios 0.30, 0.40 and 0.45. Lower local volume variation comes with higher interior force and sideways motion. The 0.40 candidate remains provisional. |
+| E · Intermediate surface cutting-work threshold | Next | Audit local work accumulated and completed fractions. Choose a controlled screen whose thresholds are active. Keep label assignment and work completion separate. |
+| F · Anatomy and cutting plane | Planned | Compare planes through gel chambers and septa with matched tool orientation, reference grid and sampling. |
+| G · Combined validation | Planned | Compare against matched, held-out cutting and compression evidence at additional speeds and paths. |
+| H · Pre-Isaac numerical and performance checks | Open | Evaluate force convergence, post-cut torque, grid placement, contact capacity, dense/compact repeatability, partial and multiple cuts and runtime. |
+
+[Material screening evidence](../reports/assets/2026-12-15_tomatomodel_cutlab/README.md#material-screening-a-to-d)
 
 ## Open elastic verification
 
-1. Record the closest material point and a validated estimate of the bottom corner during the same 30³ run. Set tolerances for displacement and timing using reference precision and probe sensitivity.
-2. Refine time at fixed grid spacing. Then compare grids at the same measurement location. Record velocity transfers and explain the higher damping observed with pure PIC.
-3. Compare deformation from particle positions with stored deformation. Account for support impulses, gravity, elastic and kinetic energy, and numerical dissipation.
-4. Keep the prescribed-cut controls for loaded bridge behavior and the independence of fully separated regions. Track momentum balance and time/grid sensitivity.
+1. Record the closest material point and a validated estimate of the bottom corner during the same 30³ run. Set tolerances using reference precision and probe sensitivity.
+2. Refine time at fixed grid spacing. Then compare grids at the same location and account for damping from repeated velocity transfers.
+3. Compare deformation from measured point motion with stored deformation and account for support impulses and the energy budget.
+4. Retain the prescribed-cut controls for loaded bridges and fully separated pieces. Verify momentum and sensitivity to time and grid changes.
 
 The M2 fixtures assign labels up front and use fixed-corotated elasticity. The published bar comparison uses Neo-Hookean elasticity and a top roller. [Figure 11 comparison](../reports/2026-12-03_cutlab_3d_benchmark_comparison.md) · [Prescribed-cut records](../reports/assets/2026-12-05_tomatomodel_cutlab/README.md#component-checks-and-prescribed-separation)
 
 ## Checks before integration
 
-1. **Investigate the force signal using saved controls.** Keep the failed rectangular and sparse beveled runs. Compare material state, proxy overlap, work, interval-averaged force and torque, and post-withdrawal independence. Refine the time step, grid and particle sampling with other changes held fixed. Run repeated dense and compact cases and track the first changes in contact, work and cut labels. [Force and repeat evidence](../reports/2026-12-09_tomatomodel_cutlab_progress.md#gpu-validation-and-the-remaining-force-problem)
-2. **Use M6.1 and M6.2 as geometry and cutting controls for M6.3.** Check the locations and mass fractions of tissue regions while retaining the homogeneous model as the comparison. Record the source, units and uncertainty of each proposed property before calibration and separate validation.
-3. **Qualify the coupled robot experiment.** Start with a controlled pose and wrench exchange, including the reaction's sign, reference point, clock and balance. Verify collision coverage and an integrated reset of particle, grid, cut, friction and robot state before analyzing policy performance.
-4. **Profile Paper 1 on the full simulation loop.** Measure valid transitions, peak memory, and wall time to a matched evaluation target on one 8 GB laptop GPU. Document physics tolerances and robot/control/RL workload with each comparison. [Standalone timing and its scope](../reports/2026-12-09_tomatomodel_cutlab_progress.md#gpu-validation-and-the-remaining-force-problem)
+1. **Check the force signal and motion.** Use saved invalid states and reliable reference cases to bound variation in force, work, deformation, overlap and toppling. Use shared physical time windows and comparable sampling when checking dense versus compact execution. Keep the consistent-mass prototype and the original GPU path as explicitly identified experiments.
+2. **Close tissue validation.** Compare different tissue regions and the homogeneous baselines. Record material provenance, parameter uncertainty and matching between the reference knife motion and the physical measurement. Check the validity and repeatability of the selected time step.
+3. **Qualify the two-way robot experiment.** Verify the force and torque reference frame, sign and point of application. Check clock and collision coverage, energy and momentum exchange, observation timing and integrated reset.
+4. **Measure full-loop throughput at a fixed task and accuracy.** Compare valid transitions, memory and wall time to an evaluation target on an 8 GB laptop GPU. Keep the standalone timings as component evidence. Paper 1 evaluates the environment in simulation. The holding reference has separate qualification.
 
-For changes to these methods, record the published equations, their mapping to code, and independently justified comparison criteria. Carry forward the validated NumPy reference and the project's approval gates for parameter changes. Paper 1 remains simulation-only. The earlier holding qualification and the current standalone cutting evidence track separate environments. [TLMPM source](https://doi.org/10.1016/j.cma.2019.112783) · [BladeMaster v2](https://arxiv.org/html/2609.27342v2#S3)
+Record published equations, code mapping and comparison criteria for future numerical changes. Use the project approval gates for new physics, reward or training changes. [TLMPM reference](https://doi.org/10.1016/j.cma.2019.112783) · [BladeMaster v2](https://arxiv.org/html/2609.27342v2#S3)
