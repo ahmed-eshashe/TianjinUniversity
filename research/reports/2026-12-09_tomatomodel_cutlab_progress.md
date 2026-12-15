@@ -2,6 +2,8 @@
 
 9 December 2026 · Asia/Shanghai
 
+[Open the experiment and figure index](cutlab_experiments.md).
+
 **CutLab has cut two homogeneous tomato-shaped samples in standalone simulation.** The latest was a dimpled sample with 22,250 material points. In a separate block experiment, four cuts produced five pieces that could move independently. The solver also let a pair of cut faces touch again while preserving their cut history. These results establish what the standalone fixtures can do. Tomato tissue calibration, force convergence, robot coupling, reset, and end-to-end reinforcement learning (RL) measurements remain open. [Current roadmap](../planning/cutlab_roadmap.md) · [Run evidence and provenance](assets/2026-12-09_tomatomodel_cutlab/README.md)
 
 ## What the solver does

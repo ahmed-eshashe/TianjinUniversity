@@ -2,6 +2,8 @@
 
 15 December 2026 · Asia/Shanghai
 
+[Open the experiment and figure index](cutlab_experiments.md).
+
 **CutLab now cuts a 30,520-point tomato with distinct flesh, gel and surface properties.** The current checkpoint is **M6.4-D**, the end of the gel-compressibility screen. Across the saved M6.4-A–D tests, the reference knife followed a prescribed path and the solver recorded force, deformation and persistent cut sides. The stronger surface candidate changed the early force peak. Making the gel less compressible reduced local volume changes while increasing resistance deeper in the cut. The next step is **M6.4-E**, evaluating whether a surface cutting-work threshold is active before interpreting its effect on force. [Current roadmap](../planning/cutlab_roadmap.md) · [Evidence and provenance](assets/2026-12-15_tomatomodel_cutlab/README.md)
 
 The [9 December checkpoint](2026-12-09_tomatomodel_cutlab_progress.md) covers the reference solver, the original CUDA comparisons, cut-face friction, four ordered cuts into five pieces, and the smooth and dimpled homogeneous tomatoes. This update starts from the dimpled shape.

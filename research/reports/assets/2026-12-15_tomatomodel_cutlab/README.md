@@ -1,6 +1,6 @@
 # Evidence for the 15 December CutLab checkpoint
 
-The [progress report](../../2026-12-15_tomatomodel_cutlab_progress.md) connects these records to the development milestones. The [manifest](manifest.json) gives the original CutLab paths, source checksums and published checksums. Published JSON paths use the CutLab root as their base. Large numeric checkpoints and the runnable experiment drivers are stored in the local run folders identified by the receipts.
+The [progress report](../../2026-12-15_tomatomodel_cutlab_progress.md) connects these records to the development milestones. The [experiment index](../../cutlab_experiments.md) pairs the records below and the earlier controls with their figures. The [manifest](manifest.json) gives the original CutLab paths, source checksums and published checksums. Published JSON paths use the CutLab root as their base. Large numeric checkpoints and the runnable experiment drivers are stored in the local run folders identified by the receipts.
 
 ## Anatomy and rotational controls
 
@@ -16,12 +16,12 @@ The [progress report](../../2026-12-15_tomatomodel_cutlab_progress.md) connects 
 
 ## Material screening A to D
 
-| Stage | Recorded evidence |
-| --- | --- |
-| A · Surface sampling | [Geometry](stage_a_geometry.json), [mixed-radius contact](stage_a_contact.json), [cut comparison](stage_a_cuts.json) |
-| B · Thin versus effective skin | [Geometry](stage_b_geometry.json), [run settings](stage_b_settings.json), [cut comparison](stage_b_cuts.json) |
-| C · Effective surface stiffness | [Settings and comparisons](stage_c_skin_stiffness.json), [force traces](stage_c_force.csv) |
-| D · Gel compressibility | [Settings and comparisons](stage_d_gel_compressibility.json), [force traces](stage_d_force.csv), [figure](stage_d_gel_compressibility.png), run receipts for [0.30](stage_d_nu030_summary.json), [0.40](stage_d_nu040_summary.json) and [0.45](stage_d_nu045_summary.json) |
+| Stage | Recorded evidence | Figures |
+| --- | --- | --- |
+| A · Surface sampling | [Geometry](stage_a_geometry.json), [mixed-radius contact](stage_a_contact.json), [cut comparison](stage_a_cuts.json) | [Force and work](../cutlab-experiment-figures/stage_a_surface_sampling.png) · [Sample geometry](../cutlab-experiment-figures/stage_a_geometry.png) |
+| B · Thin versus effective skin | [Geometry](stage_b_geometry.json), [run settings](stage_b_settings.json), [cut comparison](stage_b_cuts.json) | [Force and work](../cutlab-experiment-figures/stage_b_thin_skin.png) · [Skin geometry](../cutlab-experiment-figures/stage_b_geometry.png) |
+| C · Effective surface stiffness | [Settings and comparisons](stage_c_skin_stiffness.json), [force traces](stage_c_force.csv) | [Force and work](../cutlab-experiment-figures/stage_c_skin_stiffness.png) |
+| D · Gel compressibility | [Settings and comparisons](stage_d_gel_compressibility.json), [force traces](stage_d_force.csv), run receipts for [0.30](stage_d_nu030_summary.json), [0.40](stage_d_nu040_summary.json) and [0.45](stage_d_nu045_summary.json) | [Force, work and volume](stage_d_gel_compressibility.png) · [Final states](../cutlab-experiment-figures/stage_d_final_states.png) |
 
 The [offline checks](saved_state_checks.json) bind all tested cut summaries and state arrays, including the fields saved for the D sweep. The [208-test receipt](component_tests.json) records the separate CPU component suite and source hashes.
 

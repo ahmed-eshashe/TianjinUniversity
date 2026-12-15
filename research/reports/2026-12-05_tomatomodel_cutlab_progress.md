@@ -2,6 +2,8 @@
 
 5 December 2026 · Asia/Shanghai
 
+[Open the experiment and figure index](cutlab_experiments.md).
+
 **CutLab has progressed from an elastic cube to a standalone moving-blade prototype.** The current component suite passes **195 tests**. The saved prescribed-cut study covers **26 cases**, including six full-separation controls. The moving-blade comparison completed **22 paired cases at 216 points**, and the finer 1,728-point tests exposed a reproducible blade-contact failure. The uncut reference still needs matched-probe refinement. The next cutting experiment is a geometry-only comparison of the rectangular and proposed beveled blade. [Evidence and definitions](assets/2026-12-05_tomatomodel_cutlab/README.md) · [Current checkpoint](../../research_state/cutlab_checkpoint.yaml)
 
 ## What we built

@@ -2,6 +2,8 @@
 
 Updated 15 December 2026.
 
+The [experiment and figure index](../reports/cutlab_experiments.md) links each documented experiment to its saved results and plots.
+
 The current checkpoint is **M6.4-D**, gel-compressibility screening on the existing lumped-mass GPU solver. Anatomy, heterogeneous elasticity and the first four material screens have saved evidence. The next experiment, **M6.4-E**, starts by checking which surface points approach their cutting-work thresholds. Force convergence and post-cut motion remain open. [Progress report](../reports/2026-12-15_tomatomodel_cutlab_progress.md) · [Structured checkpoint](../../research_state/cutlab_checkpoint.yaml)
 
 | Stage | Current evidence | What remains |

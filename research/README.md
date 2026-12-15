@@ -4,6 +4,7 @@ This directory serves as the structured knowledge base for Master's research in 
 
 ## CutLab progress, benchmarks and roadmap
 
+- [Experiment and figure index](reports/cutlab_experiments.md) pairs the documented runs with their results and plots.
 - [15 December tomatoModel and CutLab progress](reports/2026-12-15_tomatomodel_cutlab_progress.md) covers tissue anatomy, post-cut rotation, surface skin tests and gel compressibility.
 - [CutLab roadmap](planning/cutlab_roadmap.md) and [structured checkpoint](../research_state/cutlab_checkpoint.yaml) track M6.4 material screening, the remaining force checks and the robot-integration prerequisites.
 - [Current evidence](reports/assets/2026-12-15_tomatomodel_cutlab/README.md) contains the material receipts, figure and 208-test run.
